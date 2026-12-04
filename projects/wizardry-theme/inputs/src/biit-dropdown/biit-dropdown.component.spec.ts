@@ -52,4 +52,43 @@ describe('BiitDropdownComponent', () => {
     expect(dropdown.getAttribute('aria-expanded')).toBe('true');
     expect(cdr.detectChanges).toHaveBeenCalled();
   });
+
+  it('does not select disabled options and skips them with closed-list keyboard navigation', () => {
+    const component = createComponent();
+    const options = [{name: 'available'}, {name: 'full', blocked: true}, {name: 'next'}];
+    component.data = options;
+    component.disabledField = 'blocked';
+    component.currentValue = options[0];
+    spyOn(component, 'closeDropdown');
+    const onChange = jasmine.createSpy('onChange');
+    component.registerOnChange(onChange);
+    component.onModelChange(options[1]);
+    expect(component.currentValue).toBe(options[0]);
+    expect(onChange).not.toHaveBeenCalled();
+    component.handleKeyboardEvents(new KeyboardEvent('keydown', {key: 'ArrowDown'}));
+    expect(component.currentValue).toBe(options[2]);
+    component.handleKeyboardEvents(new KeyboardEvent('keydown', {key: 'ArrowUp'}));
+    expect(component.currentValue).toBe(options[0]);
+  });
+
+  it('focuses only enabled options when navigating the open list', () => {
+    const host = document.createElement('div');
+    host.innerHTML = '<input class="input-object"><div class="dropdown-list">'
+      + '<button role="option">one</button><button role="option" disabled>full</button>'
+      + '<button role="option">three</button></div>';
+    document.body.appendChild(host);
+    const component = new BiitDropdownComponent({nativeElement: host} as any,
+      TestBed.inject(IterableDiffers), jasmine.createSpyObj<ChangeDetectorRef>('ChangeDetectorRef', ['detectChanges']));
+    component.dropdownOpen = true;
+    const input = host.querySelector('input')!;
+    const options = host.querySelectorAll('button');
+    input.focus();
+    component.handleKeyboardEvents(new KeyboardEvent('keydown', {key: 'ArrowDown'}));
+    expect(document.activeElement).toBe(options[0]);
+    component.handleKeyboardEvents(new KeyboardEvent('keydown', {key: 'ArrowDown'}));
+    expect(document.activeElement).toBe(options[2]);
+    component.handleKeyboardEvents(new KeyboardEvent('keydown', {key: 'ArrowUp'}));
+    expect(document.activeElement).toBe(options[0]);
+    host.remove();
+  });
 });
