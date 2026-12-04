@@ -38,6 +38,8 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   @Input() descriptionLabel: string = '';
   @Input() description: string = '';
   @Input() data: any[] = [];
+  /** Object property indicating that an individual option cannot be selected. */
+  @Input() disabledField: string = '';
   protected isPrimitive: boolean;
   @Input() set primitive(primitive: any) {
     this.isPrimitive = coerceBooleanProperty(primitive);
@@ -107,9 +109,40 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   }
 
   onModelChange(value: any) {
+    if (this.isOptionDisabled(value)) {
+      return;
+    }
     this.currentValue = value;
     this.closeDropdown();
     this.onChange(this.isPrimitive ? value[this.value] : value);
+  }
+
+  isOptionDisabled(item: any): boolean {
+    return !!this.disabledField && !!item && !!item[this.disabledField];
+  }
+
+  private moveSelection(direction: number): void {
+    let index = this.data.indexOf(this.currentValue);
+    if (index < 0 && direction < 0) {
+      return;
+    }
+    for (index += direction; index >= 0 && index < this.data.length; index += direction) {
+      if (!this.isOptionDisabled(this.data[index])) {
+        this.onModelChange(this.data[index]);
+        return;
+      }
+    }
+  }
+
+  private focusOption(direction: number): void {
+    const options = Array.from(this.dropdownElement.querySelectorAll<HTMLButtonElement>('button[role="option"]:not(:disabled)'));
+    const index = options.indexOf(document.activeElement as HTMLButtonElement);
+    const target = direction > 0 ? options[index + 1] : options[index - 1];
+    if (target) {
+      target.focus();
+    } else if (direction < 0 && index === 0) {
+      this.inputElement?.focus();
+    }
   }
 
   handleMouseEvents($event: PointerEvent) {
@@ -122,25 +155,17 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
     switch ($event.key) {
       case 'ArrowUp':
         if (this.dropdownOpen){
-          if (document.activeElement.tagName == "BUTTON" && document.activeElement.previousElementSibling) {
-            (document.activeElement.previousElementSibling as HTMLElement)?.focus();
-          } else if (document.activeElement !== this.inputElement) {
-            this.inputElement.focus();
-          }
-        } else if (this.data.findIndex(i => i == this.currentValue) > 0) {
-          this.onModelChange(this.data[this.data.findIndex(i => i == this.currentValue) - 1]);
+          this.focusOption(-1);
+        } else {
+          this.moveSelection(-1);
         }
         break;
 
       case 'ArrowDown':
         if (this.dropdownOpen){
-          if (document.activeElement === this.inputElement && this.filteredData.length) {
-            (this.dropdownElement.firstChild as HTMLElement).focus();
-          } else {
-            (document.activeElement.nextElementSibling as HTMLElement)?.focus();
-          }
-        } else if (this.data.findIndex(i => i == this.currentValue) < this.data.length -1) {
-          this.onModelChange(this.data[this.data.findIndex(i => i == this.currentValue) + 1]);
+          this.focusOption(1);
+        } else {
+          this.moveSelection(1);
         }
         break;
 

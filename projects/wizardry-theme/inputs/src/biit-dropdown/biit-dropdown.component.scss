@@ -207,13 +207,18 @@ input::selection {
       padding-left: 0.85rem;
     }
 
-    &:hover, &:focus, &:focus-visible {
+    &:not([aria-disabled="true"]):hover, &:not([aria-disabled="true"]):focus, &:not([aria-disabled="true"]):focus-visible {
       outline: none;
       background: $hover-color;
       width: calc(100% + 0.3rem);
       margin-left: -0.15rem;
       padding-left: 0.85rem;
     }
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   &.no-results {
