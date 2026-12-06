@@ -1,5 +1,6 @@
 import {
   AfterViewInit,
+  ChangeDetectorRef,
   Component,
   DoCheck,
   ElementRef,
@@ -8,6 +9,7 @@ import {
   Input,
   IterableDiffer,
   IterableDiffers,
+  OnDestroy,
   OnInit,
   Output
 } from '@angular/core';
@@ -38,7 +40,7 @@ export enum BiitMultiselectType {
     standalone: false
 })
 
-export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, AfterViewInit, DoCheck {
+export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, AfterViewInit, DoCheck, OnDestroy {
 
   @Input() title: string;
   @Input() type: BiitMultiselectType = BiitMultiselectType.DEFAULT;
@@ -102,10 +104,13 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   public hover = new MouseEvent('pointerover', {'bubbles': true});
 
   private differ: IterableDiffer<string>;
+  private openTimer: ReturnType<typeof setTimeout>;
+  private filterTimer: ReturnType<typeof setTimeout>;
 
   constructor(
     private elem: ElementRef,
-    iDiff: IterableDiffers
+    iDiff: IterableDiffers,
+    private changeDetector: ChangeDetectorRef
   ) {
     this.differ = iDiff.find(this.data).create();
   }
@@ -135,6 +140,11 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
     this.dropdownElement?.querySelectorAll('.disabled').forEach(i => {
       i.classList.remove('disabled');
     });
+  }
+
+  ngOnDestroy() {
+    clearTimeout(this.openTimer);
+    clearTimeout(this.filterTimer);
   }
 
   onChange = (values: any[]) => {
@@ -261,23 +271,29 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   }
 
   openDropdown() {
+    clearTimeout(this.openTimer);
+    clearTimeout(this.filterTimer);
     this.setTooltipComponentProperties();
     if (this.type !== BiitMultiselectType.ICON) {
       (this.inputElement as HTMLInputElement).focus();
     }
 
     // Setting a timeout because it doesn't load upwards/downwards css classes on execution time
-    setTimeout(() => {
+    this.openTimer = setTimeout(() => {
       this.dropdownOpen = true;
       this.dropdownElement.setAttribute('aria-expanded', "true");
+      this.changeDetector.detectChanges();
     }, 100);
   }
 
   closeDropdown() {
+    clearTimeout(this.openTimer);
+    clearTimeout(this.filterTimer);
     this.dropdownOpen = false;
     this.dropdownElement.setAttribute('aria-expanded', "false");
-    setTimeout(() => {
+    this.filterTimer = setTimeout(() => {
       this.clearFilter();
+      this.changeDetector.detectChanges();
     }, 100);
   }
 

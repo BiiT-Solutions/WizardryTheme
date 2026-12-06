@@ -51,6 +51,7 @@
 <!-- ICON MODE -->
 @if (type == 'icon') {
   <button biit-icon
+    class="icon-trigger"
     [icon]="icon"
     (click)="!dropdownOpen ? openDropdown() : closeDropdown()"
     [checked]="dropdownOpen"

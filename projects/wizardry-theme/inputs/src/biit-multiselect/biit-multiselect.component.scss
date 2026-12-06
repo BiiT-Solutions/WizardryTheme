@@ -10,6 +10,10 @@ $description-color: var(--secondary-color);
 
 input::selection{ background-color:transparent }
 
+.icon-trigger {
+  display: block;
+}
+
 .biit-input {
   display: flex;
   min-width: 12.8rem;

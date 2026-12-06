@@ -1,12 +1,12 @@
 import {IterableDiffers} from '@angular/core';
-import {TestBed} from '@angular/core/testing';
+import {fakeAsync, TestBed, tick} from '@angular/core/testing';
 import {BiitMultiselectComponent, BiitMultiselectType} from './biit-multiselect.component';
 
 describe('BiitMultiselectComponent', () => {
   function createComponent() {
     TestBed.configureTestingModule({});
     const elementRefStub = {nativeElement: {querySelector: () => null, contains: () => false}};
-    return new BiitMultiselectComponent(elementRefStub as any, TestBed.inject(IterableDiffers));
+    return new BiitMultiselectComponent(elementRefStub as any, TestBed.inject(IterableDiffers), {detectChanges: () => {}} as any);
   }
 
   it('should create', () => {
@@ -38,5 +38,20 @@ describe('BiitMultiselectComponent', () => {
 
     expect(component.currentValues).toEqual([]);
   });
-});
 
+  it('updates the view when the dropdown opens asynchronously', fakeAsync(() => {
+    const component = createComponent();
+    const dropdown = document.createElement('div');
+    spyOnProperty(component, 'dropdownElement').and.returnValue(dropdown);
+    spyOn<any>(component, 'setTooltipComponentProperties');
+    const detectChanges = spyOn((component as any).changeDetector, 'detectChanges');
+    component.type = BiitMultiselectType.ICON;
+
+    component.openDropdown();
+    tick(100);
+
+    expect(component.dropdownOpen).toBeTrue();
+    expect(dropdown.getAttribute('aria-expanded')).toBe('true');
+    expect(detectChanges).toHaveBeenCalled();
+  }));
+});
