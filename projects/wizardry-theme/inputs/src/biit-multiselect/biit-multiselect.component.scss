@@ -11,7 +11,7 @@ $description-color: var(--secondary-color);
 input::selection{ background-color:transparent }
 
 .icon-trigger {
-  display: block;
+  display: flex;
 }
 
 .biit-input {
