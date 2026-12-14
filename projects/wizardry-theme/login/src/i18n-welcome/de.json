@@ -1,2 +1,6 @@
 {
+  "warning_window": {
+    "tittle": "Achtung!",
+    "content": "Bitte planen Sie 5 bis 10 Minuten zum Ausfüllen des Fragebogens ein. Stellen Sie beim Zugriff auf das System sicher, dass Sie genügend Zeit haben, und klicken Sie anschließend auf „Senden“."
+  }
 }

@@ -1,3 +1,6 @@
 {
-
+  "warning_window": {
+    "tittle": "Atenció!",
+    "content": "Dediqueu entre 5 i 10 minuts a completar el qüestionari. Quan accediu al sistema, assegureu-vos que teniu prou temps per acabar-lo i recordeu fer clic al botó «enviar» quan hàgiu acabat."
+  }
 }
