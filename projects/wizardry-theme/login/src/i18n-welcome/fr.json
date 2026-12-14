@@ -1,2 +1,6 @@
 {
+  "warning_window": {
+    "tittle": "Attention !",
+    "content": "Veuillez prévoir 5 à 10 minutes pour remplir le questionnaire. Lorsque vous accédez au système, assurez-vous d'avoir suffisamment de temps pour le terminer et n'oubliez pas de cliquer sur « envoyer » une fois terminé."
+  }
 }

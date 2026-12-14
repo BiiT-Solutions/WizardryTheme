@@ -1,2 +1,6 @@
 {
+  "warning_window": {
+    "tittle": "Attenzione!",
+    "content": "Dedica da 5 a 10 minuti alla compilazione del questionario. Quando accedi al sistema, assicurati di avere abbastanza tempo per completarlo e ricordati di fare clic su «invia» al termine."
+  }
 }
