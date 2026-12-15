@@ -10,6 +10,7 @@
                       currentValue && !label ? currentValue :
                       currentValue && currentValue[label] ? currentValue[label] : ''"
         (ngModelChange)="filterText = $event; handleFilter()"
+        [attr.aria-label]="title"
         (pointerdown)="!dropdownOpen && !isDisabled && openDropdown()"
            [placeholder]="dropdownOpen && currentValue && !label ? currentValue :
                           dropdownOpen && currentValue && currentValue[label] ? currentValue[label] : ''"

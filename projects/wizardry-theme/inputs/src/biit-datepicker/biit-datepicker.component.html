@@ -210,6 +210,7 @@
   <div class="biit-input" [class.disabled]="disabled" [class.readonly]="readonly" >
     <div class="input-container">
       <input class="input-object"
+             [attr.aria-label]="_placeholder"
              [ngModel]="value && !timePicker ? (value | date: 'yyyy-MM-dd') :
                         value && timePicker ? (value | date: 'yyyy-MM-dd\THH:mm') :
                         undefined"

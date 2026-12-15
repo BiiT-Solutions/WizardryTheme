@@ -101,13 +101,16 @@ $active: var(--active-color);
   height: calc(2rem + 3px);
   display: flex;
 
-  div {
+  button {
     display: flex;
     flex-grow: 1;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    font: inherit;
     background: transparent;
     color: $idle;
 

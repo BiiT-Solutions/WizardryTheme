@@ -10,5 +10,6 @@
   "no": "No",
   "total": "Total",
   "selected": "Seleccionados",
-  "empty-message": "No hay resultados que mostrar."
+  "empty-message": "No hay resultados que mostrar.",
+  "current-page": "Página actual"
 }
