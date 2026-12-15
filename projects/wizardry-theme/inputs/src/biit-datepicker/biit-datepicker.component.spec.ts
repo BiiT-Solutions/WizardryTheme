@@ -54,7 +54,10 @@ describe('BiitDatePickerComponent', () => {
     expect((component as any).viewerDate).toBeDefined();
   });
 
-  it('uses native keyboard-accessible buttons to change minutes in calendar mode', async () => {
+  it.each([
+    {mode: 'calendar', calendarMode: true, buttonIndex: 0, expectedMinutes: 29},
+    {mode: 'dropdown', calendarMode: false, buttonIndex: 1, expectedMinutes: 31}
+  ])('uses native buttons to change minutes in $mode mode', async ({calendarMode, buttonIndex, expectedMinutes}) => {
     await TestBed.configureTestingModule({
       imports: [BiitDatePickerModule],
       providers: [
@@ -65,42 +68,22 @@ describe('BiitDatePickerComponent', () => {
     }).compileComponents();
     const fixture = TestBed.createComponent(BiitDatePickerComponent);
     const component = fixture.componentInstance;
-    component.isCalendarMode = true;
-    component.timePicker = true;
-    const original = new Date(2026, 4, 3, 10, 30);
-    component.writeValue(original);
-    fixture.detectChanges();
-
-    const columns = fixture.nativeElement.querySelectorAll('.time-picker .column');
-    const decreaseMinute = columns[1].querySelector('button.secondary') as HTMLButtonElement;
-    expect(decreaseMinute.type).toBe('button');
-    decreaseMinute.click();
-    expect((component as any).value.getHours()).toBe(10);
-    expect((component as any).value.getMinutes()).toBe(29);
-  });
-
-  it('uses native buttons to change minutes in dropdown mode', async () => {
-    await TestBed.configureTestingModule({
-      imports: [BiitDatePickerModule],
-      providers: [
-        provideTransloco({config: {availableLangs: ['en'], defaultLang: 'en'}, loader: TranslationLoader}),
-        provideTranslocoLocale(),
-        {provide: BiitIconService, useValue: {getIcon: () => '', registerIcons: () => {}}}
-      ]
-    }).compileComponents();
-    const fixture = TestBed.createComponent(BiitDatePickerComponent);
-    const component = fixture.componentInstance;
+    component.isCalendarMode = calendarMode;
     component.timePicker = true;
     component.writeValue(new Date(2026, 4, 3, 10, 30));
-    (component as any).dropdownOpen = true;
+    (component as any).dropdownOpen = !calendarMode;
     fixture.detectChanges();
 
     const columns = fixture.nativeElement.querySelectorAll('.time-picker .column');
-    const increaseMinute = columns[1].querySelectorAll('button.secondary')[1] as HTMLButtonElement;
-    expect(increaseMinute.type).toBe('button');
-    increaseMinute.click();
+    const minuteButton = columns[1].querySelectorAll('button.secondary')[buttonIndex] as HTMLButtonElement;
+    expect(minuteButton.type).toBe('button');
+    minuteButton.click();
     expect((component as any).value.getHours()).toBe(10);
-    expect((component as any).value.getMinutes()).toBe(31);
+    expect((component as any).value.getMinutes()).toBe(expectedMinutes);
+    fixture.nativeElement.querySelector('.month-label').click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.year-view')).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('.year-view button.item').length).toBe(12);
   });
 });
 

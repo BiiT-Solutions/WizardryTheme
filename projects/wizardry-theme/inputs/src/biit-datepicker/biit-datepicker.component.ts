@@ -148,7 +148,9 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
 
   changeView() {
     this.monthSelector = !this.monthSelector;
-    this.setPopupComponentProperties();
+    if (!this.calendarMode) {
+      this.setPopupComponentProperties();
+    }
   }
 
   openDropdown() {
