@@ -27,6 +27,7 @@ Coverage reports are written under `coverage/unit-tests/`.
 For accessible slider controls, set `ariaLabel` on single-value and option
 sliders, and `minimumAriaLabel` / `maximumAriaLabel` on range sliders. Supply
 localized, context-specific names; the defaults are generic English labels.
+The ternary toggle also accepts `ariaLabel` for its three-state checkbox.
 
 # Adding a new component
 

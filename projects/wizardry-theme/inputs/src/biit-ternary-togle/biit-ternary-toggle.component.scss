@@ -63,6 +63,11 @@ $_44px: 2.2em;
   align-items: center;
   position: relative;
   height: 1.2em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
 }
 
 .toggle-trail {
