@@ -69,7 +69,7 @@ export class BiitLoginComponent implements OnInit {
     this.onResetPassword = new EventEmitter<string>();
     this.onSignUp = new EventEmitter<SignUpRequest>();
     this.loginErrors = new Map<LoginErrors, string>();
-    const generatedId: number = Math.floor(Math.random() * (20 - 1 + 1) + 1);
+    const generatedId: number = this.secureRandomBelow(20) + 1;
     this.keyId = `${generatedId < 10 ? '0' : ''}${generatedId}`
   }
 
@@ -178,7 +178,7 @@ export class BiitLoginComponent implements OnInit {
 
   public generatePassword(): string {
     const pattern: RegExp = /[A-Za-z\d@$!%*?&]/;
-    const randomSize: number = Math.floor(Math.random() * (this.PWD_MAX_LENGTH - this.PWD_MIN_LENGTH + 1))
+    const randomSize: number = this.secureRandomBelow(this.PWD_MAX_LENGTH - this.PWD_MIN_LENGTH + 1)
       + this.PWD_MIN_LENGTH;
     let password: string = '';
     while (password.length < randomSize) {
@@ -191,13 +191,19 @@ export class BiitLoginComponent implements OnInit {
   }
 
   private randomChar(): number {
-    if (window.crypto && window.crypto.getRandomValues) {
-      const buffer = new Uint8Array(new ArrayBuffer(1));
-      window.crypto.getRandomValues(buffer);
-      return buffer[0];
-    } else {
-      return Math.floor(Math.random() * 256);
+    if (!globalThis.crypto?.getRandomValues) {
+      throw new Error('Secure random number generation is unavailable');
     }
+    return globalThis.crypto.getRandomValues(new Uint8Array(1))[0];
+  }
+
+  private secureRandomBelow(limit: number): number {
+    const cutoff = 256 - (256 % limit);
+    let value: number;
+    do {
+      value = this.randomChar();
+    } while (value >= cutoff);
+    return value % limit;
   }
 
 
