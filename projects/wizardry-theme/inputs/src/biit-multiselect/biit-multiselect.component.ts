@@ -103,14 +103,14 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
 
   public hover = new MouseEvent('pointerover', {'bubbles': true});
 
-  private differ: IterableDiffer<string>;
+  private readonly differ: IterableDiffer<string>;
   private openTimer: ReturnType<typeof setTimeout>;
   private filterTimer: ReturnType<typeof setTimeout>;
 
   constructor(
-    private elem: ElementRef,
+    private readonly elem: ElementRef,
     iDiff: IterableDiffers,
-    private changeDetector: ChangeDetectorRef
+    private readonly changeDetector: ChangeDetectorRef
   ) {
     this.differ = iDiff.find(this.data).create();
   }

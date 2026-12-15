@@ -32,7 +32,7 @@ export class BiitIconComponent implements OnInit {
   private style: any;
   private pathStyle: any;
   private initialized: boolean = true; //avoids draw for each input while initializing.
-  public constructor(private element: ElementRef, private biitIconService: BiitIconService, @Optional() @Inject(DOCUMENT) private document: any) {
+  public constructor(private readonly element: ElementRef, private readonly biitIconService: BiitIconService, @Optional() @Inject(DOCUMENT) private readonly document: any) {
   }
 
   ngOnInit(): void {

@@ -52,7 +52,7 @@ export class BarChartComponent implements OnInit, OnChanges, AfterViewInit {
   yLegendMargin: number = 0;
   scroll$;
 
-  constructor(private ref: ElementRef) { }
+  constructor(private readonly ref: ElementRef) { }
 
   ngOnInit() {
     if (!this.data?.series?.length) {

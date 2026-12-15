@@ -71,12 +71,12 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   public get dropdownElement(): HTMLElement {return this.elem.nativeElement.querySelector('.dropdown-list')}
   public get inputElement(): HTMLElement {return this.elem.nativeElement.querySelector('.input-object')}
 
-  private differ: IterableDiffer<string>;
+  private readonly differ: IterableDiffer<string>;
 
   constructor(
-    private elem: ElementRef,
+    private readonly elem: ElementRef,
     iDiff: IterableDiffers,
-    private cdr: ChangeDetectorRef
+    private readonly cdr: ChangeDetectorRef
   ) {
     this.differ = iDiff.find(this.data).create();
   }

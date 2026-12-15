@@ -26,7 +26,7 @@ import {BiitTableActionResponse} from "./models/biit-table-action-response";
     standalone: false
 })
 export class BiitTableSelectableDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.isSelectable = true;
   }
 }
@@ -36,7 +36,7 @@ export class BiitTableSelectableDirective {
     standalone: false
 })
 export class BiitTableSelectableSingleDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.isSelectableSingle = true;
   }
 }
@@ -46,7 +46,7 @@ export class BiitTableSelectableSingleDirective {
     standalone: false
 })
 export class BiitTableSortableDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.isSortable = true;
   }
 }
@@ -56,7 +56,7 @@ export class BiitTableSortableDirective {
     standalone: false
 })
 export class BiitTableHeaderlessDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.hideHeader = true;
   }
 }
@@ -66,7 +66,7 @@ export class BiitTableHeaderlessDirective {
     standalone: false
 })
 export class BiitTableFooterlessDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.hideFooter = true;
   }
 }
@@ -131,8 +131,8 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
 
   private findTimeout: ReturnType<typeof setTimeout>;
 
-  constructor(private renderer: Renderer2,
-              private elem: ElementRef) {
+  constructor(private readonly renderer: Renderer2,
+              private readonly elem: ElementRef) {
   }
 
   ngOnInit(): void {

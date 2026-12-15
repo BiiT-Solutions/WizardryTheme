@@ -22,7 +22,7 @@ export class MetaFilterComponent implements OnInit {
   protected readonly FieldType = FieldType;
 
 
-  constructor(private fieldType: FieldTypePipe) {  }
+  constructor(private readonly fieldType: FieldTypePipe) {  }
 
   ngOnInit(): void {
     this.setFilters();

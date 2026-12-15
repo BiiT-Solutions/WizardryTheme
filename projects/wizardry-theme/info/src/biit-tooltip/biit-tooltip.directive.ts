@@ -15,7 +15,7 @@ export class BiitTooltipDirective {
   @Input() tooltip = '';
   @Input() ignorePadding: boolean = false;
 
-  constructor(private hostContainerRef: ViewContainerRef) { }
+  constructor(private readonly hostContainerRef: ViewContainerRef) { }
 
   public createTooltip(): ComponentRef<BiitTooltipComponent> {
     return this.hostContainerRef.createComponent(BiitTooltipComponent);

@@ -40,7 +40,7 @@ export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, 
   @ViewChild('rangerVer') slider: ElementRef;
   @ViewChild('tooltip') tooltip: ElementRef;
 
-  constructor(private cdRef: ChangeDetectorRef) {
+  constructor(private readonly cdRef: ChangeDetectorRef) {
   }
 
   onChange = (_: any) => {

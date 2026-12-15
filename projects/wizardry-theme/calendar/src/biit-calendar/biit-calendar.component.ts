@@ -52,13 +52,13 @@ export class BiitCalendarComponent implements OnInit, AfterViewInit, CalendarUti
   @Output() onEventDblClick: EventEmitter<CalendarEventClickEvent> = new EventEmitter<CalendarEventClickEvent>();
   @Output() onCreatedEvent: EventEmitter<CalendarEvent> = new EventEmitter<CalendarEvent>();
   protected locale: Locale;
-  private weekStartsOn: 1 = 1;
+  private readonly weekStartsOn: 1 = 1;
 
   $calendarEvent = castTo<CalendarEvent>();
 
-  constructor(private transloco: TranslocoService,
-              private cdr: ChangeDetectorRef,
-              private elem: ElementRef) { }
+  constructor(private readonly transloco: TranslocoService,
+              private readonly cdr: ChangeDetectorRef,
+              private readonly elem: ElementRef) { }
 
   customHeaderDate(date: Date): string {
         throw new Error('Method not implemented.');

@@ -50,7 +50,7 @@ export class HeatmapChartComponent implements OnInit, OnChanges {
   @Input() public title = '';
   @Input() public itemsPerPage = 20;
 
-  constructor(private biitIconService: BiitIconService) {
+  constructor(private readonly biitIconService: BiitIconService) {
     biitIconService.registerIcons(completeIconSet);
   }
 
