@@ -1,4 +1,4 @@
-import type {Meta, StoryFn} from '@storybook/angular';
+import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {BiitNavMenuModule} from '../../../projects/wizardry-theme/navigation/src/biit-nav-menu/biit-nav-menu.module';
 import {BiitNavMenuComponent} from '../../../projects/wizardry-theme/navigation/src/biit-nav-menu/biit-nav-menu.component';

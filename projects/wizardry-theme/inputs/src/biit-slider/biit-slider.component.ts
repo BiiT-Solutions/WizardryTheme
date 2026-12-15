@@ -64,7 +64,7 @@ export class BiitSliderComponent implements ControlValueAccessor, AfterViewCheck
     this.slider.nativeElement.style.background = `linear-gradient(to right, var(--main-color) ${progress}%, #D7D7D7 ${progress}%)`;
 
     // Set slider tooltip position
-    const tooltipPosition = (parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.15) - (progress * 0.2);
+    const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.15) - (progress * 0.2);
     tooltip.innerHTML = `<span>${slider.value}</span>`;
     tooltip.style.left = `calc(${progress}% + (${tooltipPosition}px))`;
   }

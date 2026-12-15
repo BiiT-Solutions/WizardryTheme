@@ -92,7 +92,7 @@ export class BiitSliderOptionComponent implements ControlValueAccessor, AfterVie
     tooltip.innerHTML = `<span>${this.data[slider.value].value}</span>`;
 
     // Set slider tooltip position
-    const tooltipPosition = (parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
+    const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
 
     if (!this.inverted) {
       tooltip.firstChild.style.left = '-50%';

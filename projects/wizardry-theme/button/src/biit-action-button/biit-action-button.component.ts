@@ -25,7 +25,7 @@ export class BiitActionButtonComponent implements AfterContentInit {
 
   positionStyle(): Object {
     const parentBoundingRect = this.elementRef.nativeElement.parentElement.getBoundingClientRect();
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
     const fabWidth = (rem * 2.125) + 6;
     const desiredOffsetX = (rem * 1.5) + this.additionalX;
     const desiredOffsetY = rem + this.additionalY;

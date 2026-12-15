@@ -184,7 +184,7 @@ export class BiitPaginatorComponent {
       if (this.pageInput?.nativeElement) {
         this.pageInput.nativeElement.style.width =
           this.totalPagesLabel.nativeElement.offsetWidth * 2
-          + 2.1 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+          + 2.1 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
           + 'px';
       }
     }
@@ -193,7 +193,7 @@ export class BiitPaginatorComponent {
   }
 
   setInputValue(event: Event) {
-    let selectedPage = parseFloat((event.target as HTMLInputElement).value);
+    let selectedPage = Number.parseFloat((event.target as HTMLInputElement).value);
     if (selectedPage > this.totalPages) {
       (event.target as HTMLInputElement).value = this.totalPages.toString();
       selectedPage = this.totalPages;

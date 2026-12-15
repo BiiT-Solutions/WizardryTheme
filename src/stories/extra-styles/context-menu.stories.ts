@@ -1,4 +1,4 @@
-import type {Meta, StoryFn} from '@storybook/angular';
+import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {BiitNavUserComponent} from '@biit-solutions/wizardry-theme/navigation';
 import {ContextMenuModule} from "@perfectmemory/ngx-contextmenu";

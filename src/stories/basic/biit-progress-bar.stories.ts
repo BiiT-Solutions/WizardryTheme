@@ -1,4 +1,4 @@
-import {Meta, moduleMetadata, StoryFn} from "@storybook/angular";
+import {moduleMetadata, StoryFn} from "@storybook/angular";
 import {BiitProgressBarComponent, BiitProgressBarModule, BiitProgressBarType} from '@biit-solutions/wizardry-theme/info';
 
 export default {

@@ -23,7 +23,7 @@ import {
 } from "date-fns";
 import {EventColor} from "../utils/event-color";
 import {CalendarEventTimesChangedEvent, CalendarEventTimesChangedEventType} from "angular-calendar";
-import {finalize, fromEvent, merge, Subject, takeUntil} from "rxjs";
+import {finalize, fromEvent, Subject, takeUntil} from "rxjs";
 import {CalendarEventClickEvent} from "./models/calendar-event-click-event";
 import {ContextMenuComponent} from "@perfectmemory/ngx-contextmenu";
 import {CalendarUtility} from "./calendar-utility";

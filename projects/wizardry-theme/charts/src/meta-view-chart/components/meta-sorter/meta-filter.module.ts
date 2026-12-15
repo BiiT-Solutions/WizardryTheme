@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MetaFilterComponent } from './meta-filter.component';
-import {BiitInputTextModule, BiitToggleModule} from "@biit-solutions/wizardry-theme/inputs";
+import {BiitInputTextModule} from "@biit-solutions/wizardry-theme/inputs";
 import {FormsModule} from "@angular/forms";
 import {PipesModule} from "../../pipes/pipes.module";
 import {BarRangeModule} from "../bar-range/bar-range.module";
