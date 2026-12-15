@@ -338,7 +338,7 @@ $disabled-outer-day: var(--selected-color);
   }
 }
 
-@-moz-document url-prefix() {
+@supports (-moz-appearance: none) {
   .input-object {
     padding-top: 0.55em !important;
   }

@@ -146,7 +146,7 @@ input[type="checkbox"] {
 }
 
 // Fix for Firefox browser (not compatible with :has as May 2023)
-@-moz-document url-prefix() {
+@supports (-moz-appearance: none) {
   input:checked ~ .toggle-switch {
     .toggle-trail {
       background: $trail-selected-color;
