@@ -26,9 +26,9 @@ describe('BiitVerticalMenuComponent', () => {
 
   it('opens and closes the menu', () => {
     component.toggleMenu();
-    expect(component.open).toBeTrue();
+    expect(component.open).toBe(true);
 
     component.onSelect('item');
-    expect(component.open).toBeFalse();
+    expect(component.open).toBe(false);
   });
 });

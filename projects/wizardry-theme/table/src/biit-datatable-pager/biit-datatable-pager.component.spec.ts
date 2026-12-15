@@ -7,6 +7,8 @@ import {of} from 'rxjs';
 import {BiitIconService} from '@biit-solutions/wizardry-theme/icon';
 import {BiitDatatablePagerComponent} from './biit-datatable-pager.component';
 import {BiitDatatablePagerModule} from './biit-datatable-pager.module';
+import {BiitTooltipDirective} from '../../../info/src/biit-tooltip/biit-tooltip.directive';
+import tableEn from '../i18n/en.json';
 
 // The pager extends `DatatablePagerComponent` of @siemens/ngx-datatable, which resolves the
 // parent datatable through DI. Therefore it can only be instantiated inside a datatable.
@@ -26,13 +28,13 @@ class PagerTestHostComponent {
 }
 
 class BiitIconServiceStub {
-  registerIcons = jasmine.createSpy('registerIcons');
-  getIcon = jasmine.createSpy('getIcon').and.returnValue('');
+  registerIcons = vi.fn().mockName('registerIcons');
+  getIcon = vi.fn().mockName('getIcon').mockReturnValue('');
 }
 
 class TranslocoLoaderStub implements TranslocoLoader {
-  getTranslation(): any {
-    return of({});
+  getTranslation(path: string): any {
+    return of(path === 'wizardry-theme/table/en' ? tableEn : {});
   }
 }
 
@@ -64,6 +66,18 @@ describe('BiitDatatablePagerComponent', () => {
     createPager();
 
     expect(iconService.registerIcons).toHaveBeenCalled();
+  });
+
+  it('renders translated page navigation tooltips', () => {
+    const fixture = TestBed.createComponent(PagerTestHostComponent);
+    fixture.detectChanges();
+
+    const buttons = fixture.debugElement.queryAll(By.directive(BiitTooltipDirective));
+    const tooltips = buttons.map(button => button.injector.get(BiitTooltipDirective).tooltip);
+    expect(tooltips).toEqual([
+      tableEn['first-page'], tableEn['previous-page'],
+      tableEn['next-page'], tableEn['last-page']
+    ]);
   });
 
   it('enforces min and max values only when input is not empty', () => {

@@ -45,9 +45,6 @@ testem.log
 .DS_Store
 Thumbs.db
 
-# Angular generated files
-package-lock.json
-
 # Storybook generated files
 documentation.json
 

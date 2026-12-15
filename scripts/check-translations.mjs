@@ -2,7 +2,16 @@ import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 
 const languages = ['en', 'es', 'ca', 'de', 'fr', 'it', 'nl'];
-const scopes = ['utils/src/i18n', 'login/src/i18n-welcome'];
+const scopes = [
+  'calendar/src/i18n',
+  'charts/src/i18n',
+  'info/src/i18n',
+  'inputs/src/i18n',
+  'login/src/i18n',
+  'login/src/i18n-welcome',
+  'table/src/i18n',
+  'utils/src/i18n'
+];
 const base = resolve('projects/wizardry-theme');
 const errors = [];
 
@@ -50,5 +59,5 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('Translation catalogs verified for utils and login-welcome.');
+  console.log(`Translation catalogs verified for ${scopes.length} scopes and ${languages.length} languages.`);
 }

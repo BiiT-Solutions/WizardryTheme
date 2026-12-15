@@ -70,8 +70,8 @@ describe('BiitTableComponent', () => {
 
     component.setColumnVisibility([visible]);
 
-    expect(component.columns[0].visible).toBeTrue();
-    expect(component.columns[1].visible).toBeFalse();
+    expect(component.columns[0].visible).toBe(true);
+    expect(component.columns[1].visible).toBe(false);
   });
 });
 

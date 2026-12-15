@@ -2,18 +2,18 @@ import {EventColor} from './event-color';
 
 describe('EventColor', () => {
   it('keeps non-barred palettes with barred=false', () => {
-    expect(EventColor.RED.barred).toBeFalse();
-    expect(EventColor.GREEN.barred).toBeFalse();
-    expect(EventColor.YELLOW.barred).toBeFalse();
-    expect(EventColor.BLUE.barred).toBeFalse();
-    expect(EventColor.PURPLE.barred).toBeFalse();
-    expect(EventColor.GREY.barred).toBeFalse();
+    expect(EventColor.RED.barred).toBe(false);
+    expect(EventColor.GREEN.barred).toBe(false);
+    expect(EventColor.YELLOW.barred).toBe(false);
+    expect(EventColor.BLUE.barred).toBe(false);
+    expect(EventColor.PURPLE.barred).toBe(false);
+    expect(EventColor.GREY.barred).toBe(false);
   });
 
   it('marks barred palettes with barred=true', () => {
-    expect(EventColor.BARRED_BLUE.barred).toBeTrue();
-    expect(EventColor.BARRED_GREY.barred).toBeTrue();
-    expect(EventColor.BARRED_YELLOW.barred).toBeTrue();
+    expect(EventColor.BARRED_BLUE.barred).toBe(true);
+    expect(EventColor.BARRED_GREY.barred).toBe(true);
+    expect(EventColor.BARRED_YELLOW.barred).toBe(true);
   });
 
   it('uses white secondary for empty palettes', () => {

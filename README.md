@@ -4,6 +4,26 @@ This project contains all common components that are used among all Angular proj
 
 [https://biit-solutions.github.io/WizardryTheme](https://biit-solutions.github.io/WizardryTheme)
 
+## Tests
+
+Unit tests for the demo application and all library entry points run with
+Vitest. Angular's Zone.js testing support is enabled for `fakeAsync` tests.
+The test build uses JIT because many library tests instantiate non-standalone
+components outside their declaring modules; `npm run build-library` separately
+checks the library's Angular compilation.
+
+```sh
+npm ci --ignore-scripts
+npm test                    # Run all tests with jsdom
+npm run test:browser        # Run in headless Chromium
+npm run test:coverage       # Run with coverage in jsdom
+npm run test:ci             # Check translations and run browser tests with coverage
+```
+
+Browser tests need Chrome/Chromium installed. Set `CHROME_BIN` to its executable
+when necessary, or install Playwright's Chromium with `npx playwright install chromium`.
+Coverage reports are written under `coverage/unit-tests/`.
+
 # Adding a new component
 
 On the path `projects/wizardry-theme` generate a folder for your component. Inside this folder must exist a `src` component a

@@ -33,7 +33,7 @@ describe('Info family', () => {
     component.emitClick(true);
     expect(actionCount).toBe(1);
     component.ngOnDestroy();
-    expect(completed).toBeTrue();
+    expect(completed).toBe(true);
   });
   it('syncs snackbar notifications from the service stream', () => {
     const service = new SnackbarServiceStub();

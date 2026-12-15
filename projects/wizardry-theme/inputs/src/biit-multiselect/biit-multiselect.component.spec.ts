@@ -42,15 +42,15 @@ describe('BiitMultiselectComponent', () => {
   it('updates the view when the dropdown opens asynchronously', fakeAsync(() => {
     const component = createComponent();
     const dropdown = document.createElement('div');
-    spyOnProperty(component, 'dropdownElement').and.returnValue(dropdown);
-    spyOn<any>(component, 'setTooltipComponentProperties');
-    const detectChanges = spyOn((component as any).changeDetector, 'detectChanges');
+    vi.spyOn(component, 'dropdownElement', 'get').mockReturnValue(dropdown);
+    vi.spyOn(component as any, 'setTooltipComponentProperties').mockImplementation(() => {});
+    const detectChanges = vi.spyOn((component as any).changeDetector, 'detectChanges').mockImplementation(() => {});
     component.type = BiitMultiselectType.ICON;
 
     component.openDropdown();
     tick(100);
 
-    expect(component.dropdownOpen).toBeTrue();
+    expect(component.dropdownOpen).toBe(true);
     expect(dropdown.getAttribute('aria-expanded')).toBe('true');
     expect(detectChanges).toHaveBeenCalled();
   }));

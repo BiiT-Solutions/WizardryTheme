@@ -4,7 +4,7 @@ describe('IsTodayPipe', () => {
   it('returns true for current day', () => {
     const pipe = new IsTodayPipe();
 
-    expect(pipe.transform(new Date())).toBeTrue();
+    expect(pipe.transform(new Date())).toBe(true);
   });
 
   it('returns false for another day', () => {
@@ -12,7 +12,7 @@ describe('IsTodayPipe', () => {
     const otherDay = new Date();
     otherDay.setDate(otherDay.getDate() - 1);
 
-    expect(pipe.transform(otherDay)).toBeFalse();
+    expect(pipe.transform(otherDay)).toBe(false);
   });
 });
 

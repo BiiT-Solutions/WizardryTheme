@@ -19,7 +19,7 @@ describe('BiitSliderComponent', () => {
     component.min = 0;
     component.max = 10;
     component.writeValue([2, 8]);
-    spyOn(component, 'progressScript').and.stub();
+    vi.spyOn(component, 'progressScript').mockImplementation(() => {});
     fixture.detectChanges();
   });
 

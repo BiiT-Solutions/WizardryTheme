@@ -7,8 +7,8 @@ describe('CalendarEvent', () => {
 
     expect(event.color).toEqual(EventColor.RED);
     expect(event.actions).toEqual([]);
-    expect(event.allDay).toBeFalse();
-    expect(event.draggable).toBeTrue();
+    expect(event.allDay).toBe(false);
+    expect(event.draggable).toBe(true);
   });
 
   it('creates resize handles when resizable and not readonly', () => {
