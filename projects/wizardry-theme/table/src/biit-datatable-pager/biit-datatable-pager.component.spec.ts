@@ -78,6 +78,8 @@ describe('BiitDatatablePagerComponent', () => {
       tableEn['first-page'], tableEn['previous-page'],
       tableEn['next-page'], tableEn['last-page']
     ]);
+    expect(fixture.nativeElement.querySelector('#current-page').getAttribute('aria-label'))
+      .toBe(tableEn['current-page']);
   });
 
   it('enforces min and max values only when input is not empty', () => {

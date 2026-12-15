@@ -3,18 +3,20 @@
     <div id="login-tabs"
       class="tab-buttons"
       >
-      <div id="tab-login"
+      <button type="button" id="tab-login"
+        [attr.aria-pressed]="!signUpView"
         [class.selected]="!signUpView"
         (click)="signUpView = false"
         >
         {{ t('login.log_in') }}
-      </div>
-      <div id="tab-signup"
+      </button>
+      <button type="button" id="tab-signup"
+        [attr.aria-pressed]="signUpView"
         [class.selected]="signUpView"
         (click)="signUpView = true"
         >
         {{ t('login.sign_up') }}
-      </div>
+      </button>
     </div>
   }
   <div class="login-container" [class.allow-signup]="allowSignUp">

@@ -17,6 +17,7 @@
     ></button>
     <div class="page-display" style="position: relative">
       <input #pageInput id="current-page"
+        [attr.aria-label]="t('table.current-page')"
         [ngModel]="paginator?.currentPage"
         type="number"
         [min]="1"

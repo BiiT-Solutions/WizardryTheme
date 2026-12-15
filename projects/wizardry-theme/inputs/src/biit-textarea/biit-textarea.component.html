@@ -7,6 +7,7 @@
     }
     <textarea
       class="input-object" required
+      [attr.aria-label]="placeholder || fieldName"
       [(ngModel)]="value"
       (ngModelChange)="this.onChange($event);"
       (keydown.enter)="onActionPerformed.emit(value)"
