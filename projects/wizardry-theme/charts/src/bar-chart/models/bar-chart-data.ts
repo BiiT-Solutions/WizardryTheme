@@ -8,9 +8,9 @@ export class BarChartData {
   constructor(series: BarChartSeries[], legend: string[], orientation?: BarChartOrientation, stacked?: boolean, stackType?: '100%' | 'normal') {
     this.series = series;
     this.legend = legend;
-    this.orientation = orientation ? orientation : BarChartOrientation.VERTICAL;
+    this.orientation = orientation || BarChartOrientation.VERTICAL;
     this.stacked = !!stacked;
-    this.stackType = stackType ? stackType : undefined;
+    this.stackType = stackType || undefined;
   }
 }
 
@@ -24,7 +24,7 @@ export class BarChartSeries {
     this.name = name;
     this.data = data;
     this.color = color;
-    this.group = group ? group : undefined;
+    this.group = group || undefined;
   }
 }
 
@@ -35,7 +35,7 @@ export class BarChartSeriesData {
 
   constructor(value: number, goals?: BarChartGoal[]) {
     this.y = value;
-    this.goals = goals ? goals : [];
+    this.goals = goals || [];
   }
 }
 

@@ -2,12 +2,12 @@ import type {Meta, StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {
   MetaViewChartComponent,
-  MetaViewChartModule
+  MetaViewChartModule,
+  MetaViewData
 } from "@biit-solutions/wizardry-theme/charts";
 import {BiitIconService} from "@biit-solutions/wizardry-theme/icon";
 import {completeIconSet} from '@biit-solutions/biit-icons-collection';
 import { APP_INITIALIZER } from "@angular/core";
-import {MetaViewData} from "@biit-solutions/wizardry-theme/charts";
 import {View} from '../../../projects/wizardry-theme/charts/src/meta-view-chart/model/view';
 
 function biitIconServiceFactory(service: BiitIconService) {

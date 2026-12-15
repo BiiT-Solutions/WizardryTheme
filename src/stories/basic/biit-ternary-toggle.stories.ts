@@ -1,8 +1,7 @@
 import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {FormsModule} from '@angular/forms';
-import {BiitTernaryToggleModule} from '@biit-solutions/wizardry-theme/inputs';
-import {BiitTernaryToggleComponent} from '@biit-solutions/wizardry-theme/inputs';
+import {BiitTernaryToggleModule, BiitTernaryToggleComponent} from '@biit-solutions/wizardry-theme/inputs';
 
 export default {
   title: 'Basic/Inputs/Ternary Toggle',

@@ -17,6 +17,11 @@ describe('CalendarEvent', () => {
     expect(event.resizable).toEqual({beforeStart: true, afterEnd: true});
   });
 
+  it('respects an explicitly disabled draggable option', () => {
+    const event = new CalendarEvent(1, 'Fixed', new Date(), new Date(), false, false, undefined, undefined, false, false);
+    expect(event.draggable).toBe(false);
+  });
+
   it('copies and clones preserving data values', () => {
     const original = new CalendarEvent(10, 'Original', new Date('2026-05-10'), new Date('2026-05-11'), false, true, EventColor.BLUE, [], true, false, {owner: 'Pam'});
 

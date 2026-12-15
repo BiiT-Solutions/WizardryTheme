@@ -1,8 +1,7 @@
 import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {FormsModule} from '@angular/forms';
-import {BiitRadioButtonModule} from '@biit-solutions/wizardry-theme/inputs';
-import {BiitRadioButtonComponent} from '@biit-solutions/wizardry-theme/inputs';
+import {BiitRadioButtonModule, BiitRadioButtonComponent} from '@biit-solutions/wizardry-theme/inputs';
 import {BiitIconService} from '@biit-solutions/wizardry-theme/icon';
 import {completeIconSet} from '@biit-solutions/biit-icons-collection';
 import { APP_INITIALIZER } from '@angular/core';
