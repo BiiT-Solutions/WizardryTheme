@@ -272,8 +272,7 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
       dropdown.style.marginLeft = null;
     }
 
-    dropdown.classList.remove('onwards');
-    dropdown.classList.remove('downwards');
+    dropdown.classList.remove('onwards', 'downwards');
 
     if (!fitsBottom) {
       dropdown.classList.add('onwards');

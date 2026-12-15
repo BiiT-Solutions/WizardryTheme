@@ -5,7 +5,6 @@ import {
   ElementRef,
   forwardRef,
   Input,
-  OnInit,
   ViewChild
 } from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
@@ -23,7 +22,7 @@ import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
     ],
     standalone: false
 })
-export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, AfterViewChecked, OnInit {
+export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, AfterViewChecked {
   @Input() data: { value: string | number, label: string, description: string }[];
   @Input() inverted = false;
   @Input() showDescription = true;
@@ -62,9 +61,6 @@ export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, 
 
   writeValue(value: string | number): void {
     this.value = value;
-  }
-
-  ngOnInit() {
   }
 
   ngAfterViewChecked() {
