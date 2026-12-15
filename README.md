@@ -13,7 +13,7 @@ components outside their declaring modules; `npm run build-library` separately
 checks the library's Angular compilation.
 
 ```sh
-npm install
+npm ci --ignore-scripts
 npm test                    # Run all tests with jsdom
 npm run test:browser        # Run in headless Chromium
 npm run test:coverage       # Run with coverage in jsdom
