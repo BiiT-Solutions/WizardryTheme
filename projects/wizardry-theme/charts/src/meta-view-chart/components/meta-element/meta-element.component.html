@@ -5,6 +5,6 @@
     </div>
   }
   @if (icon) {
-    <svg [style]="styles" class="wh-100" [ngClass]="classes" [innerHTML]="icon | safeHtml" />
+    <svg [style]="styles" class="wh-100" [ngClass]="classes" [biitSanitizedSvg]="icon"></svg>
   }
 </div>
