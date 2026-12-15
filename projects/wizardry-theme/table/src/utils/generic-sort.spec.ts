@@ -47,5 +47,13 @@ describe('GenericSort', () => {
       '2026-05-02T00:00:00.000Z',
     ]);
   });
+
+  it('sorts dates in descending order and keeps equal values equal', () => {
+    const data = [{created: '2026-05-01'}, {created: '2026-05-02'}, {created: '2026-05-01'}];
+    const columns = [new BiitTableColumn('created', 'Created', undefined, BiitTableColumnFormat.DATE)];
+    const sorting = new BiitTableSorting('created', BiitTableSortingOrder.DESC);
+    expect(GenericSort.sort(data, sorting, columns).map(item => item.created))
+      .toEqual(['2026-05-02', '2026-05-01', '2026-05-01']);
+  });
 });
 

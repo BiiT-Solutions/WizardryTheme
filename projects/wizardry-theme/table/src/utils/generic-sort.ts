@@ -3,37 +3,25 @@ import {BiitTableSorting} from "../biit-table/models/biit-table-sorting";
 
 export class GenericSort {
   public static sort<T>(data: T[], sorting: BiitTableSorting, columns: BiitTableColumn[]): T[] {
-    if (sorting) {
-      return data.sort((a, b) => {
-        switch (columns.find(i => i.name == sorting.name).format) {
-          case BiitTableColumnFormat.BOOLEAN:
-            if (a[sorting.name] == b[sorting.name])
-              return 0;
-            if (sorting.order == 'asc') {
-              return a[sorting.name] ? -1 : 1;
-            } else {
-              return a[sorting.name] ? 1 : -1;
-            }
-          case BiitTableColumnFormat.DATE:
-            if (new Date(a[sorting.name]).getTime() == new Date(b[sorting.name]).getTime())
-              return 0;
-            if (sorting.order == 'asc') {
-              return (new Date(a[sorting.name]).getTime() > new Date(b[sorting.name]).getTime()) ? 1 : -1;
-            } else {
-              return (new Date(a[sorting.name]).getTime() > new Date(b[sorting.name]).getTime()) ? -1 : 1;
-            }
-          default:
-            if (a[sorting.name] == b[sorting.name])
-              return 0;
-            if (sorting.order == 'asc') {
-              return a[sorting.name] > b[sorting.name] ? 1 : -1;
-            } else {
-              return a[sorting.name] > b[sorting.name] ? -1 : 1;
-            }
-        }
-      });
-    } else {
+    if (!sorting) {
       return data;
     }
+    return data.sort((a, b) => {
+      const format = columns.find(i => i.name == sorting.name).format;
+      return GenericSort.compare(a[sorting.name], b[sorting.name], format, sorting.order === 'asc');
+    });
+  }
+
+  private static compare(a: any, b: any, format: BiitTableColumnFormat, ascending: boolean): number {
+    if (format === BiitTableColumnFormat.DATE) {
+      a = new Date(a).getTime();
+      b = new Date(b).getTime();
+    }
+    if (a == b) return 0;
+    const direction = ascending ? 1 : -1;
+    if (format === BiitTableColumnFormat.BOOLEAN) {
+      return a ? -direction : direction;
+    }
+    return a > b ? direction : -direction;
   }
 }
