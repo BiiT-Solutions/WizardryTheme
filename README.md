@@ -24,6 +24,10 @@ Browser tests need Chrome/Chromium installed. Set `CHROME_BIN` to its executable
 when necessary, or install Playwright's Chromium with `npx playwright install chromium`.
 Coverage reports are written under `coverage/unit-tests/`.
 
+For accessible slider controls, set `ariaLabel` on single-value and option
+sliders, and `minimumAriaLabel` / `maximumAriaLabel` on range sliders. Supply
+localized, context-specific names; the defaults are generic English labels.
+
 # Adding a new component
 
 On the path `projects/wizardry-theme` generate a folder for your component. Inside this folder must exist a `src` component a

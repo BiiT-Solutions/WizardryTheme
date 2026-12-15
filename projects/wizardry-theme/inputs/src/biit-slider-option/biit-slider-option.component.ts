@@ -26,6 +26,8 @@ import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
 })
 export class BiitSliderOptionComponent implements ControlValueAccessor, AfterViewChecked, OnInit {
   @Input() data: { value: string | number, label: string, description: string }[];
+  /** Accessible name; callers can supply a localized, context-specific label. */
+  @Input() ariaLabel = 'Value';
   @Input() inverted = false;
   @Input() showTooltip: boolean = true;
 

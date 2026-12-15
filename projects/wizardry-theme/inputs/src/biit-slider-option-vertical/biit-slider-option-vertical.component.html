@@ -1,5 +1,7 @@
 <div class="slider-vertical">
   <input #rangerVer type="range"
+    [attr.aria-label]="ariaLabel"
+    [attr.aria-valuetext]="data?.[index]?.label"
     orient="vertical"
     class="vertical"
     [class.inverted]="inverted"

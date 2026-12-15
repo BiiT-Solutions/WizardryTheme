@@ -12,5 +12,7 @@
   "previous-months": "Mese precedente",
   "next-months": "Mese successivo",
   "previous-years": "Anno precedente",
-  "next-years": "Anno successivo"
+  "next-years": "Anno successivo",
+  "open-calendar": "Apri calendario",
+  "close-calendar": "Chiudi calendario"
 }

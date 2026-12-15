@@ -1,5 +1,6 @@
 <div class="slider">
   <input #ranger type="range"
+    [attr.aria-label]="ariaLabel"
     [(ngModel)]="value"
     (ngModelChange)="onChange(ranger.value);"
     [min]="min"

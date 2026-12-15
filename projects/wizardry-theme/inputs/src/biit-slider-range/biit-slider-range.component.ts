@@ -22,6 +22,9 @@ export class BiitSliderRangeComponent implements ControlValueAccessor, AfterView
   @Input() separator: number = 1;
   @Input() ticks: number;
   @Input() labels: string[] = [];
+  /** Accessible names; callers can supply localized, context-specific labels. */
+  @Input() minimumAriaLabel = 'Minimum value';
+  @Input() maximumAriaLabel = 'Maximum value';
 
   protected value: number[];
   protected disabled: boolean = false;
