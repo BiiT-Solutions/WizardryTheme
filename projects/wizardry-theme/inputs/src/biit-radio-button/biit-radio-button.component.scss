@@ -11,9 +11,7 @@ label {
   width: fit-content;
   min-height: 1.2em;
 
-  transition: 0.2s ease all;
-  -moz-transition: 0.2s ease all;
-  -webkit-transition: 0.2s ease all;
+  transition: color 0.2s ease;
 
   &.disabled {
     pointer-events: none;
@@ -67,9 +65,7 @@ input[type="radio"] {
   width: 0.9em;
   margin-top: 0.2em;
 
-  transition: 0.2s ease all;
-  -moz-transition: 0.2s ease all;
-  -webkit-transition: 0.2s ease all;
+  transition: transform 0.2s ease;
 }
 
 .description {

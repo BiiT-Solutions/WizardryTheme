@@ -12,9 +12,7 @@ $background-color: var(--secondary-color);
   box-sizing: border-box;
   pointer-events: none;
 
-  transition:0.5s ease all;
-  -moz-transition:0.5s ease all;
-  -webkit-transition:0.5s ease all;
+  transition: width 0.5s ease, height 0.5s ease, top 0.5s ease, left 0.5s ease;
 
   &.top .snackbar-element + .snackbar-element {
     margin-top: 1rem;
@@ -28,9 +26,7 @@ $background-color: var(--secondary-color);
   display: inline-flex;
   pointer-events: all;
 
-  transition:0.5s ease all;
-  -moz-transition:0.5s ease all;
-  -webkit-transition:0.5s ease all;
+  transition: margin 0.5s ease;
 }
 
 .top {

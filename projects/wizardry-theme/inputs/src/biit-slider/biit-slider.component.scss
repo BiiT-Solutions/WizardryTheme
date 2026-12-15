@@ -26,7 +26,7 @@ input[type="range"]::-webkit-slider-thumb {
   width: 0.9em;
   background-color: $bar-color;
   border: 0.3em solid $default-color;
-  transition: .2s ease-in-out;
+  transition: background-color .2s ease-in-out;
 }
 
 input[type="range"]::-webkit-slider-thumb:hover {
@@ -47,7 +47,7 @@ input[type="range"]::-moz-range-thumb {
   background-color: $bar-color;
   border: 0.3em solid $default-color;
   border-radius: 0;
-  transition: .2s ease-in-out;
+  transition: background-color .2s ease-in-out;
 }
 
 input[type="range"]::-moz-range-thumb:hover {

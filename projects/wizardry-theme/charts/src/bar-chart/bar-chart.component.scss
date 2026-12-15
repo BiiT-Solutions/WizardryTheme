@@ -8,7 +8,7 @@ $background-color: var(--chart-background);
   overflow: hidden;
   overflow-x: auto;
 
-  transition: 1s ease-in-out;
+  transition: width 1s ease-in-out, height 1s ease-in-out;
 
   ::ng-deep .apexcharts-tooltip {
     border: 1px solid $border-color;
