@@ -4,5 +4,13 @@
   "date-error": "La fecha seleccionada no es válida",
   "today": "Hoy",
   "done": "Hecho",
-  "back": "Volver"
+  "back": "Volver",
+  "previous-hours": "Hora anterior",
+  "next-hours": "Hora siguiente",
+  "previous-minutes": "Minuto anterior",
+  "next-minutes": "Minuto siguiente",
+  "previous-months": "Mes anterior",
+  "next-months": "Mes siguiente",
+  "previous-years": "Año anterior",
+  "next-years": "Año siguiente"
 }
