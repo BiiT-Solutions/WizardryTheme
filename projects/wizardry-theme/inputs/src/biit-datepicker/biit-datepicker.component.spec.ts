@@ -5,6 +5,7 @@ import {provideTransloco} from '@jsverse/transloco';
 import {provideTranslocoLocale} from '@jsverse/transloco-locale';
 import {of} from 'rxjs';
 import inputsEn from '../i18n/en.json';
+import {BiitIconService} from '@biit-solutions/wizardry-theme/icon';
 
 class TranslationLoader {
   getTranslation(path: string) {
@@ -58,7 +59,8 @@ describe('BiitDatePickerComponent', () => {
       imports: [BiitDatePickerModule],
       providers: [
         provideTransloco({config: {availableLangs: ['en'], defaultLang: 'en'}, loader: TranslationLoader}),
-        provideTranslocoLocale()
+        provideTranslocoLocale(),
+        {provide: BiitIconService, useValue: {getIcon: () => '', registerIcons: () => {}}}
       ]
     }).compileComponents();
     const fixture = TestBed.createComponent(BiitDatePickerComponent);
@@ -82,7 +84,8 @@ describe('BiitDatePickerComponent', () => {
       imports: [BiitDatePickerModule],
       providers: [
         provideTransloco({config: {availableLangs: ['en'], defaultLang: 'en'}, loader: TranslationLoader}),
-        provideTranslocoLocale()
+        provideTranslocoLocale(),
+        {provide: BiitIconService, useValue: {getIcon: () => '', registerIcons: () => {}}}
       ]
     }).compileComponents();
     const fixture = TestBed.createComponent(BiitDatePickerComponent);

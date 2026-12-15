@@ -12,5 +12,7 @@
   "previous-months": "Mes anterior",
   "next-months": "Mes següent",
   "previous-years": "Any anterior",
-  "next-years": "Any següent"
+  "next-years": "Any següent",
+  "open-calendar": "Obrir calendari",
+  "close-calendar": "Tancar calendari"
 }

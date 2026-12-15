@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BiitSliderRangeComponent } from './biit-slider-range.component';
+import {BiitSliderRangeModule} from './biit-slider-range.module';
 
 describe('BiitSliderComponent', () => {
   let component: BiitSliderRangeComponent;
@@ -36,5 +37,24 @@ describe('BiitSliderComponent', () => {
     component.checkValues('ranger1');
 
     expect((component as any).value[0]).toBe(6);
+  });
+});
+
+describe('BiitSliderRangeComponent accessibility', () => {
+  it('renders distinct, customizable names for the range handles', async () => {
+    await TestBed.configureTestingModule({imports: [BiitSliderRangeModule]}).compileComponents();
+    const fixture = TestBed.createComponent(BiitSliderRangeComponent);
+    const component = fixture.componentInstance;
+    component.min = 0;
+    component.max = 10;
+    component.ticks = 0;
+    component.minimumAriaLabel = 'Lower bound';
+    component.maximumAriaLabel = 'Upper bound';
+    component.writeValue([2, 8]);
+    fixture.detectChanges();
+
+    const inputs = fixture.nativeElement.querySelectorAll('input[type="range"]');
+    expect(inputs[0].getAttribute('aria-label')).toBe('Lower bound');
+    expect(inputs[1].getAttribute('aria-label')).toBe('Upper bound');
   });
 });

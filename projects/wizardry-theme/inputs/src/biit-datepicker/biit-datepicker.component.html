@@ -221,16 +221,17 @@
         [max]="max ? (max | date: 'yyyy-MM-dd') : undefined"
         [disabled]="disabled"
         >
-      <div class="input-show-icon-container"
+      <button type="button" class="input-show-icon-container"
+        [disabled]="disabled || readonly"
+        [attr.aria-label]="(dropdownOpen ? 'inputs.close-calendar' : 'inputs.open-calendar') | transloco"
+        [attr.aria-expanded]="dropdownOpen"
         [style.background]="dropdownOpen ? '#D9D9D9' : null"
-        (click)="dropdownOpen ? closeDropdown(): openDropdown()"
-        (keydown.enter)="dropdownOpen ? closeDropdown(): openDropdown()"
-        tabindex="0">
+        (click)="dropdownOpen ? closeDropdown(): openDropdown()">
         <biit-icon [name]="'calendar'"
           class="input-show-icon"
           [pathStyle]="{fill: dropdownOpen ? 'var(--main-color)' : 'var(--chart-component-color)'}"
         ></biit-icon>
-      </div>
+      </button>
       <div class="input-placeholder input-filled">
         {{_placeholder}}
         @if (required) {

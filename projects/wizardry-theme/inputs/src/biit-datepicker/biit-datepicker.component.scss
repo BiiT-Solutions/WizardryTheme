@@ -415,6 +415,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   justify-content: center;
   cursor: pointer;
   background: white;
+  padding: 0;
+  border: 0;
 
   &:hover, &:focus, &:focus-visible {
     background-color: $disabled-color;

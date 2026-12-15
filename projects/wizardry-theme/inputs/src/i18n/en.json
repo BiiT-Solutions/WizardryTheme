@@ -12,5 +12,7 @@
   "previous-months": "Previous month",
   "next-months": "Next month",
   "previous-years": "Previous year",
-  "next-years": "Next year"
+  "next-years": "Next year",
+  "open-calendar": "Open calendar",
+  "close-calendar": "Close calendar"
 }

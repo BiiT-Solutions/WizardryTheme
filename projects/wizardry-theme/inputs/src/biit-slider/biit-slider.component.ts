@@ -21,6 +21,8 @@ export class BiitSliderComponent implements ControlValueAccessor, AfterViewCheck
   @Input() step: number;
   @Input() ticks: number;
   @Input() labels: string[] = [];
+  /** Accessible name; callers can supply a localized, context-specific label. */
+  @Input() ariaLabel = 'Value';
   @Input() showTooltip: boolean = true;
 
   protected value: number;
