@@ -22,7 +22,9 @@ export class HeatmapChartData {
       const heatmapChartDataElement: HeatmapChartDataElement = new HeatmapChartDataElement();
       heatmapChartDataElement.name = metric;
 
-      const sortedMap: Map<string, number> = new Map([...values.get(metric).entries()].sort());
+      const sortedMap: Map<string, number> = new Map(
+        [...values.get(metric).entries()].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
+      );
       for (const point of sortedMap) {
         heatmapChartDataElement.data.push({x: point[0], y: point[1]});
       }

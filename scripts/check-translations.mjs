@@ -50,7 +50,7 @@ for (const scope of scopes) {
         continue;
       }
       const tokens = value => [...value.matchAll(/{{\s*[^{}]+?\s*}}|ERR_[A-Z0-9]+/g)]
-        .map(match => match[0].replace(/\s+/g, '')).sort().join('|');
+        .map(match => match[0].replace(/\s+/g, '')).sort((a, b) => a < b ? -1 : a > b ? 1 : 0).join('|');
       if (tokens(source) !== tokens(target)) errors.push(`${scope}/${language}: mismatched tokens in ${key}`);
     }
   }
