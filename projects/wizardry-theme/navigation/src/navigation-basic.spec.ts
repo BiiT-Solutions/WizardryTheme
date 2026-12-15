@@ -6,17 +6,17 @@ import {BiitNavUserComponent} from './biit-nav-user/biit-nav-user.component';
 import {BiitTabComponent} from './biit-tab-group/biit-tab.component';
 import {BiitTabGroupComponent} from './biit-tab-group/biit-tab-group.component';
 class ContextMenuServiceStub {
-  show = jasmine.createSpy('show');
+  show = vi.fn().mockName('show');
 }
 describe('Navigation basic family', () => {
   it('coerces left alignment in nav user', () => {
     const component = new BiitNavUserComponent();
     component.leftAlign = undefined as any;
     component.ngOnInit();
-    expect(component.leftAlign).toBeFalse();
+    expect(component.leftAlign).toBe(false);
     component.leftAlign = true as any;
     component.ngOnInit();
-    expect(component.leftAlign).toBeTrue();
+    expect(component.leftAlign).toBe(true);
   });
   it('activates tabs and emits tab clicks', () => {
     const component = new BiitTabGroupComponent();
@@ -33,25 +33,26 @@ describe('Navigation basic family', () => {
     component.header = new ElementRef(headerNative);
     component.onTabClick.subscribe(tab => clicked.push(tab));
     component.ngAfterViewInit();
-    expect(firstTab.active).toBeTrue();
+    expect(firstTab.active).toBe(true);
     expect(component.getActiveTab()).toBe(firstTab);
     component.activateTab(secondTab);
-    expect(firstTab.active).toBeFalse();
-    expect(secondTab.active).toBeTrue();
+    expect(firstTab.active).toBe(false);
+    expect(secondTab.active).toBe(true);
     expect(clicked).toEqual([firstTab, secondTab]);
   });
   it('switches to compact mode when headers wrap', () => {
     const component = new BiitTabGroupComponent();
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({fontSize: '16px'} as CSSStyleDeclaration);
     component.header = new ElementRef({
       querySelectorAll: () => [{firstChild: {offsetHeight: 100}}],
     });
     component.checkHeaders();
-    expect((component as any).compactMode).toBeTrue();
+    expect((component as any).compactMode).toBe(true);
   });
   it('updates nav menu arrows and opens the context menu with child routes', () => {
     const contextMenuService = new ContextMenuServiceStub();
     const component = new BiitNavMenuComponent({} as Router, contextMenuService as unknown as ContextMenuService<Route>);
-    const scrollBy = jasmine.createSpy('scrollBy');
+    const scrollBy = vi.fn().mockName('scrollBy');
     const nativeElement = {
       scrollWidth: 500,
       clientWidth: 100,
@@ -60,13 +61,13 @@ describe('Navigation basic family', () => {
     };
     component.menuCanvas = new ElementRef(nativeElement as any);
     (component as any).updateArrows();
-    expect(component.hasOverflow).toBeTrue();
-    expect(component.showLeft).toBeTrue();
-    expect(component.showRight).toBeTrue();
+    expect(component.hasOverflow).toBe(true);
+    expect(component.showLeft).toBe(true);
+    expect(component.showRight).toBe(true);
     component.scrollLeft();
     component.scrollRight();
     expect(scrollBy).toHaveBeenCalledTimes(2);
-    jasmine.clock().install();
+    vi.useFakeTimers();
     try {
       const route: Route = {
         path: 'parent',
@@ -79,13 +80,13 @@ describe('Navigation basic family', () => {
       } as HTMLDivElement;
       component.contextMenu = {} as any;
       component.onContextMenu(route, navItem);
-      jasmine.clock().tick(60);
+      vi.advanceTimersByTime(60);
       expect(component.contextMenuItems).toEqual([
-        jasmine.objectContaining({title: 'Child', path: 'child', parent: 'parent'}),
+        expect.objectContaining({title: 'Child', path: 'child', parent: 'parent'}),
       ]);
       expect(contextMenuService.show).toHaveBeenCalled();
     } finally {
-      jasmine.clock().uninstall();
+      vi.useRealTimers();
     }
   });
 });

@@ -15,9 +15,9 @@ describe('BiitDatePickerComponent', () => {
 
     component.ngOnInit();
 
-    expect((component as any).disabled).toBeTrue();
-    expect((component as any).readonly).toBeTrue();
-    expect((component as any).required).toBeFalse();
+    expect((component as any).disabled).toBe(true);
+    expect((component as any).readonly).toBe(true);
+    expect((component as any).required).toBe(false);
   });
 
   it('draws calendar grid on init', () => {
@@ -25,14 +25,14 @@ describe('BiitDatePickerComponent', () => {
     component.ngOnInit();
     const days = (component as any).days;
 
-    expect(Array.isArray(days)).toBeTrue();
+    expect(Array.isArray(days)).toBe(true);
     expect(days.length).toBeGreaterThan(0);
   });
 
   it('sets to today when requested', () => {
     const component = createComponent();
     component.ngOnInit();
-    const onChange = jasmine.createSpy('onChange');
+    const onChange = vi.fn().mockName('onChange');
     component.registerOnChange(onChange);
 
     component.setToday();

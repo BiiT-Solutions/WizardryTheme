@@ -6,7 +6,7 @@ describe('IsSameDayPipe', () => {
 
     const result = pipe.transform(new Date(2026, 4, 30, 9, 0), new Date(2026, 4, 30, 21, 0));
 
-    expect(result).toBeTrue();
+    expect(result).toBe(true);
   });
 
   it('returns false for different dates', () => {
@@ -14,7 +14,7 @@ describe('IsSameDayPipe', () => {
 
     const result = pipe.transform(new Date(2026, 4, 30), new Date(2026, 5, 1));
 
-    expect(result).toBeFalse();
+    expect(result).toBe(false);
   });
 });
 

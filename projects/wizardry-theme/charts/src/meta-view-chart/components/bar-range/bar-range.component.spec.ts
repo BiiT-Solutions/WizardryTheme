@@ -30,7 +30,7 @@ describe('BarRangeComponent', () => {
   });
 
   it('emits the selected range', () => {
-    const emitSpy = spyOn(component.rangeChange, 'emit');
+    const emitSpy = vi.spyOn(component.rangeChange, 'emit').mockImplementation(() => {});
 
     component['onRangeChange']([3, 7]);
 

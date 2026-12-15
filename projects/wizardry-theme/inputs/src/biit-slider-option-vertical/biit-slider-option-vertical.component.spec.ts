@@ -22,7 +22,7 @@ describe('BiitSliderComponent', () => {
       { value: 'b', label: 'B', description: '' }
     ];
     component.writeValue('a');
-    spyOn(component, 'progressScript').and.stub();
+    vi.spyOn(component, 'progressScript').mockImplementation(() => {});
     fixture.detectChanges();
   });
 

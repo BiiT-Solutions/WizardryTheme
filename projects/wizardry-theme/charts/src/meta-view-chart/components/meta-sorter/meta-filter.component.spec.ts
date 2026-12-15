@@ -28,7 +28,7 @@ describe('MetaSorterComponent', () => {
   });
 
   it('updates the filter when a text filter changes', () => {
-    const emitSpy = spyOn(component.filterChange, 'emit');
+    const emitSpy = vi.spyOn(component.filterChange, 'emit').mockImplementation(() => {});
 
     component.onFilterChanged('name', 'wizard');
 

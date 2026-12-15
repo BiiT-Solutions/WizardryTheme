@@ -84,14 +84,18 @@
             "buildTarget": "biit-frontend-components:build"
           }
         },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
+        "build-vitest": {
+          "builder": "@angular/build:application",
           "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "aot": false,
             "polyfills": [
               "zone.js",
-              "zone.js/testing"
+              "zone.js/testing",
+              "zone.js/plugins/vitest-patch"
             ],
-            "tsConfig": "tsconfig.spec.json",
+            "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
               "src/favicon.ico",
@@ -107,7 +111,7 @@
                 "node_modules"
               ]
             },
-            "scripts": []
+            "optimization": false
           }
         }
       }
@@ -132,19 +136,24 @@
             }
           },
           "defaultConfiguration": "production"
-        },
+        }
+      }
+    },
+    "unit-tests": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": ".",
+      "architect": {
         "test": {
-          "builder": "@angular-devkit/build-angular:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "tsConfig": "projects/wizardry-theme/tsconfig.spec.json",
-            "main": "projects/wizardry-theme/src/test.ts",
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ],
-            "include": [
-              "projects/wizardry-theme/**/*.spec.ts"
-            ]
+            "buildTarget": "biit-frontend-components:build-vitest",
+            "tsConfig": "tsconfig.spec.json",
+            "runnerConfig": "vitest.config.mts",
+            "include": ["src/**/*.spec.ts", "projects/wizardry-theme/**/*.spec.ts"],
+            "coverageReporters": ["html", "text-summary", "lcovonly", "json"],
+            "coverageExclude": ["**/*.html"],
+            "watch": false
           }
         }
       }

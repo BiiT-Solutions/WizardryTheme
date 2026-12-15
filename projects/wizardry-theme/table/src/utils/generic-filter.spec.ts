@@ -6,7 +6,7 @@ describe('GenericFilter', () => {
 
     const result = GenericFilter.filter(row, 'dwight');
 
-    expect(result).toBeTrue();
+    expect(result).toBe(true);
   });
 
   it('supports partial matching when includes=true', () => {
@@ -14,7 +14,7 @@ describe('GenericFilter', () => {
 
     const result = GenericFilter.filter(row, 'regional', true);
 
-    expect(result).toBeTrue();
+    expect(result).toBe(true);
   });
 
   it('searches recursively in nested arrays and objects', () => {
@@ -23,8 +23,8 @@ describe('GenericFilter', () => {
       owner: {team: {name: 'Scranton'}},
     };
 
-    expect(GenericFilter.filter(row, 'scranton')).toBeTrue();
-    expect(GenericFilter.filter(row, 'paper')).toBeTrue();
+    expect(GenericFilter.filter(row, 'scranton')).toBe(true);
+    expect(GenericFilter.filter(row, 'paper')).toBe(true);
   });
 
   it('limits search to provided params when params are set', () => {
@@ -36,8 +36,8 @@ describe('GenericFilter', () => {
     const onlyTitleMatch = GenericFilter.filter(row, 'administrator', true, false, ['title']);
     const excludedNameMatch = GenericFilter.filter(row, 'pam', true, false, ['title']);
 
-    expect(onlyTitleMatch).toBeTrue();
-    expect(excludedNameMatch).toBeFalse();
+    expect(onlyTitleMatch).toBe(true);
+    expect(excludedNameMatch).toBe(false);
   });
 });
 

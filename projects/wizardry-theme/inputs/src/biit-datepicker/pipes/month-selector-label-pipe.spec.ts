@@ -3,7 +3,7 @@ import {MonthSelectorLabelPipe} from './month-selector-label-pipe';
 
 describe('MonthSelectorLabelPipe', () => {
   it('builds month translation key and delegates to transloco', () => {
-    const selectTranslate = jasmine.createSpy('selectTranslate').and.returnValue(of('May'));
+    const selectTranslate = vi.fn().mockName('selectTranslate').mockReturnValue(of('May'));
     const translocoStub = {selectTranslate};
     const pipe = new MonthSelectorLabelPipe(translocoStub as any);
 

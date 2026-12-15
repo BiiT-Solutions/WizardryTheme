@@ -2,7 +2,7 @@ import {BiitDatatableComponent} from './biit-datatable.component';
 import {DatatableColumn} from './models/datatable-column';
 
 class BiitIconServiceStub {
-  registerIcons = jasmine.createSpy('registerIcons');
+  registerIcons = vi.fn().mockName('registerIcons');
 }
 
 class ChangeDetectorRefStub {
@@ -64,7 +64,7 @@ describe('BiitDatatableComponent', () => {
 
   it('emits selected rows on select and plain cell click', () => {
     const component = new BiitDatatableComponent<any>(new BiitIconServiceStub() as any, new ChangeDetectorRefStub() as any);
-    const selectionSpy = jasmine.createSpy('selectionSpy');
+    const selectionSpy = vi.fn().mockName('selectionSpy');
     component.onSelection.subscribe(selectionSpy);
 
     component.onSelect({selected: [{id: 1}, {id: 2}]});
@@ -87,8 +87,8 @@ describe('BiitDatatableComponent', () => {
 
   it('ignores checkbox cell click and updates footer page event', () => {
     const component = new BiitDatatableComponent<any>(new BiitIconServiceStub() as any, new ChangeDetectorRefStub() as any);
-    const selectionSpy = jasmine.createSpy('selectionSpy');
-    const pageSpy = jasmine.createSpy('pageSpy');
+    const selectionSpy = vi.fn().mockName('selectionSpy');
+    const pageSpy = vi.fn().mockName('pageSpy');
     component.selected = [{id: 7}];
     component.onSelection.subscribe(selectionSpy);
     component.onPageChange.subscribe(pageSpy);
@@ -107,7 +107,7 @@ describe('BiitDatatableComponent', () => {
     expect(selectionSpy).not.toHaveBeenCalled();
 
     component.onFooterPageChange({offset: 2, pageSize: 10, count: 50});
-    expect(pageSpy).toHaveBeenCalledWith(jasmine.objectContaining({
+    expect(pageSpy).toHaveBeenCalledWith(expect.objectContaining({
       pageNumber: 2,
       pageSize: 10,
       totalElements: 50,

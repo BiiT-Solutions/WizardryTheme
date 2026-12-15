@@ -1,0 +1,19 @@
+name: Unit tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm install
+      - name: Run unit tests in Chrome with coverage
+        run: npm run test:ci
+        env:
+          CHROME_BIN: /usr/bin/google-chrome

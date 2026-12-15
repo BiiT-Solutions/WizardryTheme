@@ -22,7 +22,7 @@ describe('Stack', () => {
     const stack = new Stack<number>(1);
     stack.push(10);
 
-    expect(() => stack.push(20)).toThrowError('Stack has reached max capacity, you cannot add more items');
+    expect(() => stack.push(20)).toThrow('Stack has reached max capacity, you cannot add more items');
     expect(stack.size()).toBe(1);
   });
 });

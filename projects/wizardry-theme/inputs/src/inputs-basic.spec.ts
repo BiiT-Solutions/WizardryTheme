@@ -8,27 +8,29 @@ import {BiitToggleGroupComponent} from './biit-toggle-group/biit-toggle-group.co
 describe('Inputs basic family', () => {
   it('propagates checkbox changes through ControlValueAccessor and output', () => {
     const component = new BiitCheckboxComponent();
-    const onChange = jasmine.createSpy('onChange');
+    const onChange = vi.fn().mockName('onChange');
     const emitted: boolean[] = [];
     component.registerOnChange(onChange);
     component.onValueChange.subscribe(value => emitted.push(value));
     component.writeValue(false);
     component.onModelChange(true);
-    expect(component.checked).toBeTrue();
-    expect(onChange).toHaveBeenCalledOnceWith(true);
+    expect(component.checked).toBe(true);
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveBeenCalledWith(true);
     expect(emitted).toEqual([true]);
   });
   it('initializes radio button booleans and propagates its model changes', () => {
     const component = new BiitRadioButtonComponent();
-    const onChange = jasmine.createSpy('onChange');
+    const onChange = vi.fn().mockName('onChange');
     component.disabled = 'true' as any;
     component.ngOnInit();
     component.registerOnChange(onChange);
     component.writeValue('a');
     component.onModelChange('b');
-    expect(component.disabled).toBeTrue();
+    expect(component.disabled).toBe(true);
     expect(component.selected).toBe('b');
-    expect(onChange).toHaveBeenCalledOnceWith('b');
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveBeenCalledWith('b');
   });
   it('computes textarea resize and boolean flags on init', () => {
     const component = new BiitTextareaComponent();
@@ -39,43 +41,44 @@ describe('Inputs basic family', () => {
     component.required = 'yes' as any;
     component.ngOnInit();
     component.writeValue('hello');
-    expect(component.readonly).toBeTrue();
-    expect(component['resizeX']).toBeTrue();
-    expect(component['resizeY']).toBeTrue();
-    expect(component.disabled).toBeFalse();
-    expect(component.required).toBeTrue();
+    expect(component.readonly).toBe(true);
+    expect(component['resizeX']).toBe(true);
+    expect(component['resizeY']).toBe(true);
+    expect(component.disabled).toBe(false);
+    expect(component.required).toBe(true);
     expect(component.resize).toBe('both');
     expect(component.value).toBe('hello');
-    expect(component.checkBooleanInput(undefined)).toBeFalse();
-    expect(component.checkBooleanInput(false)).toBeFalse();
-    expect(component.checkBooleanInput('anything')).toBeTrue();
+    expect(component.checkBooleanInput(undefined)).toBe(false);
+    expect(component.checkBooleanInput(false)).toBe(false);
+    expect(component.checkBooleanInput('anything')).toBe(true);
   });
   it('propagates toggle changes through ControlValueAccessor', () => {
     const component = new BiitToggleComponent();
-    const onChange = jasmine.createSpy('onChange');
+    const onChange = vi.fn().mockName('onChange');
     component.registerOnChange(onChange);
     component.writeValue(false);
     component.onToggle(true);
-    expect(component.checked).toBeTrue();
-    expect(onChange).toHaveBeenCalledOnceWith(true);
+    expect(component.checked).toBe(true);
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveBeenCalledWith(true);
   });
   it('coerces toggle button disabled input on init', () => {
     const component = new BiitToggleButtonComponent();
     component.disabled = 'true' as any;
     component.ngOnInit();
-    expect(component.disabled).toBeTrue();
+    expect(component.disabled).toBe(true);
   });
   it('supports single and multiple toggle group selection', () => {
     const component = new BiitToggleGroupComponent();
-    const onChange = jasmine.createSpy('onChange');
+    const onChange = vi.fn().mockName('onChange');
     component.buttons = new QueryList<BiitToggleButtonComponent>();
     component.disabled = 'true' as any;
     component.multiple = 'false' as any;
     component.ngOnInit();
     component.registerOnChange(onChange);
     component.onToggle('a');
-    expect(component.disabled).toBeTrue();
-    expect(component.multiple).toBeFalse();
+    expect(component.disabled).toBe(true);
+    expect(component.multiple).toBe(false);
     expect(component.value).toBe('a');
     expect(onChange).toHaveBeenCalledWith('a');
 

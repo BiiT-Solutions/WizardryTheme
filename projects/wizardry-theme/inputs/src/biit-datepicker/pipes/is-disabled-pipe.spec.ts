@@ -8,7 +8,7 @@ describe('IsDisabledPipe', () => {
 
     const result = pipe.transform(date, [], false, false, min, null as any);
 
-    expect(result).toBeTrue();
+    expect(result).toBe(true);
   });
 
   it('returns true when date is disabled explicitly', () => {
@@ -17,7 +17,7 @@ describe('IsDisabledPipe', () => {
 
     const result = pipe.transform(date, [new Date(2026, 4, 15)], false, false, null as any, null as any);
 
-    expect(result).toBeTrue();
+    expect(result).toBe(true);
   });
 });
 

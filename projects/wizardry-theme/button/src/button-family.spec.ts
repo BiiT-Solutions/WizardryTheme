@@ -38,7 +38,7 @@ describe('Button family', () => {
     component.checked = true;
 
     expect(component.icon).toBe('search');
-    expect(component.checked).toBeTrue();
+    expect(component.checked).toBe(true);
   });
 });
 

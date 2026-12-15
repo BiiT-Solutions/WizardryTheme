@@ -19,7 +19,7 @@ describe('BiitSliderComponent', () => {
     component = fixture.componentInstance;
     component.min = 0;
     component.max = 100;
-    spyOn(component, 'progressScript').and.stub();
+    vi.spyOn(component, 'progressScript').mockImplementation(() => {});
     fixture.detectChanges();
   });
 
@@ -28,7 +28,7 @@ describe('BiitSliderComponent', () => {
   });
 
   it('updates the model based on the selected tick', () => {
-    const onChange = jasmine.createSpy('onChange');
+    const onChange = vi.fn().mockName('onChange');
     component.min = 10;
     component.max = 30;
     component.ticks = 3;

@@ -6,7 +6,7 @@ describe('BiitDropdownComponent', () => {
   function createComponent() {
     TestBed.configureTestingModule({});
     const elementRefStub = {nativeElement: {querySelector: () => null, contains: () => false}};
-    return new BiitDropdownComponent(elementRefStub as any, TestBed.inject(IterableDiffers), jasmine.createSpyObj<ChangeDetectorRef>('ChangeDetectorRef', ['detectChanges']));
+    return new BiitDropdownComponent(elementRefStub as any, TestBed.inject(IterableDiffers), {detectChanges: vi.fn()} as unknown as ChangeDetectorRef);
   }
 
   it('should create', () => {
@@ -25,7 +25,7 @@ describe('BiitDropdownComponent', () => {
 
   it('registers and calls onChange callback', () => {
     const component = createComponent();
-    const onChange = jasmine.createSpy('onChange');
+    const onChange = vi.fn().mockName('onChange');
     component.registerOnChange(onChange);
     component.data = ['option'];
     component.primitive = true;
@@ -39,16 +39,16 @@ describe('BiitDropdownComponent', () => {
     const input = document.createElement('input');
     const dropdown = document.createElement('div');
     const elementRef = {nativeElement: {querySelector: (selector: string) => selector === '.input-object' ? input : dropdown}};
-    const cdr = jasmine.createSpyObj<ChangeDetectorRef>('ChangeDetectorRef', ['detectChanges']);
+    const cdr = {detectChanges: vi.fn()} as unknown as ChangeDetectorRef;
     const component = new BiitDropdownComponent(elementRef as any, TestBed.inject(IterableDiffers), cdr);
-    spyOn(globalThis, 'setTimeout').and.callFake((callback: () => void) => {
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation((callback: () => void) => {
       callback();
       return 0 as unknown as ReturnType<typeof setTimeout>;
     });
 
     component.openDropdown();
 
-    expect(component.dropdownOpen).toBeTrue();
+    expect(component.dropdownOpen).toBe(true);
     expect(dropdown.getAttribute('aria-expanded')).toBe('true');
     expect(cdr.detectChanges).toHaveBeenCalled();
   });
@@ -59,8 +59,8 @@ describe('BiitDropdownComponent', () => {
     component.data = options;
     component.disabledField = 'blocked';
     component.currentValue = options[0];
-    spyOn(component, 'closeDropdown');
-    const onChange = jasmine.createSpy('onChange');
+    vi.spyOn(component, 'closeDropdown').mockImplementation(() => {});
+    const onChange = vi.fn().mockName('onChange');
     component.registerOnChange(onChange);
     component.onModelChange(options[1]);
     expect(component.currentValue).toBe(options[0]);
@@ -78,7 +78,7 @@ describe('BiitDropdownComponent', () => {
       + '<button role="option">three</button></div>';
     document.body.appendChild(host);
     const component = new BiitDropdownComponent({nativeElement: host} as any,
-      TestBed.inject(IterableDiffers), jasmine.createSpyObj<ChangeDetectorRef>('ChangeDetectorRef', ['detectChanges']));
+      TestBed.inject(IterableDiffers), {detectChanges: vi.fn()} as unknown as ChangeDetectorRef);
     component.dropdownOpen = true;
     const input = host.querySelector('input')!;
     const options = host.querySelectorAll('button');

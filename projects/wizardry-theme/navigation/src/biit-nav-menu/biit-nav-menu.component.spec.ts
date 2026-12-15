@@ -24,9 +24,9 @@ describe('BiitNavMenuComponent', () => {
     const contextMenuServiceStub = {show: () => undefined};
     const component = new BiitNavMenuComponent(routerStub as any, contextMenuServiceStub as any);
 
-    expect((component as any).hasOverflow).toBeFalse();
-    expect((component as any).showLeft).toBeFalse();
-    expect((component as any).showRight).toBeFalse();
+    expect((component as any).hasOverflow).toBe(false);
+    expect((component as any).showLeft).toBe(false);
+    expect((component as any).showRight).toBe(false);
   });
 });
 

@@ -4,8 +4,8 @@ import {NotificationType} from '@biit-solutions/wizardry-theme/info';
 
 describe('ErrorHandler', () => {
   it('uses explicit message when provided', () => {
-    const transloco = {selectTranslate: jasmine.createSpy('selectTranslate')};
-    const snackbar = {showNotification: jasmine.createSpy('showNotification')};
+    const transloco = {selectTranslate: vi.fn().mockName('selectTranslate')};
+    const snackbar = {showNotification: vi.fn().mockName('showNotification')};
 
     ErrorHandler.notify({} as any, transloco as any, snackbar as any, 'Custom message');
 
@@ -14,8 +14,8 @@ describe('ErrorHandler', () => {
   });
 
   it('translates backend error code and notifies', () => {
-    const transloco = {selectTranslate: jasmine.createSpy('selectTranslate').and.returnValue(of('Translated code'))};
-    const snackbar = {showNotification: jasmine.createSpy('showNotification')};
+    const transloco = {selectTranslate: vi.fn().mockName('selectTranslate').mockReturnValue(of('Translated code'))};
+    const snackbar = {showNotification: vi.fn().mockName('showNotification')};
 
     ErrorHandler.notify({error: {code: 'my_code'}} as any, transloco as any, snackbar as any);
 
@@ -24,8 +24,8 @@ describe('ErrorHandler', () => {
   });
 
   it('falls back to status code and generic key', () => {
-    const transloco = {selectTranslate: jasmine.createSpy('selectTranslate').and.returnValues(of('404 msg'), of('fallback msg'))};
-    const snackbar = {showNotification: jasmine.createSpy('showNotification')};
+    const transloco = {selectTranslate: vi.fn().mockName('selectTranslate').mockReturnValueOnce(of('404 msg')).mockReturnValueOnce(of('fallback msg'))};
+    const snackbar = {showNotification: vi.fn().mockName('showNotification')};
 
     ErrorHandler.notify({status: 404} as any, transloco as any, snackbar as any);
     ErrorHandler.notify({} as any, transloco as any, snackbar as any);

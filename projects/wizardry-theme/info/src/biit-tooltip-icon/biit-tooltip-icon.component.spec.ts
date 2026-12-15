@@ -27,6 +27,6 @@ describe('BiitTooltipIconComponent', () => {
   it('coerces inline input to boolean', () => {
     component.inline = 'true';
 
-    expect((component as any).isInline).toBeTrue();
+    expect((component as any).isInline).toBe(true);
   });
 });
