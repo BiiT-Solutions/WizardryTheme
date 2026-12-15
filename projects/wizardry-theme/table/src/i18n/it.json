@@ -11,5 +11,6 @@
   "total": "Totale",
   "selected": "Selezionati",
   "empty-message": "Non ci sono risultati da mostrare.",
-  "current-page": "Pagina corrente"
+  "current-page": "Pagina corrente",
+  "resize-column": "Ridimensiona {{column}}"
 }

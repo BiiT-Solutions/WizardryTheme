@@ -11,5 +11,6 @@
   "total": "Total",
   "selected": "Seleccionados",
   "empty-message": "No hay resultados que mostrar.",
-  "current-page": "Página actual"
+  "current-page": "Página actual",
+  "resize-column": "Cambiar ancho de {{column}}"
 }

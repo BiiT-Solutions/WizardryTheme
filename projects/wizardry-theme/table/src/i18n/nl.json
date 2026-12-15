@@ -11,5 +11,6 @@
   "total": "Totaal",
   "selected": "Geselecteerd",
   "empty-message": "Er zijn geen resultaten om te tonen.",
-  "current-page": "Huidige pagina"
+  "current-page": "Huidige pagina",
+  "resize-column": "Breedte van {{column}} wijzigen"
 }

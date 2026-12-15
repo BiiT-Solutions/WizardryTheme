@@ -73,5 +73,24 @@ describe('BiitTableComponent', () => {
     expect(component.columns[0].visible).toBe(true);
     expect(component.columns[1].visible).toBe(false);
   });
+
+  it('resizes columns with the keyboard while respecting the minimum width', () => {
+    const component = createComponent();
+    const column = new BiitTableColumn('name', 'Name');
+    const header = document.createElement('th');
+    const label = document.createElement('div');
+    const handle = document.createElement('div');
+    header.append(label, handle);
+    Object.defineProperty(header, 'offsetWidth', {value: 100});
+    Object.defineProperty(label, 'offsetWidth', {value: 80});
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({fontSize: '10px'} as CSSStyleDeclaration);
+    const event = new KeyboardEvent('keydown', {cancelable: true});
+    Object.defineProperty(event, 'target', {value: handle});
+
+    component.resizeColumnByKeyboard(event, column, -10);
+
+    expect(column.width).toBe(128);
+    expect(event.defaultPrevented).toBe(true);
+  });
 });
 

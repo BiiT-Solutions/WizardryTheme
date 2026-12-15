@@ -234,6 +234,15 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
     this.initResizableColumns(column);
   }
 
+  resizeColumnByKeyboard(event: Event, column: BiitTableColumn, delta: number): void {
+    const header = (event.target as HTMLElement).parentElement;
+    const labelWidth = (header.firstElementChild as HTMLElement).offsetWidth;
+    const minWidth = labelWidth + 4.8 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+    column.width = Math.max(minWidth, header.offsetWidth + delta);
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
   private initResizableColumns(column: BiitTableColumn) {
     const moveListener = this.renderer.listen('window', 'mousemove', (event) => {
       if (this.columnResize.pressed) {

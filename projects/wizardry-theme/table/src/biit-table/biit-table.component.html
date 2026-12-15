@@ -67,6 +67,10 @@
               [style.display]="!column.visible ? 'none' : null"
               [style.width]="column.width ? column.width + 'px' : ''"
               (click)="isSortable ? onTableSort(column) : false"
+              [attr.tabindex]="isSortable ? 0 : null"
+              [attr.aria-sort]="isSortable ? (sorting?.name === column.name ? (sorting?.order === 'asc' ? 'ascending' : 'descending') : 'none') : null"
+              (keydown.enter)="isSortable && onTableSort(column)"
+              (keydown.space)="isSortable && onTableSort(column); $event.preventDefault()"
               >
               <div class="label">
                 {{column.label}}
@@ -80,8 +84,13 @@
                   [class.desc]="sorting?.name == column.name && sorting?.order == 'desc'"
                 ></biit-icon>
               }
-              <div class="column-resizer"
+              <div class="column-resizer" role="separator" aria-orientation="vertical" tabindex="0"
+                [attr.aria-label]="t('table.resize-column', {column: column.label})"
+                [attr.aria-valuenow]="column.width || 0" aria-valuemin="0"
                 (mousedown)="resizeColumn($event, column, i)"
+                (keydown.arrowleft)="resizeColumnByKeyboard($event, column, -10)"
+                (keydown.arrowright)="resizeColumnByKeyboard($event, column, 10)"
+                (keydown)="$event.stopPropagation()"
                  (click)="$event.preventDefault();
                           $event.stopPropagation();
                           $event.stopImmediatePropagation();"
