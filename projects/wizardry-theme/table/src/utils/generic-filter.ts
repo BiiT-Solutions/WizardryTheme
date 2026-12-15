@@ -2,43 +2,27 @@ export class GenericFilter {
   public static filter<T>(object: T, value: string, includes: boolean = false, caseSensitive: boolean = false, params?: string[]): boolean {
     const formattedValue: string = caseSensitive ? value : value?.toLowerCase();
 
-    for (let param in object) {
-      if (params && !params.includes(param)) continue
-      let paramValue: unknown = object[param];
-      if (paramValue instanceof Array) {
-        if ((paramValue as Array<any>).some((item: any) => {
-          return GenericFilter.filter(item, value, includes, caseSensitive);
-        })) {
-          return true;
-        }
-        continue;
-      }
-      if (typeof paramValue === 'string' || typeof paramValue === 'number' || typeof paramValue === 'boolean') {
-        let stringValue: string = paramValue.toString();
-        if (!caseSensitive) {
-          stringValue = stringValue.toLowerCase();
-        }
-        if (includes) {
-          if (stringValue.includes(formattedValue)) {
-            return true;
-          }
-        } else {
-          if (stringValue === formattedValue) {
-            return true;
-          }
-        }
-        continue;
-      }
-      if (Object.keys(object).length === 0) {
-        if(object[param] === value) {
-          return true;
-        }
-      } else {
-        if (GenericFilter.filter(paramValue, value, includes, caseSensitive)) {
-          return true;
-        }
-      }
+    for (const param in object) {
+      if (params && !params.includes(param)) continue;
+      if (GenericFilter.matchesProperty(object, param, value, formattedValue, includes, caseSensitive)) return true;
     }
     return false;
+  }
+
+  private static matchesProperty(
+    object: unknown, param: string, value: string, formattedValue: string, includes: boolean, caseSensitive: boolean
+  ): boolean {
+    const paramValue: unknown = object[param];
+    if (Array.isArray(paramValue)) {
+      return paramValue.some(item => GenericFilter.filter(item, value, includes, caseSensitive));
+    }
+    if (typeof paramValue === 'string' || typeof paramValue === 'number' || typeof paramValue === 'boolean') {
+      const stringValue = caseSensitive ? paramValue.toString() : paramValue.toString().toLowerCase();
+      return includes ? stringValue.includes(formattedValue) : stringValue === formattedValue;
+    }
+    if (Object.keys(object).length === 0) {
+      return paramValue === value;
+    }
+    return GenericFilter.filter(paramValue, value, includes, caseSensitive);
   }
 }
