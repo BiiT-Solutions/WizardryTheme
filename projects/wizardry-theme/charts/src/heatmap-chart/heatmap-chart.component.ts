@@ -63,11 +63,7 @@ export class HeatmapChartComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    if (!this.data?.elements?.length) {
-      return;
-    }
-    this.fillDefaultValues();
-    this.createHeatmapOptions();
+    this.ngOnInit();
   }
 
   private fillDefaultValues(): void {
@@ -77,7 +73,7 @@ export class HeatmapChartComponent implements OnInit, OnChanges {
 
     const data : { x: string, y: number | string}[][] = this.data.elements.map(element => element.data);
     const keys: Set<string> = new Set();
-    data.flatMap(flatValues => flatValues).forEach(value => keys.add(value.x));
+    data.flat().forEach(value => keys.add(value.x));
     this.data.elements.map(element => element.data)
       .forEach(data => {
         keys.forEach(key => {

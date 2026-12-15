@@ -200,11 +200,7 @@ export class BiitCalendarComponent implements OnInit, AfterViewInit, CalendarUti
   }
 
   onMonthEventClicked(event: unknown): void {
-    const clickEvent = event as { event?: unknown; sourceEvent?: MouseEvent | KeyboardEvent };
-    this.onEventClick.emit({
-      event: this.$calendarEvent(clickEvent.event),
-      sourceEvent: clickEvent.sourceEvent as MouseEvent | KeyboardEvent,
-    });
+    this.onWeekEventClicked(event);
   }
 
   onHeaderEventDropped(event: unknown, dayDate: Date): void {

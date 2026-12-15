@@ -62,10 +62,7 @@ export class BarChartComponent implements OnInit, OnChanges, AfterViewInit {
   }
 
   ngOnChanges() {
-    if (!this.data?.series?.length) {
-      return;
-    }
-    this.createChartOptions();
+    this.ngOnInit();
   }
 
   ngAfterViewInit() {

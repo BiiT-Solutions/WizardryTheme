@@ -54,10 +54,7 @@ export class TimelineViewerChartComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    if (!this.data?.length || !this.options) {
-      return;
-    }
-    this.createChartOptions();
+    this.ngOnInit();
   }
 
   private createChartOptions() {
