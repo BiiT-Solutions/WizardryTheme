@@ -76,8 +76,8 @@ export class MetaViewChartComponent implements AfterViewInit {
 
   protected timelineOptions: TimelineViewerChartOptions;
   private delayedFilter: ReturnType<typeof setTimeout>;
-  private static FILTER_DELAY: number = 500;
-  private static SHOW_MENU_SIZE: number = 800;
+  private static readonly FILTER_DELAY: number = 500;
+  private static readonly SHOW_MENU_SIZE: number = 800;
 
   constructor(protected cdRef: ChangeDetectorRef) {
   }

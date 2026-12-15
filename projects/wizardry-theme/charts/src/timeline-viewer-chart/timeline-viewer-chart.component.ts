@@ -44,7 +44,7 @@ export class TimelineViewerChartComponent implements OnInit, OnChanges {
   areaChartOptions: Partial<ChartOptions>;
   pageNumber = 1;
 
-  constructor(private datePipe: DatePipe) {}
+  constructor(private readonly datePipe: DatePipe) {}
 
   ngOnInit() {
     if (!this.data?.length || !this.options) {

@@ -67,8 +67,8 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
   }
 
   constructor(
-    private elem: ElementRef,
-    private transloco: TranslocoService
+    private readonly elem: ElementRef,
+    private readonly transloco: TranslocoService
   ) { }
 
   checkBooleanInput(value) {

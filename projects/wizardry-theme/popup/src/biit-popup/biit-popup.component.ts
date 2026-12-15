@@ -15,7 +15,7 @@ import {
     standalone: false
 })
 export class BiitPopupBackgroundDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.background = false;
   }
 }
@@ -25,7 +25,7 @@ export class BiitPopupBackgroundDirective {
     standalone: false
 })
 export class BiitPopupNoHeaderDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.header = false;
   }
 }
@@ -35,7 +35,7 @@ export class BiitPopupNoHeaderDirective {
     standalone: false
 })
 export class BiitPopupClosableDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.closable = true;
   }
 }
@@ -45,7 +45,7 @@ export class BiitPopupClosableDirective {
     standalone: false
 })
 export class BiitPopupClosableOutsideDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.closableOutside = true;
   }
 }
@@ -55,7 +55,7 @@ export class BiitPopupClosableOutsideDirective {
     standalone: false
 })
 export class BiitPopupSixtyViewDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.type = BiitPopupType.SIXTY;
   }
 }
@@ -65,7 +65,7 @@ export class BiitPopupSixtyViewDirective {
     standalone: false
 })
 export class BiitPopupInfoBoxDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.type = BiitPopupType.INFO_BOX;
   }
 }
@@ -97,7 +97,7 @@ export class BiitPopupComponent implements AfterViewInit {
     this.onClosed.emit();
   }
 
-  constructor(private cdRef : ChangeDetectorRef) {
+  constructor(private readonly cdRef : ChangeDetectorRef) {
   }
 
   ngAfterViewInit() {

@@ -6,7 +6,7 @@ import {biitIcon, BiitIcons} from '@biit-solutions/biit-icons-collection';
 })
 export class BiitIconService {
 
-  private registry: Map<biitIcon, string> = new Map<biitIcon, string>();
+  private readonly registry: Map<biitIcon, string> = new Map<biitIcon, string>();
   constructor() { }
 
   public registerIcons(icons: BiitIcons[]): void {

@@ -7,7 +7,7 @@ import {DomSanitizer, SafeHtml} from "@angular/platform-browser";
 })
 export class SafeHtmlPipe implements PipeTransform {
 
-  constructor(private sanitizer: DomSanitizer) {}
+  constructor(private readonly sanitizer: DomSanitizer) {}
 
   transform(value: Element): SafeHtml {
     return this.sanitizer.bypassSecurityTrustHtml(value.outerHTML);

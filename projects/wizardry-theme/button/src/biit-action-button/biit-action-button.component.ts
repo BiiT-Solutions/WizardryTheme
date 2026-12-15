@@ -16,7 +16,7 @@ export class BiitActionButtonComponent implements AfterContentInit {
   protected buttons: BiitIconButtonComponent[];
   protected hover = false;
 
-  constructor(private elementRef: ElementRef) {
+  constructor(private readonly elementRef: ElementRef) {
   }
 
   ngAfterContentInit(): void {

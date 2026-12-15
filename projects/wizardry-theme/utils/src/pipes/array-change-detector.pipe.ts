@@ -6,7 +6,7 @@ import {IterableDiffer, IterableDiffers, Pipe, PipeTransform} from '@angular/cor
     standalone: false
 })
 export class ArrayChangeDetectorPipe implements PipeTransform {
-  private differ: IterableDiffer<any>;
+  private readonly differ: IterableDiffer<any>;
 
   constructor(iDiff: IterableDiffers) {
     this.differ = iDiff.find([]).create();

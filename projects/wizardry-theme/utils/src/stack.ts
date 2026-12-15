@@ -1,9 +1,9 @@
 import { IStack } from "./i-stack";
 
 export class Stack<T> implements IStack<T> {
-  private storage: T[] = [];
+  private readonly storage: T[] = [];
 
-  constructor(private capacity: number = Infinity) {}
+  constructor(private readonly capacity: number = Infinity) {}
 
   push(item: T): void {
     if (this.size() === this.capacity) {

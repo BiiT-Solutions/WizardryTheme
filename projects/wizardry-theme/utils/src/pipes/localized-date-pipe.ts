@@ -9,7 +9,7 @@ import {TranslocoLocaleService} from "@jsverse/transloco-locale";
 })
 export class LocalizedDatePipe implements PipeTransform {
 
-  constructor(private translocoLocale: TranslocoLocaleService) {
+  constructor(private readonly translocoLocale: TranslocoLocaleService) {
   }
 
   transform(value: any, pattern: string = 'shortDate'): any {

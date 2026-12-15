@@ -55,7 +55,7 @@ export class BiitDatatableDemoComponent {
     title: string
   }) => boolean = (row) => row.gender === 'female';
 
-  constructor(private biitIconService: BiitIconService) {
+  constructor(private readonly biitIconService: BiitIconService) {
   }
 
   onPageChange(newPage: Page) {
