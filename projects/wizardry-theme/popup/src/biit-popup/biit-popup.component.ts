@@ -102,7 +102,7 @@ export class BiitPopupComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     if (this.type == BiitPopupType.INFO_BOX) {
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
       const popupWidth = rem * 26.5 + 6;
 
       // Checking available screen space

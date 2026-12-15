@@ -12,8 +12,6 @@ import {
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import {coerceBooleanProperty} from "@angular/cdk/coercion";
 import {biitIcon} from '@biit-solutions/biit-icons-collection';
-import {BiitMultiselectType} from "../biit-multiselect/biit-multiselect.component";
-
 @Component({
     selector: 'biit-dropdown',
     templateUrl: './biit-dropdown.component.html',

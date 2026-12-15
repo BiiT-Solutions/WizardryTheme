@@ -1,4 +1,4 @@
-import type {Meta, StoryFn} from '@storybook/angular';
+import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import { BiitIconButtonComponent, BiitIconButtonModule } from '@biit-solutions/wizardry-theme/button';
 import {BiitIconService} from '@biit-solutions/wizardry-theme/icon';

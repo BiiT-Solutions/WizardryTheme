@@ -166,7 +166,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
 
   columnInnerWordFitCheck(column: HTMLElement) {
     const minColumnSize = (column.firstElementChild as HTMLElement).offsetWidth
-      + 2.4 * parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
+      + 2.4 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
 
     // If inner text width plus header paddings are less than the current header width (set by user column properties)
     if (minColumnSize > column.offsetWidth) {
@@ -229,7 +229,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
 
     let columnElem = this.elem.nativeElement.querySelector('thead').firstChild.children[this.isSelectable ? index + 1 : index];
     this.columnResize.minWidth = (columnElem.firstElementChild as HTMLElement).offsetWidth
-      + 2.4 * parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
+      + 2.4 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
 
     this.initResizableColumns(column);
   }
