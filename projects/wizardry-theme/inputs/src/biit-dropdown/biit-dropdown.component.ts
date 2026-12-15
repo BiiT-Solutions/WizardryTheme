@@ -208,24 +208,22 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   }
 
   sortData() {
+    if (!this.isSortAsc && !this.isSortDesc) {
+      return;
+    }
     if (this.isPrimitive) {
-      if (this.isSortAsc || this.isSortDesc) {
-        this.data.sort(
-          (a,b) => this.isSortAsc ? (a>b ? 1 : (b>a ? -1 : 0)) : (a>b ? -1 : (b>a ? 1 : 0))
-        );
-      }
+      const direction = this.isSortAsc ? 1 : -1;
+      this.data.sort((a, b) => {
+        if (a > b) return direction;
+        if (b > a) return -direction;
+        return 0;
+      });
     } else {
-      if (this.isSortAsc || this.isSortDesc) {
-        this.data.sort((a,b) => {
-          if ( a[this.label] < b[this.label] ){
-            return this.isSortAsc ? -1 : 1;
-          } else if ( a[this.label] > b[this.label] ){
-            return this.isSortAsc ? 1 : -1;
-          } else {
-            return 0;
-          }
-        });
-      }
+      this.data.sort((a,b) => {
+        if (a[this.label] < b[this.label]) return this.isSortAsc ? -1 : 1;
+        if (a[this.label] > b[this.label]) return this.isSortAsc ? 1 : -1;
+        return 0;
+      });
     }
   }
 

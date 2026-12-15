@@ -23,6 +23,19 @@ describe('BiitDropdownComponent', () => {
     expect(component.filterText).toBe('');
   });
 
+  it('sorts primitive choices in either direction', () => {
+    const component = createComponent();
+    component.primitive = true;
+    component.data = [3, 1, 2];
+    component.sortAsc = true;
+    component.sortData();
+    expect(component.data).toEqual([1, 2, 3]);
+    component.sortAsc = false;
+    component.sortDesc = true;
+    component.sortData();
+    expect(component.data).toEqual([3, 2, 1]);
+  });
+
   it('registers and calls onChange callback', () => {
     const component = createComponent();
     const onChange = vi.fn().mockName('onChange');

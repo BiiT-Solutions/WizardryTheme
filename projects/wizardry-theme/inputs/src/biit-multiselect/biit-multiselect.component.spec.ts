@@ -20,6 +20,19 @@ describe('BiitMultiselectComponent', () => {
     expect((component as any).type).toBe(BiitMultiselectType.DEFAULT);
   });
 
+  it('sorts primitive choices in either direction', () => {
+    const component = createComponent();
+    component.primitive = true;
+    component.data = [3, 1, 2];
+    component.sortAsc = true;
+    component.sortData();
+    expect(component.data).toEqual([1, 2, 3]);
+    component.sortAsc = false;
+    component.sortDesc = true;
+    component.sortData();
+    expect(component.data).toEqual([3, 2, 1]);
+  });
+
   it('adds and removes items from currentValues in toggle behavior', () => {
     const component = createComponent();
     component.currentValues = [];
