@@ -25,11 +25,12 @@ describe('BiitTernaryToogleComponent', () => {
     fixture.componentRef.setInput('ariaLabel', 'Availability');
     component.writeValue(undefined);
     fixture.detectChanges();
-    const button = fixture.nativeElement.querySelector('button[role="checkbox"]') as HTMLButtonElement;
-    expect(button.getAttribute('aria-label')).toBe('Availability');
-    expect(button.getAttribute('aria-checked')).toBe('mixed');
-    button.click();
+    const checkbox = fixture.nativeElement.querySelector('input[type="checkbox"]') as HTMLInputElement;
+    expect(checkbox.getAttribute('aria-label')).toBe('Availability');
+    expect(checkbox.indeterminate).toBe(true);
+    checkbox.click();
     fixture.detectChanges();
-    expect(button.getAttribute('aria-checked')).toBe('true');
+    expect(checkbox.checked).toBe(true);
+    expect(checkbox.indeterminate).toBe(false);
   });
 });

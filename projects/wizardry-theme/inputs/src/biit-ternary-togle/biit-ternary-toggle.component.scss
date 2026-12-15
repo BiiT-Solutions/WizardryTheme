@@ -66,6 +66,22 @@ $_44px: 2.2em;
   background: transparent;
   font: inherit;
   cursor: pointer;
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+    z-index: 2;
+  }
+
+  &:has(input:focus-visible) .toggle-box {
+    outline: 2px solid $default-color;
+    outline-offset: 2px;
+  }
 }
 
 .toggle-trail {

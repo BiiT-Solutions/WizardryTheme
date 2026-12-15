@@ -1,13 +1,13 @@
 <div class="ternary-toggle-container">
   <span><ng-content select="[appended-text]"></ng-content></span>
   <div class="toggle-base">
-    <button type="button" class="toggle-switch" role="checkbox" [disabled]="disabled"
-      [attr.aria-label]="ariaLabel" [attr.aria-checked]="checked == null ? 'mixed' : checked"
-      (click)="onToggle()">
+    <div class="toggle-switch">
+      <input type="checkbox" [disabled]="disabled" [attr.aria-label]="ariaLabel"
+        [checked]="checked === true" [indeterminate]="checked == null" (click)="onToggle()">
       <span class="toggle-trail" [class.checked]="checked" [class.unchecked]="checked === false"></span>
       <span class="toggle-box" [class.checked]="checked" [class.unchecked]="checked === false"></span>
       <span class="toggle-trail" [class.checked]="checked" [class.unchecked]="checked === false"></span>
-    </button>
+    </div>
     <a class="toggle-label">
       <ng-content></ng-content>
     </a>

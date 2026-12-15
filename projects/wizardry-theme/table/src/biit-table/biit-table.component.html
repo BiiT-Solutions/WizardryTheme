@@ -84,9 +84,8 @@
                   [class.desc]="sorting?.name == column.name && sorting?.order == 'desc'"
                 ></biit-icon>
               }
-              <div class="column-resizer" role="separator" aria-orientation="vertical" tabindex="0"
+              <button type="button" class="column-resizer" aria-keyshortcuts="ArrowLeft ArrowRight"
                 [attr.aria-label]="t('table.resize-column', {column: column.label})"
-                [attr.aria-valuenow]="column.width || 0" aria-valuemin="0"
                 (mousedown)="resizeColumn($event, column, i)"
                 (keydown.arrowleft)="resizeColumnByKeyboard($event, column, -10)"
                 (keydown.arrowright)="resizeColumnByKeyboard($event, column, 10)"
@@ -94,7 +93,7 @@
                  (click)="$event.preventDefault();
                           $event.stopPropagation();
                           $event.stopImmediatePropagation();"
-              ></div>
+              ></button>
             </th>
           }
         </tr>
