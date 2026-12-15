@@ -219,6 +219,13 @@ $disabled-outer-day: var(--selected-color);
         align-items: center;
         cursor: pointer;
 
+        &:is(button) {
+          padding: 0;
+          border: 0;
+          background: transparent;
+          font: inherit;
+        }
+
         &.primary {
           height: 1.8em;
           color: $default-color;

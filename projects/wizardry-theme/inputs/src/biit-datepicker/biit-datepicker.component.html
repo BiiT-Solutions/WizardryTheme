@@ -56,59 +56,59 @@
         <div class="selector">
           <div class="column"
             style="min-width: 2em;">
-            <div class="item arrow"
+            <button type="button" class="item arrow" [attr.aria-label]="'inputs.previous-hours' | transloco"
               (click)="onModelChange(sub(value, {hours: 1}))">
               <biit-icon [name]="'right_arrow'"
                 [pathStyle]="{fill: 'var(--chart-component-color)'}"
                 class="up"
               ></biit-icon>
-            </div>
-            <div class="item secondary"
+            </button>
+            <button type="button" class="item secondary"
               (click)="onModelChange(sub(value, {hours: 1}))">
               {{ value ? (sub(value, {hours: 1}) | date: 'H') : '' }}
-            </div>
+            </button>
             <div class="item primary">
               {{ value ? (value | date: 'H') : '' }}
             </div>
-            <div class="item secondary"
+            <button type="button" class="item secondary"
               (click)="onModelChange(add(value, {hours: 1}))">
               {{ value ? (add(value, {hours: 1}) | date: 'H') : '' }}
-            </div>
-            <div class="item arrow"
+            </button>
+            <button type="button" class="item arrow" [attr.aria-label]="'inputs.next-hours' | transloco"
               (click)="onModelChange(add(value, {hours: 1}))">
               <biit-icon [name]="'right_arrow'"
                 [pathStyle]="{fill: 'var(--chart-component-color)'}"
                 class="down"
               ></biit-icon>
-            </div>
+            </button>
           </div>
           <div class="column"
             style="min-width: 2em;">
-            <div class="item arrow"
+            <button type="button" class="item arrow" [attr.aria-label]="'inputs.previous-minutes' | transloco"
               (click)="onModelChange(sub(value, {minutes: 1}))">
               <biit-icon [name]="'right_arrow'"
                 [pathStyle]="{fill: 'var(--chart-component-color)'}"
                 class="up"
               ></biit-icon>
-            </div>
-            <div class="item secondary"
-              (click)="onModelChange(sub(value, {hours: 1}))">
+            </button>
+            <button type="button" class="item secondary"
+              (click)="onModelChange(sub(value, {minutes: 1}))">
               {{ value ? (sub(value, {minutes: 1}) | date: 'mm') : '' }}
-            </div>
+            </button>
             <div class="item primary">
               {{ value ? (value | date: 'mm') : '' }}
             </div>
-            <div class="item secondary"
-              (click)="onModelChange(add(value, {hours: 1}))">
+            <button type="button" class="item secondary"
+              (click)="onModelChange(add(value, {minutes: 1}))">
               {{ value ? (add(value, {minutes: 1}) | date: 'mm') : '' }}
-            </div>
-            <div class="item arrow"
+            </button>
+            <button type="button" class="item arrow" [attr.aria-label]="'inputs.next-minutes' | transloco"
               (click)="onModelChange(add(value, {minutes: 1}))">
               <biit-icon [name]="'right_arrow'"
                 [pathStyle]="{fill: 'var(--chart-component-color)'}"
                 class="down"
               ></biit-icon>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -126,75 +126,75 @@
         <div class="selector">
           <div class="column"
             style="min-width: 8em;">
-            <div class="item arrow"
+            <button type="button" class="item arrow" [attr.aria-label]="'inputs.previous-months' | transloco"
               (click)="prevMonth()">
               <biit-icon [name]="'right_arrow'"
                 [pathStyle]="{fill: 'var(--chart-component-color)'}"
                 class="up"
               ></biit-icon>
-            </div>
-            <div class="item tertiary"
+            </button>
+            <button type="button" class="item tertiary"
               (click)="viewerDate = sub(viewerDate, {months: 2})">
               {{sub(viewerDate, {months: 2}) | translocoDate: {month: 'long'} }}
-            </div>
-            <div class="item secondary"
+            </button>
+            <button type="button" class="item secondary"
               (click)="prevMonth()">
               {{sub(viewerDate, {months: 1}) | translocoDate: {month: 'long'} }}
-            </div>
+            </button>
             <div class="item primary">
               {{viewerDate | translocoDate: {month: 'long'} }}
             </div>
-            <div class="item secondary"
+            <button type="button" class="item secondary"
               (click)="nextMonth()">
               {{add(viewerDate, {months: 1}) | translocoDate: {month: 'long'} }}
-            </div>
-            <div class="item tertiary"
+            </button>
+            <button type="button" class="item tertiary"
               (click)="viewerDate = add(viewerDate, {months: 2})">
               {{add(viewerDate, {months: 2}) | translocoDate: {month: 'long'} }}
-            </div>
-            <div class="item arrow"
+            </button>
+            <button type="button" class="item arrow" [attr.aria-label]="'inputs.next-months' | transloco"
               (click)="nextMonth()">
               <biit-icon [name]="'right_arrow'"
                 [pathStyle]="{fill: 'var(--chart-component-color)'}"
                 class="down"
               ></biit-icon>
-            </div>
+            </button>
           </div>
           <div class="column"
             style="min-width: 5em;">
-            <div class="item arrow"
+            <button type="button" class="item arrow" [attr.aria-label]="'inputs.previous-years' | transloco"
               (click)="viewerDate = sub(viewerDate, {years: 1})">
               <biit-icon [name]="'right_arrow'"
                 [pathStyle]="{fill: 'var(--chart-component-color)'}"
                 class="up"
               ></biit-icon>
-            </div>
-            <div class="item tertiary"
+            </button>
+            <button type="button" class="item tertiary"
               (click)="viewerDate = sub(viewerDate, {years: 2})">
               {{sub(viewerDate, {years: 2}) | translocoDate: {year: 'numeric'} }}
-            </div>
-            <div class="item secondary"
+            </button>
+            <button type="button" class="item secondary"
               (click)="viewerDate = sub(viewerDate, {years: 1})">
               {{sub(viewerDate, {years: 1}) | translocoDate: {year: 'numeric'} }}
-            </div>
+            </button>
             <div class="item primary">
               {{viewerDate | translocoDate: {year: 'numeric'} }}
             </div>
-            <div class="item secondary"
+            <button type="button" class="item secondary"
               (click)="viewerDate = add(viewerDate, {years: 1})">
               {{add(viewerDate, {years: 1}) | translocoDate: {year: 'numeric'} }}
-            </div>
-            <div class="item tertiary"
+            </button>
+            <button type="button" class="item tertiary"
               (click)="viewerDate = add(viewerDate, {years: 2})">
               {{add(viewerDate, {years: 2}) | translocoDate: {year: 'numeric'} }}
-            </div>
-            <div class="item arrow"
+            </button>
+            <button type="button" class="item arrow" [attr.aria-label]="'inputs.next-years' | transloco"
               (click)="viewerDate = add(viewerDate, {years: 1})">
               <biit-icon [name]="'right_arrow'"
                 [pathStyle]="{fill: 'var(--chart-component-color)'}"
                 class="down"
               ></biit-icon>
-            </div>
+            </button>
           </div>
         </div>
         <div class="buttons">
@@ -312,59 +312,59 @@
                   <div class="selector">
                     <div class="column"
                       style="min-width: 2em;">
-                      <div class="item arrow"
-                        (click)="onModelChange(sub(value, {hours: 1}))">
+                      <button type="button" class="item arrow" [attr.aria-label]="'inputs.previous-hours' | transloco"
+              (click)="onModelChange(sub(value, {hours: 1}))">
                         <biit-icon [name]="'right_arrow'"
                           [pathStyle]="{fill: 'var(--chart-component-color)'}"
                           class="up"
                         ></biit-icon>
-                      </div>
-                      <div class="item secondary"
-                        (click)="onModelChange(sub(value, {hours: 1}))">
+                      </button>
+                      <button type="button" class="item secondary"
+              (click)="onModelChange(sub(value, {hours: 1}))">
                         {{ value ? (sub(value, {hours: 1}) | date: 'H') : '' }}
-                      </div>
+                      </button>
                       <div class="item primary">
                         {{ value ? (value | date: 'H') : '' }}
                       </div>
-                      <div class="item secondary"
-                        (click)="onModelChange(add(value, {hours: 1}))">
+                      <button type="button" class="item secondary"
+              (click)="onModelChange(add(value, {hours: 1}))">
                         {{ value ? (add(value, {hours: 1}) | date: 'H') : '' }}
-                      </div>
-                      <div class="item arrow"
-                        (click)="onModelChange(add(value, {hours: 1}))">
+                      </button>
+                      <button type="button" class="item arrow" [attr.aria-label]="'inputs.next-hours' | transloco"
+              (click)="onModelChange(add(value, {hours: 1}))">
                         <biit-icon [name]="'right_arrow'"
                           [pathStyle]="{fill: 'var(--chart-component-color)'}"
                           class="down"
                         ></biit-icon>
-                      </div>
+                      </button>
                     </div>
                     <div class="column"
                       style="min-width: 2em;">
-                      <div class="item arrow"
-                        (click)="onModelChange(sub(value, {minutes: 1}))">
+                      <button type="button" class="item arrow" [attr.aria-label]="'inputs.previous-minutes' | transloco"
+              (click)="onModelChange(sub(value, {minutes: 1}))">
                         <biit-icon [name]="'right_arrow'"
                           [pathStyle]="{fill: 'var(--chart-component-color)'}"
                           class="up"
                         ></biit-icon>
-                      </div>
-                      <div class="item secondary"
-                        (click)="onModelChange(sub(value, {minutes: 1}))">
+                      </button>
+                      <button type="button" class="item secondary"
+              (click)="onModelChange(sub(value, {minutes: 1}))">
                         {{ value ? (sub(value, {minutes: 1}) | date: 'mm') : '' }}
-                      </div>
+                      </button>
                       <div class="item primary">
                         {{ value ? (value | date: 'mm') : '' }}
                       </div>
-                      <div class="item secondary"
-                        (click)="onModelChange(add(value, {minutes: 1}))">
+                      <button type="button" class="item secondary"
+              (click)="onModelChange(add(value, {minutes: 1}))">
                         {{ value ? (add(value, {minutes: 1}) | date: 'mm') : '' }}
-                      </div>
-                      <div class="item arrow"
-                        (click)="onModelChange(add(value, {minutes: 1}))">
+                      </button>
+                      <button type="button" class="item arrow" [attr.aria-label]="'inputs.next-minutes' | transloco"
+              (click)="onModelChange(add(value, {minutes: 1}))">
                         <biit-icon [name]="'right_arrow'"
                           [pathStyle]="{fill: 'var(--chart-component-color)'}"
                           class="down"
                         ></biit-icon>
-                      </div>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -384,75 +384,75 @@
               <div class="selector">
                 <div class="column"
                   style="min-width: 8em;">
-                  <div class="item arrow"
-                    (click)="prevMonth()">
+                  <button type="button" class="item arrow" [attr.aria-label]="'inputs.previous-months' | transloco"
+              (click)="prevMonth()">
                     <biit-icon [name]="'right_arrow'"
                       [pathStyle]="{fill: 'var(--chart-component-color)'}"
                       class="up"
                     ></biit-icon>
-                  </div>
-                  <div class="item tertiary"
-                    (click)="viewerDate = sub(viewerDate, {months: 2})">
+                  </button>
+                  <button type="button" class="item tertiary"
+              (click)="viewerDate = sub(viewerDate, {months: 2})">
                     {{sub(viewerDate, {months: 2}) | translocoDate: {month: 'long'} }}
-                  </div>
-                  <div class="item secondary"
-                    (click)="prevMonth()">
+                  </button>
+                  <button type="button" class="item secondary"
+              (click)="prevMonth()">
                     {{sub(viewerDate, {months: 1}) | translocoDate: {month: 'long'} }}
-                  </div>
+                  </button>
                   <div class="item primary">
                     {{viewerDate | translocoDate: {month: 'long'} }}
                   </div>
-                  <div class="item secondary"
-                    (click)="nextMonth()">
+                  <button type="button" class="item secondary"
+              (click)="nextMonth()">
                     {{add(viewerDate, {months: 1}) | translocoDate: {month: 'long'} }}
-                  </div>
-                  <div class="item tertiary"
-                    (click)="viewerDate = add(viewerDate, {months: 2})">
+                  </button>
+                  <button type="button" class="item tertiary"
+              (click)="viewerDate = add(viewerDate, {months: 2})">
                     {{add(viewerDate, {months: 2}) | translocoDate: {month: 'long'} }}
-                  </div>
-                  <div class="item arrow"
-                    (click)="nextMonth()">
+                  </button>
+                  <button type="button" class="item arrow" [attr.aria-label]="'inputs.next-months' | transloco"
+              (click)="nextMonth()">
                     <biit-icon [name]="'right_arrow'"
                       [pathStyle]="{fill: 'var(--chart-component-color)'}"
                       class="down"
                     ></biit-icon>
-                  </div>
+                  </button>
                 </div>
                 <div class="column"
                   style="min-width: 5em;">
-                  <div class="item arrow"
-                    (click)="viewerDate = sub(viewerDate, {years: 1})">
+                  <button type="button" class="item arrow" [attr.aria-label]="'inputs.previous-years' | transloco"
+              (click)="viewerDate = sub(viewerDate, {years: 1})">
                     <biit-icon [name]="'right_arrow'"
                       [pathStyle]="{fill: 'var(--chart-component-color)'}"
                       class="up"
                     ></biit-icon>
-                  </div>
-                  <div class="item tertiary"
-                    (click)="viewerDate = sub(viewerDate, {years: 2})">
+                  </button>
+                  <button type="button" class="item tertiary"
+              (click)="viewerDate = sub(viewerDate, {years: 2})">
                     {{sub(viewerDate, {years: 2}) | translocoDate: {year: 'numeric'} }}
-                  </div>
-                  <div class="item secondary"
-                    (click)="viewerDate = sub(viewerDate, {years: 1})">
+                  </button>
+                  <button type="button" class="item secondary"
+              (click)="viewerDate = sub(viewerDate, {years: 1})">
                     {{sub(viewerDate, {years: 1}) | translocoDate: {year: 'numeric'} }}
-                  </div>
+                  </button>
                   <div class="item primary">
                     {{viewerDate | translocoDate: {year: 'numeric'} }}
                   </div>
-                  <div class="item secondary"
-                    (click)="viewerDate = add(viewerDate, {years: 1})">
+                  <button type="button" class="item secondary"
+              (click)="viewerDate = add(viewerDate, {years: 1})">
                     {{add(viewerDate, {years: 1}) | translocoDate: {year: 'numeric'} }}
-                  </div>
-                  <div class="item tertiary"
-                    (click)="viewerDate = add(viewerDate, {years: 2})">
+                  </button>
+                  <button type="button" class="item tertiary"
+              (click)="viewerDate = add(viewerDate, {years: 2})">
                     {{add(viewerDate, {years: 2}) | translocoDate: {year: 'numeric'} }}
-                  </div>
-                  <div class="item arrow"
-                    (click)="viewerDate = add(viewerDate, {years: 1})">
+                  </button>
+                  <button type="button" class="item arrow" [attr.aria-label]="'inputs.next-years' | transloco"
+              (click)="viewerDate = add(viewerDate, {years: 1})">
                     <biit-icon [name]="'right_arrow'"
                       [pathStyle]="{fill: 'var(--chart-component-color)'}"
                       class="down"
                     ></biit-icon>
-                  </div>
+                  </button>
                 </div>
               </div>
               <div class="buttons">
