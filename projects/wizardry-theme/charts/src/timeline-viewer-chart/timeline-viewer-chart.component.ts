@@ -62,9 +62,9 @@ export class TimelineViewerChartComponent implements OnInit, OnChanges {
 
   private createChartOptions() {
     const series = TimelineViewerChartData.generate(this.data, this.options);
-    const timeValues = series.sort((a, b) => a.x - b.x);
-    const max = timeValues[timeValues.length-1].x;
-    const min = subMonths(timeValues[timeValues.length-1].x, 1).getTime();
+    series.sort((a, b) => a.x - b.x);
+    const max = series.at(-1).x;
+    const min = subMonths(max, 1).getTime();
 
     this.areaChartOptions = {
       dataLabels: {
