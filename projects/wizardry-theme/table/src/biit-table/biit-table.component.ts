@@ -261,19 +261,19 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   }
 
   setColumnVisibility(response: BiitTableColumn[]) {
-    this.columns.forEach(c => response.some(e => e.name == c.name) ? c.visible = true : c.visible = false);
+    this.columns.forEach(c => {
+      c.visible = response.some(e => e.name == c.name);
+    });
   }
 
   selectRow(item, holdCtrl) {
     if (!holdCtrl || this.isSelectableSingle) {
       this.selectedRows.clear();
       this.selectedRows.add(item);
+    } else if (!this.selectedRows.has(item)) {
+      this.selectedRows.add(item);
     } else {
-      if (!this.selectedRows.has(item)) {
-        this.selectedRows.add(item);
-      } else {
-        this.selectedRows.delete(item);
-      }
+      this.selectedRows.delete(item);
     }
   }
 

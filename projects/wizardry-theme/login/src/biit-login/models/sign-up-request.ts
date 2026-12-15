@@ -1,17 +1,9 @@
 export class SignUpRequest {
-  name: string;
-  lastname: string;
-  username: string;
-  email: string;
-  password: string;
-  team: string;
+  name: string = '';
+  lastname: string = '';
+  username: string = '';
+  email: string = '';
+  password: string = '';
+  team: string = null;
   organization: string;
-  constructor() {
-    this.name = '';
-    this.lastname = '';
-    this.username = '';
-    this.email = '';
-    this.password = '';
-    this.team = null;
-  }
 }
