@@ -125,8 +125,7 @@ export class BiitPaginatorComponent {
       dropdown.style.marginLeft = null;
     }
 
-    dropdown.classList.remove('onwards');
-    dropdown.classList.remove('downwards');
+    dropdown.classList.remove('onwards', 'downwards');
 
     if (!fitsBottom) {
       dropdown.classList.add('onwards');
