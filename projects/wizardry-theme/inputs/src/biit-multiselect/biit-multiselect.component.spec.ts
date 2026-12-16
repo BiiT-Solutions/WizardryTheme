@@ -1,6 +1,7 @@
 import {IterableDiffers} from '@angular/core';
 import {fakeAsync, TestBed, tick} from '@angular/core/testing';
 import {BiitMultiselectComponent, BiitMultiselectType} from './biit-multiselect.component';
+import {expectPrimitiveSorting} from '../sort-test-helper';
 
 describe('BiitMultiselectComponent', () => {
   function createComponent() {
@@ -21,16 +22,7 @@ describe('BiitMultiselectComponent', () => {
   });
 
   it('sorts primitive choices in either direction', () => {
-    const component = createComponent();
-    component.primitive = true;
-    component.data = [3, 1, 2];
-    component.sortAsc = true;
-    component.sortData();
-    expect(component.data).toEqual([1, 2, 3]);
-    component.sortAsc = false;
-    component.sortDesc = true;
-    component.sortData();
-    expect(component.data).toEqual([3, 2, 1]);
+    expectPrimitiveSorting(createComponent());
   });
 
   it('adds and removes items from currentValues in toggle behavior', () => {
