@@ -44,6 +44,7 @@ describe('selection accessibility', () => {
     expect(changed).not.toHaveBeenCalled();
     expect(component.currentValues).toEqual(['two']);
     component.setDisabledState(false);
+    component.dropdownOpen = true;
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();

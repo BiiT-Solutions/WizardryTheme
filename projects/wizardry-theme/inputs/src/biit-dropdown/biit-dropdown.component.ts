@@ -7,7 +7,8 @@ import {
   Input,
   IterableDiffer,
   IterableDiffers,
-  OnInit
+  OnInit,
+  OnDestroy
 } from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import {coerceBooleanProperty} from "@angular/cdk/coercion";
@@ -28,7 +29,7 @@ import {biitIcon} from '@biit-solutions/biit-icons-collection';
     },
     standalone: false
 })
-export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCheck {
+export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCheck, OnDestroy {
 
   @Input() title: string;
   @Input() label: string = '';
@@ -48,7 +49,7 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   };
   protected isDisabled: boolean;
   @Input() set disabled(disabled: any) {
-    this.isDisabled = coerceBooleanProperty(disabled);
+    this.setDisabledState(coerceBooleanProperty(disabled));
   };
   protected isRequired: boolean;
   @Input() set required(required: any) {
@@ -76,6 +77,7 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   public get inputElement(): HTMLElement {return this.elem.nativeElement.querySelector('.input-object')}
 
   private readonly differ: IterableDiffer<string>;
+  private openTimer: ReturnType<typeof setTimeout>;
 
   constructor(
     private readonly elem: ElementRef,
@@ -95,6 +97,10 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
     }
   }
 
+  ngOnDestroy() {
+    clearTimeout(this.openTimer);
+  }
+
   onChange = (value: any) => {};
   onTouched = () => {};
 
@@ -110,8 +116,17 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
     this.currentValue = this.isPrimitive ? this.data.find(i => i[this.value] === value) : value;
   }
 
+  setDisabledState(disabled: boolean): void {
+    this.isDisabled = disabled;
+    if (disabled) {
+      clearTimeout(this.openTimer);
+      this.dropdownOpen = false;
+      this.dropdownElement?.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   onModelChange(value: any) {
-    if (this.isOptionDisabled(value)) {
+    if (this.isDisabled || this.isOptionDisabled(value)) {
       return;
     }
     this.currentValue = value;
@@ -232,13 +247,15 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   }
 
   openDropdown() {
+    if (this.isDisabled) return;
     this.setTooltipComponentProperties();
     if (!this.icon) {
       (this.inputElement as HTMLInputElement).focus();
     }
 
     // Setting a timeout because it doesn't load upwards/downwards css classes on execution time
-    setTimeout(() => {
+    clearTimeout(this.openTimer);
+    this.openTimer = setTimeout(() => {
       this.dropdownOpen = true;
       this.dropdownElement.setAttribute('aria-expanded', "true");
       this.cdr.detectChanges();
@@ -246,6 +263,7 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   }
 
   closeDropdown() {
+    clearTimeout(this.openTimer);
     this.dropdownOpen = false;
     this.dropdownElement.setAttribute('aria-expanded', "false");
     this.cdr.detectChanges();

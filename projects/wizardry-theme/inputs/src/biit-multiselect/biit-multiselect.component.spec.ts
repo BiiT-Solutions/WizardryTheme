@@ -59,4 +59,18 @@ describe('BiitMultiselectComponent', () => {
     expect(dropdown.getAttribute('aria-expanded')).toBe('true');
     expect(detectChanges).toHaveBeenCalled();
   }));
+
+  it('does not open if disabled before the deferred opening', fakeAsync(() => {
+    const component = createComponent();
+    const dropdown = document.createElement('div');
+    vi.spyOn(component, 'dropdownElement', 'get').mockReturnValue(dropdown);
+    vi.spyOn(component as any, 'setTooltipComponentProperties').mockImplementation(() => {});
+    component.type = BiitMultiselectType.ICON;
+    component.openDropdown();
+    component.setDisabledState(true);
+    tick(100);
+
+    expect(component.dropdownOpen).toBe(false);
+    expect(dropdown.getAttribute('aria-expanded')).toBe('false');
+  }));
 });

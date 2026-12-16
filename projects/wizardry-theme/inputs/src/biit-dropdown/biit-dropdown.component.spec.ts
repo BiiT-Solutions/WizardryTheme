@@ -40,6 +40,33 @@ describe('BiitDropdownComponent', () => {
     expect(onChange).toHaveBeenCalledWith('value');
   });
 
+  it('cancels a pending opening and prevents selection while disabled', () => {
+    vi.useFakeTimers();
+    try {
+      const dropdown = document.createElement('div');
+      const input = document.createElement('input');
+      const elementRef = {nativeElement: {querySelector: (selector: string) => selector === '.input-object' ? input : dropdown}};
+      const component = new BiitDropdownComponent(elementRef as any, TestBed.inject(IterableDiffers), {detectChanges: vi.fn()} as any);
+      vi.spyOn(component as any, 'setTooltipComponentProperties').mockImplementation(() => {});
+      const onChange = vi.fn();
+      component.registerOnChange(onChange);
+      component.openDropdown();
+      component.setDisabledState(true);
+      vi.runAllTimers();
+
+      expect(component.dropdownOpen).toBe(false);
+      expect(dropdown.getAttribute('aria-expanded')).toBe('false');
+      component.onModelChange('one');
+      expect(onChange).not.toHaveBeenCalled();
+
+      component.setDisabledState(false);
+      component.onModelChange('one');
+      expect(onChange).toHaveBeenCalledOnce();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('opens the dropdown when the input receives a pointer interaction', () => {
     const input = document.createElement('input');
     const dropdown = document.createElement('div');

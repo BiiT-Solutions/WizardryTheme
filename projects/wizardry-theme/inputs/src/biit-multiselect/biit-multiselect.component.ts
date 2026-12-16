@@ -67,7 +67,7 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   protected isDisabled: boolean;
 
   @Input() set disabled(disabled: any) {
-    this.isDisabled = coerceBooleanProperty(disabled);
+    this.setDisabledState(coerceBooleanProperty(disabled));
   };
 
   protected isRequired: boolean;
@@ -178,6 +178,11 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
 
   setDisabledState(disabled: boolean): void {
     this.isDisabled = disabled;
+    if (disabled) {
+      clearTimeout(this.openTimer);
+      this.dropdownOpen = false;
+      this.dropdownElement?.setAttribute('aria-expanded', 'false');
+    }
   }
 
   onModelChange(value: any) {
@@ -281,6 +286,7 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   }
 
   openDropdown() {
+    if (this.isDisabled) return;
     clearTimeout(this.openTimer);
     clearTimeout(this.filterTimer);
     this.setTooltipComponentProperties();
