@@ -33,6 +33,8 @@
         [class.cal-weekend]="day.isWeekend"
         [ngClass]="day.cssClass"
         (mwlClick)="dayHeaderClicked.emit({ day: day, sourceEvent: $event })"
+        (mwlKeydownEnter)="dayHeaderClicked.emit({ day: day, sourceEvent: $event })"
+        (keydown.space)="$event.preventDefault(); dayHeaderClicked.emit({ day: day, sourceEvent: $event })"
         mwlDroppable
         dragOverClass="cal-drag-over"
         (drop)="onHeaderEventDropped($event, day.date)"
@@ -312,6 +314,8 @@
               sourceEvent: $event
             })
           "
+        (keydown.enter)="monthCalendar.columnHeaderClicked.emit({isoDayNumber: day.day, sourceEvent: $any($event)})"
+        (keydown.space)="$event.preventDefault(); monthCalendar.columnHeaderClicked.emit({isoDayNumber: day.day, sourceEvent: $any($event)})"
         [ngClass]="day.cssClass"
         tabindex="0"
         role="columnheader"

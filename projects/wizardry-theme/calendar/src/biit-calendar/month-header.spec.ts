@@ -33,5 +33,9 @@ describe('calendar month header', () => {
 
     expect(emitted).toHaveBeenCalledOnce();
     expect(emitted.mock.calls[0][0].sourceEvent).toBeInstanceOf(MouseEvent);
+    const key = new KeyboardEvent('keydown', {key: 'Enter', bubbles: true});
+    header.dispatchEvent(key);
+    expect(emitted).toHaveBeenCalledTimes(2);
+    expect(emitted.mock.calls[1][0].sourceEvent).toBe(key);
   });
 });
