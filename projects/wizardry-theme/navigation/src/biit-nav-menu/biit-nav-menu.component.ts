@@ -1,7 +1,7 @@
-import {AfterViewInit, Component, ViewEncapsulation, ElementRef, Input, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ViewEncapsulation, ElementRef, Input, OnDestroy, ViewChild} from '@angular/core';
 import {Route, Router} from '@angular/router';
 import {ContextMenuComponent, ContextMenuService} from "@perfectmemory/ngx-contextmenu";
-import { fromEvent } from 'rxjs';
+import { fromEvent, Subscription } from 'rxjs';
 import { auditTime } from 'rxjs/operators';
 
 @Component({
@@ -12,7 +12,7 @@ import { auditTime } from 'rxjs/operators';
     standalone: false
 })
 
-export class BiitNavMenuComponent implements AfterViewInit {
+export class BiitNavMenuComponent implements AfterViewInit, OnDestroy {
   @Input() routes: Route[] = [];
   protected hovered: Route | null = null;
   protected isMenuOpen = false;
@@ -30,6 +30,8 @@ export class BiitNavMenuComponent implements AfterViewInit {
   hasOverflow = false;
   showLeft = false;
   showRight = false;
+  private scrollSubscription?: Subscription;
+  private resizeObserver?: ResizeObserver;
 
   constructor(protected readonly router: Router,
               protected readonly contextMenuService: ContextMenuService<Route>) {
@@ -37,12 +39,18 @@ export class BiitNavMenuComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.updateArrows();
-    fromEvent(this.menuCanvas.nativeElement, 'scroll')
+    this.scrollSubscription = fromEvent(this.menuCanvas.nativeElement, 'scroll')
       .pipe(auditTime(50))
       .subscribe(() => this.updateArrows());
 
-    const ro = new ResizeObserver(() => this.updateArrows());
-    ro.observe(this.menuCanvas.nativeElement);
+    this.resizeObserver = new ResizeObserver(() => this.updateArrows());
+    this.resizeObserver.observe(this.menuCanvas.nativeElement);
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.timeout);
+    this.scrollSubscription?.unsubscribe();
+    this.resizeObserver?.disconnect();
   }
 
   private updateArrows(): void {
