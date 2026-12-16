@@ -80,6 +80,8 @@ export class BiitPopupInfoBoxDirective {
 })
 export class BiitPopupComponent implements AfterViewInit {
   @Input() title: string = '';
+  /** Accessible name of the close button; callers may provide a localized value. */
+  @Input() closeAriaLabel = 'Close';
   @Input() mouseEvent: MouseEvent;
   @Output() closed: EventEmitter<void> = new EventEmitter<void>();
   /** @deprecated Use closed. */

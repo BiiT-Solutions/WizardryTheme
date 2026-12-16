@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {CUSTOM_ELEMENTS_SCHEMA} from '@angular/core';
+import {CommonModule} from '@angular/common';
 
 import { BiitPopupComponent } from './biit-popup.component';
 
@@ -8,7 +10,9 @@ describe('BiitPopupComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ BiitPopupComponent ]
+      declarations: [ BiitPopupComponent ],
+      imports: [CommonModule],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA],
     })
     .compileComponents();
 
@@ -19,5 +23,23 @@ describe('BiitPopupComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('exposes an accessible close button that emits the existing event', () => {
+    fixture = TestBed.createComponent(BiitPopupComponent);
+    component = fixture.componentInstance;
+    component.closable = true;
+    component.closeAriaLabel = 'Cerrar';
+    const closed = vi.fn();
+    component.closed.subscribe(closed);
+    fixture.detectChanges();
+
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('#popup-x-button');
+    expect(button).toBeTruthy();
+    expect(button.tagName).toBe('BUTTON');
+    expect(button.type).toBe('button');
+    expect(button.getAttribute('aria-label')).toBe('Cerrar');
+    button.click();
+    expect(closed).toHaveBeenCalledOnce();
   });
 });
