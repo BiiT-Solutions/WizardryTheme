@@ -33,7 +33,7 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
     this._calendarMode = coerceBooleanProperty(value);
   }
   /** @deprecated Use calendarMode. */
-  @Input('calendar-mode') set legacyCalendarMode(value: any) {
+  @Input('calendar-mode') set legacyCalendarMode(value: any) { // NOSONAR: backwards-compatible public input
     this.calendarMode = value;
   }
   protected _calendarMode: boolean = false;

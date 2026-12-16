@@ -63,9 +63,9 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
     this.isSortDesc = coerceBooleanProperty(sortDesc);
   };
   /** @deprecated Use sortAsc. */
-  @Input('sort-asc') set legacySortAsc(value: any) { this.sortAsc = value; }
+  @Input('sort-asc') set legacySortAsc(value: any) { this.sortAsc = value; } // NOSONAR: backwards-compatible public input
   /** @deprecated Use sortDesc. */
-  @Input('sort-desc') set legacySortDesc(value: any) { this.sortDesc = value; }
+  @Input('sort-desc') set legacySortDesc(value: any) { this.sortDesc = value; } // NOSONAR: backwards-compatible public input
   @Input() icon: biitIcon;
 
   public currentValue;

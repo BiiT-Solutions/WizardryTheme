@@ -28,9 +28,9 @@ export class BiitTextareaComponent implements ControlValueAccessor, OnInit {
   @Input() resizeX: boolean;
   @Input() resizeY: boolean;
   /** @deprecated Use resizeX. */
-  @Input('resize-x') set legacyResizeX(value: boolean) { this.resizeX = value; }
+  @Input('resize-x') set legacyResizeX(value: boolean) { this.resizeX = value; } // NOSONAR: backwards-compatible public input
   /** @deprecated Use resizeY. */
-  @Input('resize-y') set legacyResizeY(value: boolean) { this.resizeY = value; }
+  @Input('resize-y') set legacyResizeY(value: boolean) { this.resizeY = value; } // NOSONAR: backwards-compatible public input
   @Input() disabled: boolean;
   @Input() required: boolean;
   @Output() actionPerformed: EventEmitter<string> = new EventEmitter<string>();
