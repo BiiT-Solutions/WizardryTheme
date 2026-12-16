@@ -14,7 +14,7 @@ export class BarRangeComponent {
   }
   @Input() field: string;
   @Input() set range(value :number[]) {
-    if (!value || value.length !== 2) {
+    if (value?.length !== 2) {
       this._range = [Math.min(...this._items.map(d => d.data[this.field])), Math.max(...this._items.map(d => d.data[this.field]))];
       return;
     }

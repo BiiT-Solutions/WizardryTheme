@@ -8,7 +8,7 @@ import {FieldType} from "../components/meta-sorter/model/FieldType";
 export class FieldTypePipe implements PipeTransform {
 
   transform(field: string, data: any[]): FieldType {
-    const item = data.find(item => item.data != null && item.data[field] != null);
+    const item = data.find(item => item.data?.[field] != null);
     if (item == null) {
       return FieldType.NULL;
     }
