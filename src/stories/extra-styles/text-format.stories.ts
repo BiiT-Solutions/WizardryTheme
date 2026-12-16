@@ -1,6 +1,6 @@
 import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
-import {} from '@biit-solutions/wizardry-theme/navigation';
+import '@biit-solutions/wizardry-theme/navigation';
 
 export default {
   title: 'Extra Styles/Text Format',
