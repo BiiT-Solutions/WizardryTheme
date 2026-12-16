@@ -56,5 +56,11 @@ describe('BiitSliderRangeComponent accessibility', () => {
     const inputs = fixture.nativeElement.querySelectorAll('input[type="range"]');
     expect(inputs[0].getAttribute('aria-label')).toBe('Lower bound');
     expect(inputs[1].getAttribute('aria-label')).toBe('Upper bound');
+    inputs[0].value = '2';
+    inputs[1].value = '8';
+    component.progressScript('ranger1');
+    expect(fixture.nativeElement.querySelector('.tooltip').textContent).toBe('2');
+    component.progressScript('ranger2');
+    expect(fixture.nativeElement.querySelector('.tooltip').textContent).toBe('8');
   });
 });

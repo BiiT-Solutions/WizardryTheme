@@ -84,7 +84,7 @@
         (keydown.space)="onModelChange(item)"
         [tabindex]="!dropdownOpen || isDisabled ? -1 : 0"
         role="option"
-        aria-selected="false"
+        [attr.aria-selected]="currentValues?.includes(item) || false"
         [disabled]="false">
         {{ isPrimitive ? item : item[label] }}
       </biit-checkbox>
