@@ -15,6 +15,8 @@ export class MetadataViewerComponent {
   @Input() fields: string[];
   @Input() titleField: string;
   @Output() closeRequest: EventEmitter<void> = new EventEmitter<void>();
+  /** @deprecated Use closeRequest. */
+  @Output() get onClose() { return this.closeRequest; } // NOSONAR: legacy public output
 
   protected close(): void {
     this.closeRequest.emit();

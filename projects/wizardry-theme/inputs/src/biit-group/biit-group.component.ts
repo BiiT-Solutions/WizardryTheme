@@ -20,4 +20,8 @@ export class BiitGroupComponent {
   };
   @Output() plusClick: EventEmitter<void> = new EventEmitter<void>();
   @Output() minusClick: EventEmitter<void> = new EventEmitter<void>();
+  /** @deprecated Use plusClick. */
+  @Output() get onPlusClick() { return this.plusClick; } // NOSONAR: legacy public output
+  /** @deprecated Use minusClick. */
+  @Output() get onMinusClick() { return this.minusClick; } // NOSONAR: legacy public output
 }

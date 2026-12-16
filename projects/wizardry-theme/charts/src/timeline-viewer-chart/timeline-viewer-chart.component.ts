@@ -39,6 +39,8 @@ export class TimelineViewerChartComponent implements OnInit, OnChanges {
   @Input() data: Object[] = [];
   @Input() options: TimelineViewerChartOptions;
   @Output() itemClick: EventEmitter<TimelineViewerChartData> = new EventEmitter<TimelineViewerChartData>();
+  /** @deprecated Use itemClick. */
+  @Output() get onItemClick() { return this.itemClick; } // NOSONAR: legacy public output
 
   scatterChartOptions: Partial<ChartOptions>;
   areaChartOptions: Partial<ChartOptions>;

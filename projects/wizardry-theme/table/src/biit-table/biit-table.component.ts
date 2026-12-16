@@ -113,6 +113,12 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   @Output() tableUpdate: EventEmitter<BiitTableResponse> = new EventEmitter<BiitTableResponse>();
   @Output() cellAction: EventEmitter<BiitTableActionResponse> = new EventEmitter<BiitTableActionResponse>();
   @Output() rowClick: EventEmitter<any> = new EventEmitter<any>();
+  /** @deprecated Use tableUpdate. */
+  @Output() get onUpdate() { return this.tableUpdate; } // NOSONAR: legacy public output
+  /** @deprecated Use cellAction. */
+  @Output() get onCellAction() { return this.cellAction; } // NOSONAR: legacy public output
+  /** @deprecated Use rowClick. */
+  @Output() get onRowClick() { return this.rowClick; } // NOSONAR: legacy public output
 
   protected _metadata: BiitTableData<any>;
   protected paginator;
