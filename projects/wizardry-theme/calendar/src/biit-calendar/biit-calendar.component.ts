@@ -52,7 +52,7 @@ export class BiitCalendarComponent implements OnInit, AfterViewInit, CalendarUti
   @Output() eventDblClick: EventEmitter<CalendarEventClickEvent> = new EventEmitter<CalendarEventClickEvent>();
   @Output() createdEvent: EventEmitter<CalendarEvent> = new EventEmitter<CalendarEvent>();
   protected locale: Locale;
-  private readonly weekStartsOn: 1 = 1;
+  private readonly weekStartsOn = 1 as const;
 
   $calendarEvent = castTo<CalendarEvent>();
 

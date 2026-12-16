@@ -45,7 +45,7 @@ export class BiitIconComponent implements OnInit {
       return;
     }
     if (this.svgIcon) {
-      this.element.nativeElement.removeChild(this.svgIcon);
+      this.svgIcon.remove();
     }
     if (!this._name) {
       return;

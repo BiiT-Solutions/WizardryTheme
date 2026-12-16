@@ -121,7 +121,9 @@ async function copyScopedLibTranslations() {
   logInfo(`Extracción completada. Scopes copiados: ${copiedScopes}. Ficheros copiados: ${copiedFiles}.`);
 }
 
-copyScopedLibTranslations().catch((error) => {
+try {
+  await copyScopedLibTranslations();
+} catch (error) {
   console.error(error);
   process.exitCode = 1;
-});
+}

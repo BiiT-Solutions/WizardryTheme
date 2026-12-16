@@ -10,14 +10,14 @@ export class ErrorHandler {
     }
     if (error?.error?.code) {
       translocoService.selectTranslate(error.error.code, {}, {scope:'wizardry-theme/utils'}).subscribe(msg => {
-        snackbarService.showNotification(msg, NotificationType.ERROR, undefined);
+        snackbarService.showNotification(msg, NotificationType.ERROR);
       });
       return;
     }
 
     if (error?.status) {
       translocoService.selectTranslate('' + error.status, {}, {scope:'wizardry-theme/utils'}).subscribe(msg => {
-        snackbarService.showNotification(msg, NotificationType.ERROR, undefined);
+        snackbarService.showNotification(msg, NotificationType.ERROR);
       });
       return;
     }

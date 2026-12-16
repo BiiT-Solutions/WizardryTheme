@@ -9,7 +9,6 @@ import {GenericSort} from "../utils/generic-sort";
 @Component({
     selector: 'biit-table-demo',
     templateUrl: './biit-table-demo.component.html',
-    styleUrls: ['./biit-table-demo.component.scss'],
     standalone: false
 })
 export class BiitTableDemoComponent implements OnInit {
