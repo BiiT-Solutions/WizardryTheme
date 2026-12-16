@@ -68,7 +68,7 @@ export class MetaViewChartComponent implements AfterViewInit {
   protected readonly View = View;
 
   protected _data: MetaViewData;
-  protected fields: string[] = ['name', 'date', 'v1', 'v2', 'v3', 'b1'];
+  protected readonly fields: string[] = ['name', 'date', 'v1', 'v2', 'v3', 'b1'];
   protected elements: MetaViewElementData[] = [];
   protected selectedElement: MetaViewElementData;
   protected latestFilter: Map<string, any>;
@@ -79,7 +79,7 @@ export class MetaViewChartComponent implements AfterViewInit {
   private static readonly FILTER_DELAY: number = 500;
   private static readonly SHOW_MENU_SIZE: number = 800;
 
-  constructor(protected cdRef: ChangeDetectorRef) {
+  constructor(protected readonly cdRef: ChangeDetectorRef) {
   }
 
   ngAfterViewInit(): void {

@@ -94,12 +94,8 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   }
 
   @Input() set loading(loading: boolean) {
-    if (loading) {
-      this._loading = loading;
-      this.setLoadingBar();
-    } else {
-      this._loading = false;
-    }
+    this._loading = loading;
+    this.setLoadingBar();
   }
 
   @Input() columns: BiitTableColumn[] = [];
@@ -122,7 +118,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   protected paginator;
   protected sorting: BiitTableSorting;
   protected selectedRows: Set<any> = new Set<any>();
-  protected columnResize: ColumnResizeHandler = new ColumnResizeHandler();
+  protected readonly columnResize: ColumnResizeHandler = new ColumnResizeHandler();
   protected _loading: boolean = false;
   protected search: string = '';
   protected currentSearch: string = '';

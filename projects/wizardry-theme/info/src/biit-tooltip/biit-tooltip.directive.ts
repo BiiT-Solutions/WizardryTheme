@@ -60,9 +60,12 @@ export class BiitTooltipDirective {
     const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
 
     // Checking available screen space
-    const fitsTop = topCheck(this.ignorePadding);
-    const fitsLeft = leftCheck(this.ignorePadding);
-    const fitsRight = rightCheck(this.ignorePadding);
+    const paddingTop = this.ignorePadding ? 0 : Number.parseFloat(bodyStyle.paddingTop);
+    const paddingLeft = this.ignorePadding ? 0 : Number.parseFloat(bodyStyle.paddingLeft);
+    const paddingRight = this.ignorePadding ? 0 : Number.parseFloat(bodyStyle.paddingRight);
+    const fitsTop = parentCoords.top - rem - tooltipElement.offsetHeight - paddingTop >= 0;
+    const fitsLeft = parentCoords.left + parentElement.offsetWidth / 2 - tooltipElement.offsetWidth / 2 - paddingLeft >= 0;
+    const fitsRight = parentCoords.right - parentElement.offsetWidth / 2 + tooltipElement.offsetWidth / 2 + paddingRight <= window.innerWidth;
 
     if (fitsTop) {
       tooltipElement.classList.add('onwards');
@@ -81,29 +84,5 @@ export class BiitTooltipDirective {
       instance.left = parentCoords.left + parentCoords.width/2 - tooltipCoords.width/2 + "px";
     }
 
-    // Support inner functions
-    function topCheck(ignorePadding: boolean): boolean {
-      if (ignorePadding) {
-        return parentCoords.top - rem - tooltipElement.offsetHeight >= 0;
-      } else {
-        return parentCoords.top - rem - tooltipElement.offsetHeight - Number.parseFloat(bodyStyle.paddingTop) >= 0;
-      }
-    }
-
-    function leftCheck(ignorePadding: boolean): boolean {
-      if (ignorePadding) {
-        return parentCoords.left + parentElement.offsetWidth/2 - tooltipElement.offsetWidth/2 >= 0;
-      } else {
-        return parentCoords.left + parentElement.offsetWidth/2 - tooltipElement.offsetWidth/2 - Number.parseFloat(bodyStyle.paddingLeft) >= 0;
-      }
-    }
-
-    function rightCheck(ignorePadding: boolean): boolean {
-      if (ignorePadding) {
-        return parentCoords.right - parentElement.offsetWidth/2 + tooltipElement.offsetWidth/2 <= window.innerWidth;
-      } else {
-        return parentCoords.right - parentElement.offsetWidth/2 + tooltipElement.offsetWidth/2 + Number.parseFloat(bodyStyle.paddingRight) <= window.innerWidth;
-      }
-    }
   }
 }

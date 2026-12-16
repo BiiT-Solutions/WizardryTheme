@@ -59,7 +59,7 @@ export class BiitLoginComponent implements OnInit {
   protected usernameSearch: Subject<string> = new Subject();
   protected showNotification: boolean = true;
 
-  constructor(public translocoService: TranslocoService) {
+  constructor(public readonly translocoService: TranslocoService) {
     if (!this.login) {
       this.login = new BiitLogin();
     }

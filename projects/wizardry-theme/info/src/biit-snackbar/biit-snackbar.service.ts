@@ -13,7 +13,7 @@ export class BiitSnackbarService {
   private readonly notifications: Notification[] = [];
 
   private readonly _getNotifications$: BehaviorSubject<Notification[]> = new BehaviorSubject<Notification[]>(this.notifications);
-  public getNotifications$: Observable<Notification[]> = this._getNotifications$.asObservable();
+  public readonly getNotifications$: Observable<Notification[]> = this._getNotifications$.asObservable();
 
   public verticalPosition: BiitSnackbarVerticalPosition = BiitSnackbarVerticalPosition.TOP;
   public horizontalPosition: BiitSnackbarHorizontalPosition = BiitSnackbarHorizontalPosition.CENTER;
