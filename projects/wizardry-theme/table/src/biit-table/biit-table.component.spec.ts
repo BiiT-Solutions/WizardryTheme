@@ -8,6 +8,12 @@ function createComponent(): BiitTableComponent {
 }
 
 describe('BiitTableComponent', () => {
+  it('waits for the translated table view before measuring columns', () => {
+    const component = createComponent();
+    expect(() => component.ngAfterViewChecked()).not.toThrow();
+    expect(() => component.setLoadingBar()).not.toThrow();
+  });
+
   it('replaces previous selection when ctrl is not held', () => {
     const component = createComponent();
     const first = {id: 1};

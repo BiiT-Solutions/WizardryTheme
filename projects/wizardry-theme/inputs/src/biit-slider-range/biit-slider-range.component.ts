@@ -27,7 +27,7 @@ export class BiitSliderRangeComponent implements ControlValueAccessor, AfterView
   @Input() minimumAriaLabel = 'Minimum value';
   @Input() maximumAriaLabel = 'Maximum value';
 
-  protected value: number[];
+  protected value: number[] = [0, 0];
   protected disabled: boolean = false;
   protected showTooltip: boolean = false;
 
@@ -51,7 +51,7 @@ export class BiitSliderRangeComponent implements ControlValueAccessor, AfterView
   }
 
   writeValue(value: number[]): void {
-    this.value = value;
+    this.value = value?.length === 2 ? value : [this.min ?? 0, this.max ?? 100];
   }
 
   ngAfterViewChecked() {

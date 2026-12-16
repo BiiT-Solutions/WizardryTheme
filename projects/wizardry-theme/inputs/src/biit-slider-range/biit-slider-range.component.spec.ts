@@ -28,6 +28,11 @@ describe('BiitSliderComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('uses the bounds when a form writes a null range', () => {
+    component.writeValue(null);
+    expect((component as any).value).toEqual([0, 10]);
+  });
+
   it('enforces the configured separator between both thumbs', () => {
     (component as any).slider1 = { nativeElement: { value: 7 } };
     (component as any).slider2 = { nativeElement: { value: 8 } };

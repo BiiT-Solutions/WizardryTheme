@@ -62,11 +62,11 @@ export default {
 const Template: StoryFn<PieChartComponent> = (args: any) => ({
   props: args,
   template: `
-    <biit-radial-chart [data]="data"
+    <biit-pie-chart [data]="data"
                     [title]="title"
                     [width]="width"
                     style="display: block; width:600px; height: 500px"
-    ></biit-radial-chart>`
+    ></biit-pie-chart>`
 });
 
 export const Default = Template.bind({});
