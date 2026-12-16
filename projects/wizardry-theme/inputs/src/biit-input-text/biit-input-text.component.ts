@@ -32,6 +32,7 @@ export class BiitInputTextComponent implements ControlValueAccessor, OnInit {
   @Input() info: string;
   @Input() type: Type;
   @Input() icon: biitIcon;
+  @Input() actionAriaLabel: string = '';
   @Input() fieldName: string;
   @Input() disabled;
   @Input() required;
