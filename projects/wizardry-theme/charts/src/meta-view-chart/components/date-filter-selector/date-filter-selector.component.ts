@@ -8,15 +8,15 @@ import {MetaViewElementData} from "../../model/meta-view-element-data";
     standalone: false
 })
 export class DateFilterSelectorComponent {
-  @Input('items') set _items(value : MetaViewElementData[]) {
-    this.items = value;
+  @Input() set items(value : MetaViewElementData[]) {
+    this._items = value;
     this.sortValues();
   }
-  @Input('field') set _field( value: string) {
-    this.field = value;
+  @Input() set field( value: string) {
+    this._field = value;
     this.sortValues();
   }
-  @Input('range') set _range(value: Date[][]) {
+  @Input() set range(value: Date[][]) {
     this.periodRange = value;
     this.selectedRanges = {};
     if (!value) {return;}
@@ -35,8 +35,8 @@ export class DateFilterSelectorComponent {
   }
   @Output() rangeChange: EventEmitter<Date[][]> = new EventEmitter<Date[][]>();
 
-  protected items: MetaViewElementData[] = [];
-  protected field: string;
+  protected _items: MetaViewElementData[] = [];
+  protected _field: string;
   protected sortByYear: Map<number, MetaViewElementData[]> = new Map<number, MetaViewElementData[]>();
   protected sortByMonth: Map<number, MetaViewElementData[]> = new Map<number, MetaViewElementData[]>();
   protected selectedYear: number;
@@ -45,12 +45,12 @@ export class DateFilterSelectorComponent {
   protected selectedRanges: {} = {};
 
   private sortValues(): void {
-    if (!this.items || !this.items.length || !this.field || !this.field.length) {
+    if (!this._items || !this._items.length || !this._field || !this._field.length) {
       return;
     }
     this.sortByYear = new Map<number, MetaViewElementData[]>();
-    this.items.forEach(d => {
-      const year: number = new Date(d.data[this.field]).getFullYear();
+    this._items.forEach(d => {
+      const year: number = new Date(d.data[this._field]).getFullYear();
       if (!this.sortByYear.has(year)) {
         this.sortByYear.set(year, []);
       }
@@ -75,7 +75,7 @@ export class DateFilterSelectorComponent {
   private loadMonthlyData(year: number) {
     this.sortByMonth = new Map<number, MetaViewElementData[]>();
     this.sortByYear.get(year).forEach(d => {
-      const month: number = new Date(d.data[this.field]).getMonth();
+      const month: number = new Date(d.data[this._field]).getMonth();
       if (!this.sortByMonth.has(month)) {
         this.sortByMonth.set(month, []);
       }

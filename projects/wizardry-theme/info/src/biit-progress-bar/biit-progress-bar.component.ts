@@ -16,7 +16,7 @@ export class BiitProgressBarComponent {
 
   @Input() type: BiitProgressBarType = BiitProgressBarType.INDETERMINATE;
   @Input() _value: number = 0;
-  @Input('value') set value(value: number) {
+  @Input() set value(value: number) {
     this._value = value;
   }
 

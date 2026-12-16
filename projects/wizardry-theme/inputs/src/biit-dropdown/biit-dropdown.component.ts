@@ -55,11 +55,11 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
     this.isRequired = coerceBooleanProperty(required);
   };
   protected isSortAsc: boolean;
-  @Input('sort-asc') set sortAsc(sortAsc: any) {
+  @Input() set sortAsc(sortAsc: any) {
     this.isSortAsc = coerceBooleanProperty(sortAsc);
   };
   protected isSortDesc: boolean;
-  @Input('sort-desc') set sortDesc(sortDesc: any) {
+  @Input() set sortDesc(sortDesc: any) {
     this.isSortDesc = coerceBooleanProperty(sortDesc);
   };
   @Input() icon: biitIcon;

@@ -28,7 +28,4 @@ export class BiitDatatablePagerComponent extends DatatablePagerComponent {
       }
     }
   }
-
-  log(event) {
-  }
 }

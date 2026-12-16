@@ -29,10 +29,10 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
   @Input() disabled: boolean;
   @Input() readonly: boolean;
   @Input() required: boolean;
-  @Input('calendar-mode') set isCalendarMode(value: any) {
-    this.calendarMode = coerceBooleanProperty(value);
+  @Input() set calendarMode(value: any) {
+    this._calendarMode = coerceBooleanProperty(value);
   }
-  protected calendarMode: boolean = false;
+  protected _calendarMode: boolean = false;
   @Input() disabledDays: Date[] = [];
   @Input() disableWeekdays: boolean;
   @Input() disableWeekends: boolean;
@@ -94,7 +94,7 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
   }
 
   writeValue(value: Date): void {
-    if (this.calendarMode && !value) {
+    if (this._calendarMode && !value) {
       this.value = new Date();
     } else {
       this.value = value;
@@ -148,7 +148,7 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
 
   changeView() {
     this.monthSelector = !this.monthSelector;
-    if (!this.calendarMode) {
+    if (!this._calendarMode) {
       this.setPopupComponentProperties();
     }
   }

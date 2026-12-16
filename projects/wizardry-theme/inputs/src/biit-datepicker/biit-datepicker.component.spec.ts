@@ -68,7 +68,7 @@ describe('BiitDatePickerComponent', () => {
     }).compileComponents();
     const fixture = TestBed.createComponent(BiitDatePickerComponent);
     const component = fixture.componentInstance;
-    component.isCalendarMode = calendarMode;
+    component.calendarMode = calendarMode;
     component.timePicker = true;
     component.writeValue(new Date(2026, 4, 3, 10, 30));
     (component as any).dropdownOpen = !calendarMode;

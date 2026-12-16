@@ -48,7 +48,7 @@ describe('BiitTableComponent', () => {
     const component = createComponent() as any;
     const allowed = {id: 1};
     const excluded = {id: 2};
-    component.data = {data: [allowed], totalItems: 1};
+    component.metadata = {data: [allowed], totalItems: 1};
 
     component.setSelectedRows([allowed, excluded]);
 

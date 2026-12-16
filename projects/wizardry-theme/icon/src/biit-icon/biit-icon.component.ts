@@ -15,22 +15,22 @@ import {biitIcon} from '@biit-solutions/biit-icons-collection';
 export class BiitIconComponent implements OnInit {
   private svgIcon: SVGElement | undefined = undefined;
 
-  @Input('name') set nameUpdater(name: biitIcon | undefined) {
-    this.name = name;
+  @Input() set name(name: biitIcon | undefined) {
+    this._name = name;
     this.draw();
   }
-  @Input('svgStyle') set styleUpdater(style: any) {
-    this.style = style;
+  @Input() set svgStyle(style: any) {
+    this._style = style;
     this.draw();
   }
-  @Input('pathStyle') set stylePathUpdater(style: any) {
-    this.pathStyle = style;
+  @Input() set pathStyle(style: any) {
+    this._pathStyle = style;
     this.draw();
   }
 
-  private name: biitIcon | undefined;
-  private style: any;
-  private pathStyle: any;
+  private _name: biitIcon | undefined;
+  private _style: any;
+  private _pathStyle: any;
   private initialized: boolean = true; //avoids draw for each input while initializing.
   public constructor(private readonly element: ElementRef, private readonly biitIconService: BiitIconService, @Optional() @Inject(DOCUMENT) private readonly document: any) {
   }
@@ -47,10 +47,10 @@ export class BiitIconComponent implements OnInit {
     if (this.svgIcon) {
       this.element.nativeElement.removeChild(this.svgIcon);
     }
-    if (!this.name) {
+    if (!this._name) {
       return;
     }
-    const svgData: string | undefined = this.biitIconService.getIcon(this.name);
+    const svgData: string | undefined = this.biitIconService.getIcon(this._name);
     if (svgData) {
       this.svgIcon = this.svgElementFromString(svgData);
       if (!this.svgIcon) {
@@ -58,16 +58,16 @@ export class BiitIconComponent implements OnInit {
       }
       this.svgIcon.style.width = '100%';
       this.svgIcon.style.height = '100%';
-      if (this.style) {
-        Object.keys(this.style).forEach(styleKey => {
+      if (this._style) {
+        Object.keys(this._style).forEach(styleKey => {
           if (this.svgIcon) {
-            (this.svgIcon.style as any)[styleKey] = (this.style as any)[styleKey]
+            (this.svgIcon.style as any)[styleKey] = (this._style as any)[styleKey]
           }
         });
       }
-      if (this.pathStyle) {
+      if (this._pathStyle) {
         Array.from(this.svgIcon.getElementsByTagName('path')).forEach(path => {
-          Object.keys(this.pathStyle).forEach(styleKey => (path.style as any)[styleKey] = (this.pathStyle as any)[styleKey] );
+          Object.keys(this._pathStyle).forEach(styleKey => (path.style as any)[styleKey] = (this._pathStyle as any)[styleKey] );
         })
       }
       this.element.nativeElement.appendChild(this.svgIcon);

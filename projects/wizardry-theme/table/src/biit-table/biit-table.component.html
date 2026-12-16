@@ -43,7 +43,7 @@
   }
 
   <div class="content">
-    @if (loading) {
+    @if (_loading) {
       <div style="position: relative">
         <biit-progress-bar style="position: absolute; top: 2.1rem; left: 0.2rem; width: calc(100% - 0.1rem);"></biit-progress-bar>
       </div>
@@ -55,8 +55,8 @@
             <th class="select">
               @if (isSelectable) {
                 <biit-checkbox
-                  [ngModel]="data?.data.length && selectedRows.size == data?.data.length"
-                  (ngModelChange)="$event ? data?.data.forEach(selectedRows.add, selectedRows) : selectedRows.clear()"
+                  [ngModel]="_metadata?.data.length && selectedRows.size == _metadata?.data.length"
+                  (ngModelChange)="$event ? _metadata?.data.forEach(selectedRows.add, selectedRows) : selectedRows.clear()"
                 ></biit-checkbox>
               }
             </th>
@@ -99,7 +99,7 @@
         </tr>
       </thead>
       <tbody>
-        @for (item of data?.data; track item; let i = $index) {
+        @for (item of _metadata?.data; track item; let i = $index) {
           <tr
             [class.selectable]="isSelectable"
             [class.selected]="selectedRows.has(item)"

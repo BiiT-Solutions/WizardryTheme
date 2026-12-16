@@ -25,8 +25,8 @@ export class BiitTextareaComponent implements ControlValueAccessor, OnInit {
   @Input() fieldName: string;
   @Input() maxLength: number;
   @Input() readonly: boolean;
-  @Input('resize-x') resizeX: boolean;
-  @Input('resize-y') resizeY: boolean;
+  @Input() resizeX: boolean;
+  @Input() resizeY: boolean;
   @Input() disabled: boolean;
   @Input() required: boolean;
   @Output() actionPerformed: EventEmitter<string> = new EventEmitter<string>();

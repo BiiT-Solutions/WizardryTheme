@@ -83,9 +83,9 @@ export class BiitTableFooterlessDirective {
 })
 export class BiitTableComponent implements OnInit, AfterViewChecked {
 
-  @Input('metadata') set _data(data: BiitTableData<any>) {
+  @Input() set metadata(data: BiitTableData<any>) {
     if (data) {
-      this.data = data;
+      this._metadata = data;
       this.selectedRows.clear();
       if (this.paginator) {
         this.paginator = new BiitPaginatorOptions(this.paginator.currentPage, this.paginator.pageSize, this.pageSizes, data.totalItems);
@@ -93,12 +93,12 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
     }
   }
 
-  @Input('loading') set _loading(loading: boolean) {
+  @Input() set loading(loading: boolean) {
     if (loading) {
-      this.loading = loading;
+      this._loading = loading;
       this.setLoadingBar();
     } else {
-      this.loading = false;
+      this._loading = false;
     }
   }
 
@@ -118,12 +118,12 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   @Output() cellAction: EventEmitter<BiitTableActionResponse> = new EventEmitter<BiitTableActionResponse>();
   @Output() rowClick: EventEmitter<any> = new EventEmitter<any>();
 
-  protected data: BiitTableData<any>;
+  protected _metadata: BiitTableData<any>;
   protected paginator;
   protected sorting: BiitTableSorting;
   protected selectedRows: Set<any> = new Set<any>();
   protected columnResize: ColumnResizeHandler = new ColumnResizeHandler();
-  protected loading: boolean = false;
+  protected _loading: boolean = false;
   protected search: string = '';
   protected currentSearch: string = '';
   protected readonly BiitMultiselectType = BiitMultiselectType;
@@ -136,7 +136,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   }
 
   ngOnInit(): void {
-    this.paginator = new BiitPaginatorOptions(1, this.defaultPageSize, this.pageSizes, this.data ? this.data.totalItems : 1);
+    this.paginator = new BiitPaginatorOptions(1, this.defaultPageSize, this.pageSizes, this._metadata ? this._metadata.totalItems : 1);
   }
 
   ngAfterViewChecked() {
@@ -291,7 +291,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   }
 
   setSelectedRows(_selectedRows: any[]): void {
-    this.selectedRows = new Set<any>(_selectedRows.filter(r => this.data.data.includes(r)));
+    this.selectedRows = new Set<any>(_selectedRows.filter(r => this._metadata.data.includes(r)));
   }
 
   emitCellAction(item: any, column: string, event: Event) {
