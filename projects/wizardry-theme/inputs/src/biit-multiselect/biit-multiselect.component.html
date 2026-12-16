@@ -104,16 +104,18 @@
   <div
     class="chips">
     @for (item of currentValues; track item) {
-      <span
+      <button type="button"
         (click)="onModelChange(item)"
+        [disabled]="isDisabled"
+        [attr.aria-label]="removeItemAriaLabel + ': ' + (isPrimitive ? item : item[label])"
         class="chips-item"
         >
-        {{ item[label] }}
+        {{ isPrimitive ? item : item[label] }}
         <biit-icon
           [name]="'cross_wide'"
           [pathStyle]="{fill: '#ffffff'}"
         ></biit-icon>
-      </span>
+      </button>
     }
   </div>
 }

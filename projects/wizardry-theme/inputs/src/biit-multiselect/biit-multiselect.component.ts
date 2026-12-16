@@ -49,6 +49,8 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   @Input() value: string = '';
   @Input() descriptionField: string = '';
   @Input() description: string = '';
+  /** Accessible action name for removing a selected item; callers can localize it. */
+  @Input() removeItemAriaLabel = 'Remove';
   @Input() data: any[] = [];
   protected isPrimitive: boolean;
 
