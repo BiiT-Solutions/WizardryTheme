@@ -20,7 +20,7 @@ describe('selection accessibility', () => {
     expect(options[1].getAttribute('aria-selected')).toBe('true');
   });
 
-  it('reflects the selected multiselect options', async () => {
+  it('reflects selected and disabled multiselect options', async () => {
     await TestBed.configureTestingModule({imports: [BiitMultiselectModule]}).compileComponents();
     const fixture = TestBed.createComponent(BiitMultiselectComponent);
     const component = fixture.componentInstance;
@@ -33,5 +33,22 @@ describe('selection accessibility', () => {
     const options = fixture.nativeElement.querySelectorAll('[role="option"]');
     expect(options[0].getAttribute('aria-selected')).toBe('false');
     expect(options[1].getAttribute('aria-selected')).toBe('true');
+    component.setDisabledState(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(options[1].querySelector('input').disabled).toBe(true);
+    const changed = vi.fn();
+    component.registerOnChange(changed);
+    component.onModelChange('two');
+    expect(changed).not.toHaveBeenCalled();
+    expect(component.currentValues).toEqual(['two']);
+    component.setDisabledState(false);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(options[1].querySelector('input').disabled).toBe(false);
+    component.onModelChange('two');
+    expect(changed).toHaveBeenCalledOnce();
   });
 });

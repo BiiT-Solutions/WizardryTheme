@@ -40,6 +40,10 @@ export class BiitCheckboxComponent implements ControlValueAccessor {
     this.checked = checked;
   }
 
+  setDisabledState(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
   onModelChange(event: boolean) {
     this.checked = event;
     this.onChange(event);

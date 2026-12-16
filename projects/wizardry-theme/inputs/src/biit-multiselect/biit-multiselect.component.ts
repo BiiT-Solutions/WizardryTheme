@@ -174,7 +174,12 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
     }
   }
 
+  setDisabledState(disabled: boolean): void {
+    this.isDisabled = disabled;
+  }
+
   onModelChange(value: any) {
+    if (this.isDisabled) return;
     if (this.currentValues) {
       if (!this.currentValues.includes(value)) {
         this.currentValues.push(value);

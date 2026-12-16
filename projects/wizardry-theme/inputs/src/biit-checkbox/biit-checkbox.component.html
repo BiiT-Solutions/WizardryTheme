@@ -4,7 +4,7 @@
     class="checkbox-box"
     [ngModel]="checked"
     (ngModelChange)="onModelChange($event)"
-    [disabled]="disabled"/>
+    [attr.disabled]="disabled ? '' : null"/>
   <div>
     <div>
       <a>

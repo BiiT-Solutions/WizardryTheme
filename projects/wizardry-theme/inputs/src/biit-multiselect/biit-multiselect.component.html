@@ -85,7 +85,7 @@
         [tabindex]="!dropdownOpen || isDisabled ? -1 : 0"
         role="option"
         [attr.aria-selected]="currentValues?.includes(item) || false"
-        [disabled]="false">
+        [disabled]="!dropdownOpen || isDisabled">
         {{ isPrimitive ? item : item[label] }}
       </biit-checkbox>
     }
