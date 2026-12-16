@@ -23,6 +23,8 @@ export class BiitTabGroupComponent implements AfterViewInit {
   @ViewChild('tabHeader') header: ElementRef;
   @Input() loading: boolean = false;
   @Output() tabClick: EventEmitter<BiitTabComponent> = new EventEmitter<BiitTabComponent>();
+  /** @deprecated Use tabClick. */
+  @Output() get onTabClick() { return this.tabClick; } // NOSONAR: legacy public output
   protected compactMode = false;
 
   ngAfterViewInit() {

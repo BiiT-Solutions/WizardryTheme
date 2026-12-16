@@ -40,6 +40,14 @@ export class BiitLoginComponent implements OnInit {
   @Output() notRemember: EventEmitter<void>;
   @Output() resetPassword: EventEmitter<string>;
   @Output() signUpSubmit: EventEmitter<SignUpRequest>;
+  /** @deprecated Use loginSubmit. */
+  @Output() get onLogin() { return this.loginSubmit; } // NOSONAR: legacy public output
+  /** @deprecated Use notRemember. */
+  @Output() get onNotRemember() { return this.notRemember; } // NOSONAR: legacy public output
+  /** @deprecated Use resetPassword. */
+  @Output() get onResetPassword() { return this.resetPassword; } // NOSONAR: legacy public output
+  /** @deprecated Use signUpSubmit. */
+  @Output() get onSignUp() { return this.signUpSubmit; } // NOSONAR: legacy public output
 
   protected readonly keyId: string;
   protected readonly Type = Type;

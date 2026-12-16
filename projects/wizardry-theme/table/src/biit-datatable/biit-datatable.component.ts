@@ -67,6 +67,10 @@ export class BiitDatatableComponent<T> implements OnInit {
 
   @Output() selectionChange: EventEmitter<T[]> = new EventEmitter<T[]>();
   @Output() pageChange: EventEmitter<Page> = new EventEmitter<Page>();
+  /** @deprecated Use selectionChange. */
+  @Output() get onSelection() { return this.selectionChange; } // NOSONAR: legacy public output
+  /** @deprecated Use pageChange. */
+  @Output() get onPageChange() { return this.pageChange; } // NOSONAR: legacy public output
 
   @ContentChild('actions') actionsTpl!: TemplateRef<any>;
 

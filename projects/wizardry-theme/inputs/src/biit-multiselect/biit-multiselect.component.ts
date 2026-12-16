@@ -91,6 +91,8 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   @Input('sort-desc') set legacySortDesc(value: any) { this.sortDesc = value; } // NOSONAR: backwards-compatible public input
 
   @Output() itemCreate: EventEmitter<string> = new EventEmitter<string>();
+  /** @deprecated Use itemCreate. */
+  @Output() get onCreate() { return this.itemCreate; } // NOSONAR: legacy public output
 
   public currentValues: any[] = [];
   public filterText: string = '';

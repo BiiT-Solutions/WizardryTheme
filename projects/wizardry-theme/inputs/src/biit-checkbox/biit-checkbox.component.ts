@@ -19,6 +19,8 @@ export class BiitCheckboxComponent implements ControlValueAccessor {
   @Input() description: string;
   @Input() showAlwaysDescription = false;
   @Output() valueChange: EventEmitter<boolean> = new EventEmitter<boolean>();
+  /** @deprecated Use valueChange. */
+  @Output() get onValueChange() { return this.valueChange; } // NOSONAR: legacy public output
   checked: any;
 
   onChange = (value: any) => {

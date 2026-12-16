@@ -51,6 +51,14 @@ export class BiitCalendarComponent implements OnInit, AfterViewInit, CalendarUti
   @Output() eventClick: EventEmitter<CalendarEventClickEvent> = new EventEmitter<CalendarEventClickEvent>();
   @Output() eventDblClick: EventEmitter<CalendarEventClickEvent> = new EventEmitter<CalendarEventClickEvent>();
   @Output() createdEvent: EventEmitter<CalendarEvent> = new EventEmitter<CalendarEvent>();
+  /** @deprecated Use eventDrop. */
+  @Output() get onEventDrop() { return this.eventDrop; } // NOSONAR: legacy public output
+  /** @deprecated Use eventClick. */
+  @Output() get onEventClick() { return this.eventClick; } // NOSONAR: legacy public output
+  /** @deprecated Use eventDblClick. */
+  @Output() get onEventDblClick() { return this.eventDblClick; } // NOSONAR: legacy public output
+  /** @deprecated Use createdEvent. */
+  @Output() get onCreatedEvent() { return this.createdEvent; } // NOSONAR: legacy public output
   protected locale: Locale;
   private readonly weekStartsOn = 1 as const;
 

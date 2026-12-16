@@ -34,6 +34,8 @@ export class BiitTextareaComponent implements ControlValueAccessor, OnInit {
   @Input() disabled: boolean;
   @Input() required: boolean;
   @Output() actionPerformed: EventEmitter<string> = new EventEmitter<string>();
+  /** @deprecated Use actionPerformed. */
+  @Output() get onActionPerformed() { return this.actionPerformed; } // NOSONAR: legacy public output
 
   reveal: boolean = false;
   resize: string = 'none';

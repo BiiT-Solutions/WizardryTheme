@@ -82,6 +82,8 @@ export class BiitPopupComponent implements AfterViewInit {
   @Input() title: string = '';
   @Input() mouseEvent: MouseEvent;
   @Output() closed: EventEmitter<void> = new EventEmitter<void>();
+  /** @deprecated Use closed. */
+  @Output() get onClosed() { return this.closed; } // NOSONAR: legacy public output
   @ViewChild('popup') popup: ElementRef;
 
   background: boolean = true;
