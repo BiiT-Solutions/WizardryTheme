@@ -111,6 +111,9 @@ align-items: center;
 transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 line-height: 24px;
 }
+@media (prefers-reduced-motion: reduce) {
+.card { transition: none; }
+}
 
 .card-container .card:not(:last-child) {
 margin-right: 0;
@@ -220,6 +223,9 @@ align-items: center;
 cursor: pointer;
 box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
 transition: transform 1s ease-out, box-shadow 1s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+.circle-link { transition: none; }
 }
 
 .circle-link:hover {
