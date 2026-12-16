@@ -72,8 +72,13 @@ export class BiitSliderComponent implements ControlValueAccessor, AfterViewCheck
   }
 
   updateValue(index: number) {
-    const result = this.min + ((this.max - this.min) / (this.ticks - 1) * index);
+    if (this.disabled) return;
+    const result = this.tickValue(index);
     this.writeValue(result);
     this.onChange(this.value);
+  }
+
+  protected tickValue(index: number): number {
+    return this.ticks > 1 ? this.min + ((this.max - this.min) / (this.ticks - 1) * index) : this.min;
   }
 }

@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {FormsModule} from '@angular/forms';
 
 import { BiitSliderComponent } from './biit-slider.component';
 
@@ -8,10 +9,8 @@ describe('BiitSliderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ BiitSliderComponent ]
-    })
-    .overrideComponent(BiitSliderComponent, {
-      set: { template: '' }
+      declarations: [ BiitSliderComponent ],
+      imports: [FormsModule],
     })
     .compileComponents();
 
@@ -38,5 +37,27 @@ describe('BiitSliderComponent', () => {
 
     expect((component as any).value).toBe(20);
     expect(onChange).toHaveBeenCalledWith(20);
+  });
+
+  it('renders keyboard-accessible ticks and disables them with the control', async () => {
+    component.ticks = 3;
+    component.labels = ['Low', 'Medium', 'High'];
+    const onChange = vi.fn();
+    component.registerOnChange(onChange);
+    fixture.detectChanges();
+
+    const buttons: NodeListOf<HTMLButtonElement> = fixture.nativeElement.querySelectorAll('.ticks button');
+    expect(buttons.length).toBe(3);
+    expect(buttons[1].getAttribute('aria-label')).toBe('Medium');
+    buttons[1].click();
+    expect(onChange).toHaveBeenCalledWith(50);
+
+    component.setDisabledState(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(buttons[1].disabled).toBe(true);
+    expect(fixture.nativeElement.querySelector('input').disabled).toBe(true);
+    component.updateValue(2);
+    expect(onChange).toHaveBeenCalledTimes(1);
   });
 });
