@@ -84,11 +84,13 @@ export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, 
     }
 
     // Set tooltip text
-    tooltip.innerHTML = `<span>${this.data[slider.value].value}</span>`;
+    const tooltipText = document.createElement('span');
+    tooltipText.textContent = String(this.data[slider.value].value);
+    tooltip.replaceChildren(tooltipText);
 
     // Set slider tooltip position
     const tooltipPosition = (-Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
-    tooltip.firstChild.style.left = 'calc(-6px + -50%)';
+    tooltipText.style.left = 'calc(-6px + -50%)';
 
     if (!this.inverted) {
       tooltip.style.bottom = `calc(${progress}% + (${tooltipPosition}px) + 2rem)`;

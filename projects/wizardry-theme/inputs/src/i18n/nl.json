@@ -1,6 +1,6 @@
 {
-  "show-password": "Wachtwoord tonen",
-  "hide-password": "Wachtwoord verbergen",
+  "show-secret": "Wachtwoord tonen",
+  "hide-secret": "Wachtwoord verbergen",
   "perform-action": "Actie uitvoeren",
   "regex-error": "Der eingegebene Wert ist ungültig",
   "minlength-error": "Der eingegebene Wert ist zu kurz",

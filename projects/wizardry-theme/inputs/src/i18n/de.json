@@ -1,6 +1,6 @@
 {
-  "show-password": "Passwort anzeigen",
-  "hide-password": "Passwort verbergen",
+  "show-secret": "Passwort anzeigen",
+  "hide-secret": "Passwort verbergen",
   "perform-action": "Aktion ausführen",
   "regex-error": "Wert nicht gültig",
   "minlength-error": "Wert erfüllt nicht die Mindestlänge",

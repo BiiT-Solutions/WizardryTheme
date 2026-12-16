@@ -1,6 +1,6 @@
 {
-  "show-password": "Mostra la contrasenya",
-  "hide-password": "Amaga la contrasenya",
+  "show-secret": "Mostra la contrasenya",
+  "hide-secret": "Amaga la contrasenya",
   "perform-action": "Fes l'acció",
   "regex-error": "El valor introduït no és vàlid",
   "minlength-error": "El valor introduït és massa curt",

@@ -91,16 +91,18 @@ export class BiitSliderOptionComponent implements ControlValueAccessor, AfterVie
     }
 
     // Set tooltip text
-    tooltip.innerHTML = `<span>${this.data[slider.value].value}</span>`;
+    const tooltipText = document.createElement('span');
+    tooltipText.textContent = String(this.data[slider.value].value);
+    tooltip.replaceChildren(tooltipText);
 
     // Set slider tooltip position
     const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
 
     if (!this.inverted) {
-      tooltip.firstChild.style.left = '-50%';
+      tooltipText.style.left = '-50%';
       tooltip.style.left = `calc(${progress}% + (${tooltipPosition}px))`;
     } else {
-      tooltip.firstChild.style.left = '50%';
+      tooltipText.style.left = '50%';
       tooltip.style.right = `calc(${progress}% + (${tooltipPosition}px))`;
     }
   }

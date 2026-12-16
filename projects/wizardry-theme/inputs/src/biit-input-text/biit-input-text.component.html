@@ -24,7 +24,7 @@
       >
     @if (type === Type.PASSWORD || icon) {
       <button type="button" class="input-show-icon-container"
-        [attr.aria-label]="type === Type.PASSWORD ? t(reveal ? 'inputs.hide-password' : 'inputs.show-password') : (actionAriaLabel || t('inputs.perform-action'))"
+        [attr.aria-label]="type === Type.PASSWORD ? t(reveal ? 'inputs.hide-secret' : 'inputs.show-secret') : (actionAriaLabel || t('inputs.perform-action'))"
         [attr.aria-pressed]="type === Type.PASSWORD ? reveal : null"
         [disabled]="disabled"
         (click)="reveal = (type === Type.PASSWORD ? !reveal : false); actionPerformed.emit(value)"
