@@ -10,6 +10,7 @@
     [min]="0"
     [max]="data.length - 1"
     [step]="1"
+    [disabled]="disabled"
     (input)="progressScript()"
     (pointerdown)="tooltipBoxVisible = true"
     (pointerup)="tooltipBoxVisible = false"
@@ -23,7 +24,7 @@
         [class.hide-tick]="!(!inverted ? data[i] : data[c-i-1]).label"
         >
         <span></span>
-        <div class="label" [class.show-desc]="showDescription"
+        <button type="button" class="label" [class.show-desc]="showDescription" [disabled]="disabled"
           (click)="value = (!inverted ? data[i] : data[c-i-1]).value; onChange((!inverted ? data[i] : data[c-i-1]).value)">
           <span>
             {{(!inverted ? data[i] : data[c-i-1]).label}}
@@ -38,7 +39,7 @@
               [text]="(!inverted ? data[i] : data[c-i-1]).description"
             ></biit-tooltip-icon>
           }
-        </div>
+        </button>
       </div>
     }
   </div>
