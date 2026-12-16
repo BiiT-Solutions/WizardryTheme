@@ -92,6 +92,10 @@ export class BiitInputTextComponent implements ControlValueAccessor, OnInit {
     this.value = value;
   }
 
+  setDisabledState(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
   protected checkValue(event: KeyboardEvent) {
     if (this.type === Type.NUMBER) {
       const input = event.target as HTMLInputElement;

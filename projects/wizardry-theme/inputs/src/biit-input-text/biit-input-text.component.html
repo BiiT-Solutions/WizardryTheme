@@ -13,7 +13,10 @@
       (input)="value"
       (ngModelChange)="onChange($event); validateInput();"
       (keydown.enter)="actionPerformed.emit(value)"
-      [type]="reveal ? Type.TEXT : type" required
+      [type]="reveal ? Type.TEXT : type"
+      [attr.required]="required ? '' : null"
+      [readonly]="readonly"
+      [disabled]="disabled"
       [min]="min"
       [max]="max"
       [minlength]="minLength"

@@ -52,6 +52,31 @@ describe('BiitInputTextComponent', () => {
     expect(action).toHaveBeenCalledWith('secret');
   });
 
+  it('reflects required, readonly and form-disabled state on the native input', async () => {
+    component.required = false;
+    component.readonly = true;
+    component.setDisabledState(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    let input: HTMLInputElement = fixture.nativeElement.querySelector('input');
+    expect(input.required).toBe(false);
+    expect(input.readOnly).toBe(true);
+    expect(input.disabled).toBe(true);
+
+    fixture.componentRef.setInput('required', true);
+    fixture.componentRef.setInput('readonly', false);
+    component.setDisabledState(false);
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    input = fixture.nativeElement.querySelector('input');
+    expect(input.required).toBe(true);
+    expect(input.readOnly).toBe(false);
+    expect(input.disabled).toBe(false);
+  });
+
   it('validates complete email addresses, including uppercase addresses', () => {
     component.type = Type.EMAIL;
     component.ngOnInit();

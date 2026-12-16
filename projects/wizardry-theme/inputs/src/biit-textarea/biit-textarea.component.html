@@ -6,7 +6,10 @@
       [text]="info"></biit-tooltip-icon>
     }
     <textarea
-      class="input-object" required
+      class="input-object"
+      [attr.required]="required ? '' : null"
+      [readonly]="readonly"
+      [disabled]="disabled"
       [attr.aria-label]="placeholder || fieldName"
       [(ngModel)]="value"
       (ngModelChange)="this.onChange($event);"
