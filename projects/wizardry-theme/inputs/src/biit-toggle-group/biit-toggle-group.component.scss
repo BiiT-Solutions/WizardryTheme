@@ -9,6 +9,7 @@ button {
   background: none;
   border: none;
   font: inherit;
+  color: $default-color;
   outline: inherit;
 
   box-sizing: border-box;
@@ -16,7 +17,6 @@ button {
   line-height: 100%;
   padding: 0.625em;
   cursor: pointer;
-  color: var(--component-color);
 
   display: flex;
   gap: 0.375em;

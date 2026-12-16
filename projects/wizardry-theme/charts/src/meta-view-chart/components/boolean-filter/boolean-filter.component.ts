@@ -8,7 +8,7 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
 })
 export class BooleanFilterComponent {
   @Input() set filter(value: boolean | undefined) {
-    this.value = value === undefined ? undefined : !!value;
+    this.value = value === undefined ? undefined : Boolean(value);
   }
   @Output() filterChange: EventEmitter<boolean> = new EventEmitter<boolean>();
 

@@ -85,6 +85,10 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   @Input() set sortDesc(sortDesc: any) {
     this.isSortDesc = coerceBooleanProperty(sortDesc);
   };
+  /** @deprecated Use sortAsc. */
+  @Input('sort-asc') set legacySortAsc(value: any) { this.sortAsc = value; }
+  /** @deprecated Use sortDesc. */
+  @Input('sort-desc') set legacySortDesc(value: any) { this.sortDesc = value; }
 
   @Output() itemCreate: EventEmitter<string> = new EventEmitter<string>();
 

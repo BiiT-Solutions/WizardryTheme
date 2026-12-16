@@ -27,6 +27,10 @@ export class BiitTextareaComponent implements ControlValueAccessor, OnInit {
   @Input() readonly: boolean;
   @Input() resizeX: boolean;
   @Input() resizeY: boolean;
+  /** @deprecated Use resizeX. */
+  @Input('resize-x') set legacyResizeX(value: boolean) { this.resizeX = value; }
+  /** @deprecated Use resizeY. */
+  @Input('resize-y') set legacyResizeY(value: boolean) { this.resizeY = value; }
   @Input() disabled: boolean;
   @Input() required: boolean;
   @Output() actionPerformed: EventEmitter<string> = new EventEmitter<string>();
@@ -38,7 +42,7 @@ export class BiitTextareaComponent implements ControlValueAccessor, OnInit {
   ngOnInit() {
     this.readonly = this.checkBooleanInput(this.readonly);
     this.resizeX = this.checkBooleanInput(this.resizeX);
-    this.resizeY = this.checkBooleanInput(this.resizeX);
+    this.resizeY = this.checkBooleanInput(this.resizeY);
     this.disabled = this.checkBooleanInput(this.disabled);
     this.required = this.checkBooleanInput(this.required);
 

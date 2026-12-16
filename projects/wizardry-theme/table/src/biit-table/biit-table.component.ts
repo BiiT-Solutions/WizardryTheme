@@ -267,7 +267,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
 
   setColumnVisibility(response: BiitTableColumn[]) {
     this.columns.forEach(c => {
-      c.visible = response.some(e => e.name == c.name);
+      c.visible = response.some(e => e.name === c.name);
     });
   }
 

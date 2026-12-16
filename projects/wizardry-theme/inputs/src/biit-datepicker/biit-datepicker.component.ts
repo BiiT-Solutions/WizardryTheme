@@ -32,6 +32,10 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
   @Input() set calendarMode(value: any) {
     this._calendarMode = coerceBooleanProperty(value);
   }
+  /** @deprecated Use calendarMode. */
+  @Input('calendar-mode') set legacyCalendarMode(value: any) {
+    this.calendarMode = value;
+  }
   protected _calendarMode: boolean = false;
   @Input() disabledDays: Date[] = [];
   @Input() disableWeekdays: boolean;

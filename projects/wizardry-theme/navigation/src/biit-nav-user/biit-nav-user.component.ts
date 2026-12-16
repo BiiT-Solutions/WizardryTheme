@@ -11,6 +11,8 @@ export class BiitNavUserComponent implements OnInit {
   @Input() title: string = '';
   @Input() subtitle: string = '';
   @Input() leftAlign: boolean;
+  /** @deprecated Use leftAlign. */
+  @Input('left-align') set legacyLeftAlign(value: boolean) { this.leftAlign = value; }
 
   ngOnInit() {
     this.leftAlign = this.leftAlign !== undefined;

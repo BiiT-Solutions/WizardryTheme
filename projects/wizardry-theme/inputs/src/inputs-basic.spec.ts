@@ -43,10 +43,10 @@ describe('Inputs basic family', () => {
     component.writeValue('hello');
     expect(component.readonly).toBe(true);
     expect(component['resizeX']).toBe(true);
-    expect(component['resizeY']).toBe(true);
+    expect(component['resizeY']).toBe(false);
     expect(component.disabled).toBe(false);
     expect(component.required).toBe(true);
-    expect(component.resize).toBe('both');
+    expect(component.resize).toBe('horizontal');
     expect(component.value).toBe('hello');
     expect(component.checkBooleanInput(undefined)).toBe(false);
     expect(component.checkBooleanInput(false)).toBe(false);
