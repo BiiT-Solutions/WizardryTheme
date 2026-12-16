@@ -2,6 +2,7 @@ import {ChangeDetectionStrategy, Component, ElementRef, Inject, Input, OnInit, O
 import {BiitIconService} from "./biit-icon.service";
 import {DOCUMENT} from "@angular/common";
 import {biitIcon} from '@biit-solutions/biit-icons-collection';
+import DOMPurify from 'dompurify';
 
 @Component({
     selector: 'biit-icon',
@@ -76,7 +77,7 @@ export class BiitIconComponent implements OnInit {
 
   private svgElementFromString(svgContent: string): SVGElement {
     const div: HTMLDivElement = this.document.createElement('DIV');
-    div.innerHTML = svgContent;
+    div.innerHTML = DOMPurify.sanitize(svgContent, {USE_PROFILES: {svg: true, svgFilters: true}});
     return div.querySelector('svg') || this.document.createElementNS('http://www.w3.org/2000/svg', 'pattern');
   }
 }
