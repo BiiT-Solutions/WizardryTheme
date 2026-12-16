@@ -44,10 +44,8 @@ export class MetaViewChartComponent implements AfterViewInit {
     this._data = data;
     if (data) {
       this._data.data.forEach(element => {
-        {
-          element.data['_id'] = uuid();
-          element.data['_color'] = element.statusColor;
-        }
+        element.data['_id'] = uuid();
+        element.data['_color'] = element.statusColor;
       });
       this.cdRef.detectChanges();
       this.timelineOptions = {

@@ -10,7 +10,8 @@ import {CalendarEventTimesChangedEvent} from "angular-calendar";
 import {ContextMenuModule} from "@perfectmemory/ngx-contextmenu";
 
 function saveEvent(value: CalendarEventTimesChangedEvent, events: CalendarEvent[]) {
-  let event = events.filter(e => e.id == value.event.id)[0];
+  const event = events.find(e => e.id == value.event.id);
+  if (!event) return;
   if (!event.id) {
     event.id = events.length;
     event.title = 'haha surprise!';

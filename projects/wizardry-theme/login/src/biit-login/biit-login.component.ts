@@ -92,7 +92,7 @@ export class BiitLoginComponent implements OnInit {
         this.signUpView = true;
       }
     }
-    if (this.teams && this.teams.length) {
+    if (this.teams?.length) {
       this.dumbTeam = this.teams[0];
       this.signUpData.team = this.dumbTeam.key;
     }
@@ -101,7 +101,7 @@ export class BiitLoginComponent implements OnInit {
   protected performLogin(): void {
     if (this.validateLogin()) {
       //Trim username
-      if (this.login && this.login.username) {
+      if (this.login?.username) {
         this.login.username = this.login.username.trim();
       }
       this.loginSubmit.emit(this.login)
@@ -110,10 +110,10 @@ export class BiitLoginComponent implements OnInit {
 
   private validateLogin(): boolean {
     this.loginErrors.clear();
-    if (!this.login.username || !this.login.username.length) {
+    if (!this.login.username?.length) {
       this.loginErrors.set(LoginErrors.USERNAME, this.translocoService.translate('login.username-empty'));
     }
-    if (!this.login.password || !this.login.password.length) {
+    if (!this.login.password?.length) {
       this.loginErrors.set(LoginErrors.PASSWORD, this.translocoService.translate('login.password-empty'));
     }
     return !this.loginErrors.size;
@@ -159,25 +159,19 @@ export class BiitLoginComponent implements OnInit {
 
   private validateSignUp(): boolean {
     this.loginErrors.clear();
-    // if (!this.signUpData.name || !this.signUpData.name.length) {
-    //   this.loginErrors.set(LoginErrors.NAME, this.translocoService.translate('login.name-empty'));
-    // }
-    // if (!this.signUpData.lastname || !this.signUpData.lastname.length) {
-    //   this.loginErrors.set(LoginErrors.LASTNAME, this.translocoService.translate('login.lastname-empty'));
-    // }
-    if (!this.signUpData.email || !this.signUpData.email.length) {
+    if (!this.signUpData.email?.length) {
       this.loginErrors.set(LoginErrors.EMAIL, this.translocoService.translate('login.email-empty'));
       console.error("Email is mandatory");
     }
-    if (!this.signUpGeneratedPassword && (!this.signUpData.password || !this.signUpData.password.length)) {
+    if (!this.signUpGeneratedPassword && !this.signUpData.password?.length) {
       this.loginErrors.set(LoginErrors.PASSWORD, this.translocoService.translate('login.password-empty'));
       console.error("Password is mandatory");
     }
-    if (!this.signUpGeneratedUsername && (!this.signUpData.username || !this.signUpData.username.length)) {
+    if (!this.signUpGeneratedUsername && !this.signUpData.username?.length) {
       this.loginErrors.set(LoginErrors.USERNAME, this.translocoService.translate('login.username-empty'));
       console.error("Username is mandatory");
     }
-    if ((this.teams && this.teams.length) && (!this.signUpData.team || !this.signUpData.team.length)) {
+    if (this.teams?.length && !this.signUpData.team?.length) {
       this.loginErrors.set(LoginErrors.TEAM, this.translocoService.translate('login.team-mandatory'));
       console.error("Team is mandatory");
     }
@@ -216,7 +210,7 @@ export class BiitLoginComponent implements OnInit {
 
 
   protected checkUsernameExists(): void {
-    if (this.signUpData.username && this.signUpData.username.length) {
+    if (this.signUpData.username?.length) {
       this.biitLoginServiceSupport.checkUserName(this.signUpData.username).then((exists: boolean) => {
         if (exists) {
           this.loginErrors.set(this.LoginError.USERNAME, this.translocoService.translate('login.username-exists'));
