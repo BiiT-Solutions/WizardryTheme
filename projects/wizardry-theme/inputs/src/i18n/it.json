@@ -1,4 +1,7 @@
 {
+  "show-password": "Mostra password",
+  "hide-password": "Nascondi password",
+  "perform-action": "Esegui azione",
   "regex-error": "Il valore inserito non è valido",
   "minlength-error": "Il valore inserito è troppo corto",
   "date-error": "La data selezionata non è valida",
