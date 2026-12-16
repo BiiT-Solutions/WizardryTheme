@@ -1,7 +1,6 @@
-import type {Meta, StoryFn} from '@storybook/angular';
+import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
-import {BiitDropdownModule} from '@biit-solutions/wizardry-theme/inputs';
-import {BiitDropdownComponent} from '@biit-solutions/wizardry-theme/inputs';
+import {BiitDropdownModule, BiitDropdownComponent} from '@biit-solutions/wizardry-theme/inputs';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import { APP_INITIALIZER } from '@angular/core';

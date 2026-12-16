@@ -10,5 +10,7 @@
   "no": "No",
   "total": "Total",
   "selected": "Selected",
-  "empty-message": "No data to display."
+  "empty-message": "No data to display.",
+  "current-page": "Current page",
+  "resize-column": "Resize {{column}}"
 }

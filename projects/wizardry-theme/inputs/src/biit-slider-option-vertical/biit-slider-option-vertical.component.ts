@@ -5,7 +5,6 @@ import {
   ElementRef,
   forwardRef,
   Input,
-  OnInit,
   ViewChild
 } from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
@@ -23,8 +22,10 @@ import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
     ],
     standalone: false
 })
-export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, AfterViewChecked, OnInit {
+export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, AfterViewChecked {
   @Input() data: { value: string | number, label: string, description: string }[];
+  /** Accessible name; callers can supply a localized, context-specific label. */
+  @Input() ariaLabel = 'Value';
   @Input() inverted = false;
   @Input() showDescription = true;
   @Input() showTooltip: boolean = true;
@@ -40,7 +41,7 @@ export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, 
   @ViewChild('rangerVer') slider: ElementRef;
   @ViewChild('tooltip') tooltip: ElementRef;
 
-  constructor(private cdRef: ChangeDetectorRef) {
+  constructor(private readonly cdRef: ChangeDetectorRef) {
   }
 
   onChange = (_: any) => {
@@ -62,9 +63,6 @@ export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, 
 
   writeValue(value: string | number): void {
     this.value = value;
-  }
-
-  ngOnInit() {
   }
 
   ngAfterViewChecked() {
@@ -89,7 +87,7 @@ export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, 
     tooltip.innerHTML = `<span>${this.data[slider.value].value}</span>`;
 
     // Set slider tooltip position
-    const tooltipPosition = (-parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
+    const tooltipPosition = (-Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
     tooltip.firstChild.style.left = 'calc(-6px + -50%)';
 
     if (!this.inverted) {

@@ -12,8 +12,6 @@ import {
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import {coerceBooleanProperty} from "@angular/cdk/coercion";
 import {biitIcon} from '@biit-solutions/biit-icons-collection';
-import {BiitMultiselectType} from "../biit-multiselect/biit-multiselect.component";
-
 @Component({
     selector: 'biit-dropdown',
     templateUrl: './biit-dropdown.component.html',
@@ -57,13 +55,17 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
     this.isRequired = coerceBooleanProperty(required);
   };
   protected isSortAsc: boolean;
-  @Input('sort-asc') set sortAsc(sortAsc: any) {
+  @Input() set sortAsc(sortAsc: any) {
     this.isSortAsc = coerceBooleanProperty(sortAsc);
   };
   protected isSortDesc: boolean;
-  @Input('sort-desc') set sortDesc(sortDesc: any) {
+  @Input() set sortDesc(sortDesc: any) {
     this.isSortDesc = coerceBooleanProperty(sortDesc);
   };
+  /** @deprecated Use sortAsc. */
+  @Input('sort-asc') set legacySortAsc(value: any) { this.sortAsc = value; } // NOSONAR: backwards-compatible public input
+  /** @deprecated Use sortDesc. */
+  @Input('sort-desc') set legacySortDesc(value: any) { this.sortDesc = value; } // NOSONAR: backwards-compatible public input
   @Input() icon: biitIcon;
 
   public currentValue;
@@ -73,12 +75,12 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   public get dropdownElement(): HTMLElement {return this.elem.nativeElement.querySelector('.dropdown-list')}
   public get inputElement(): HTMLElement {return this.elem.nativeElement.querySelector('.input-object')}
 
-  private differ: IterableDiffer<string>;
+  private readonly differ: IterableDiffer<string>;
 
   constructor(
-    private elem: ElementRef,
+    private readonly elem: ElementRef,
     iDiff: IterableDiffers,
-    private cdr: ChangeDetectorRef
+    private readonly cdr: ChangeDetectorRef
   ) {
     this.differ = iDiff.find(this.data).create();
   }
@@ -210,24 +212,22 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
   }
 
   sortData() {
+    if (!this.isSortAsc && !this.isSortDesc) {
+      return;
+    }
     if (this.isPrimitive) {
-      if (this.isSortAsc || this.isSortDesc) {
-        this.data.sort(
-          (a,b) => this.isSortAsc ? (a>b ? 1 : (b>a ? -1 : 0)) : (a>b ? -1 : (b>a ? 1 : 0))
-        );
-      }
+      const direction = this.isSortAsc ? 1 : -1;
+      this.data.sort((a, b) => {
+        if (a > b) return direction;
+        if (b > a) return -direction;
+        return 0;
+      });
     } else {
-      if (this.isSortAsc || this.isSortDesc) {
-        this.data.sort((a,b) => {
-          if ( a[this.label] < b[this.label] ){
-            return this.isSortAsc ? -1 : 1;
-          } else if ( a[this.label] > b[this.label] ){
-            return this.isSortAsc ? 1 : -1;
-          } else {
-            return 0;
-          }
-        });
-      }
+      this.data.sort((a,b) => {
+        if (a[this.label] < b[this.label]) return this.isSortAsc ? -1 : 1;
+        if (a[this.label] > b[this.label]) return this.isSortAsc ? 1 : -1;
+        return 0;
+      });
     }
   }
 
@@ -274,8 +274,7 @@ export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCh
       dropdown.style.marginLeft = null;
     }
 
-    dropdown.classList.remove('onwards');
-    dropdown.classList.remove('downwards');
+    dropdown.classList.remove('onwards', 'downwards');
 
     if (!fitsBottom) {
       dropdown.classList.add('onwards');

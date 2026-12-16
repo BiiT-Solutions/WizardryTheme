@@ -15,7 +15,7 @@ import {
     standalone: false
 })
 export class BiitPopupBackgroundDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.background = false;
   }
 }
@@ -25,7 +25,7 @@ export class BiitPopupBackgroundDirective {
     standalone: false
 })
 export class BiitPopupNoHeaderDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.header = false;
   }
 }
@@ -35,7 +35,7 @@ export class BiitPopupNoHeaderDirective {
     standalone: false
 })
 export class BiitPopupClosableDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.closable = true;
   }
 }
@@ -45,7 +45,7 @@ export class BiitPopupClosableDirective {
     standalone: false
 })
 export class BiitPopupClosableOutsideDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.closableOutside = true;
   }
 }
@@ -55,7 +55,7 @@ export class BiitPopupClosableOutsideDirective {
     standalone: false
 })
 export class BiitPopupSixtyViewDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.type = BiitPopupType.SIXTY;
   }
 }
@@ -65,7 +65,7 @@ export class BiitPopupSixtyViewDirective {
     standalone: false
 })
 export class BiitPopupInfoBoxDirective {
-  constructor(private parent: BiitPopupComponent) {
+  constructor(private readonly parent: BiitPopupComponent) {
     parent.type = BiitPopupType.INFO_BOX;
   }
 }
@@ -81,7 +81,7 @@ export class BiitPopupInfoBoxDirective {
 export class BiitPopupComponent implements AfterViewInit {
   @Input() title: string = '';
   @Input() mouseEvent: MouseEvent;
-  @Output() onClosed: EventEmitter<void> = new EventEmitter<void>();
+  @Output() closed: EventEmitter<void> = new EventEmitter<void>();
   @ViewChild('popup') popup: ElementRef;
 
   background: boolean = true;
@@ -94,15 +94,15 @@ export class BiitPopupComponent implements AfterViewInit {
   protected readonly Type = BiitPopupType;
 
   @HostListener('document:keydown.escape', ['$event']) onEscPress(event: Event) {
-    this.onClosed.emit();
+    this.closed.emit();
   }
 
-  constructor(private cdRef : ChangeDetectorRef) {
+  constructor(private readonly cdRef : ChangeDetectorRef) {
   }
 
   ngAfterViewInit() {
     if (this.type == BiitPopupType.INFO_BOX) {
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
       const popupWidth = rem * 26.5 + 6;
 
       // Checking available screen space

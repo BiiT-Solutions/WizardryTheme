@@ -94,6 +94,9 @@ $popup-background-color: var(--chart-background);
             height: 100%;
             width: 0.6rem;
             cursor: col-resize;
+            border: 0;
+            padding: 0;
+            background: transparent;
           }
 
           > .label {

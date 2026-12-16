@@ -21,7 +21,7 @@
       <div id="options" class="options">
         <biit-input-text id="search" #searchInput
           [ngModel]="search"
-                       (onActionPerformed)="
+                       (actionPerformed)="
                          onFilter($event, true);
                        "
           (ngModelChange)="onFilter($event)"
@@ -149,7 +149,7 @@
                 @if (pageSizeList?.length) {
                   <div>
                     <span>{{ t('t.rows-per-page') }}:</span>
-                    <select [(ngModel)]="pageSize"
+                    <select [attr.aria-label]="t('t.rows-per-page')" [(ngModel)]="pageSize"
                       (ngModelChange)="pageSize = $event">
                       @for (size of pageSizeList; track size) {
                         <option
@@ -274,7 +274,7 @@
                 @if (pageSizeList?.length) {
                   <div>
                     <span>{{ t('t.rows-per-page') }}:</span>
-                    <select [(ngModel)]="pageSize"
+                    <select [attr.aria-label]="t('t.rows-per-page')" [(ngModel)]="pageSize"
                       (ngModelChange)="pageSize = $event">
                       @for (size of pageSizeList; track size) {
                         <option

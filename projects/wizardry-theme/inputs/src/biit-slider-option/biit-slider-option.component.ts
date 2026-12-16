@@ -26,6 +26,8 @@ import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
 })
 export class BiitSliderOptionComponent implements ControlValueAccessor, AfterViewChecked, OnInit {
   @Input() data: { value: string | number, label: string, description: string }[];
+  /** Accessible name; callers can supply a localized, context-specific label. */
+  @Input() ariaLabel = 'Value';
   @Input() inverted = false;
   @Input() showTooltip: boolean = true;
 
@@ -42,7 +44,7 @@ export class BiitSliderOptionComponent implements ControlValueAccessor, AfterVie
   @ViewChild('rangerHor') slider: ElementRef;
   @ViewChild('tooltip') tooltip: ElementRef;
 
-  constructor(private cdRef: ChangeDetectorRef) {
+  constructor(private readonly cdRef: ChangeDetectorRef) {
   }
 
   onChange = (_: any) => {
@@ -92,7 +94,7 @@ export class BiitSliderOptionComponent implements ControlValueAccessor, AfterVie
     tooltip.innerHTML = `<span>${this.data[slider.value].value}</span>`;
 
     // Set slider tooltip position
-    const tooltipPosition = (parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
+    const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
 
     if (!this.inverted) {
       tooltip.firstChild.style.left = '-50%';

@@ -16,6 +16,8 @@ import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
 })
 export class BiitTernaryToggleComponent implements ControlValueAccessor{
   @Input() disabled = false;
+  /** Accessible name; callers can supply a localized, context-specific label. */
+  @Input() ariaLabel = 'Choose value';
   checked: boolean | undefined;
   private clickTimer: ReturnType<typeof setTimeout> | undefined;
 

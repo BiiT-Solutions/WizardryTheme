@@ -8,22 +8,22 @@ import {MetaViewElementData} from "../../model/meta-view-element-data";
     standalone: false
 })
 export class BarRangeComponent {
-  @Input('items') set _items(value:  MetaViewElementData[] ) {
-    this.items = value;
-    this.range = [Math.min(...this.items.map(d => d.data[this.field])), Math.max(...this.items.map(d => d.data[this.field]))];
+  @Input() set items(value:  MetaViewElementData[] ) {
+    this._items = value;
+    this._range = [Math.min(...this._items.map(d => d.data[this.field])), Math.max(...this._items.map(d => d.data[this.field]))];
   }
   @Input() field: string;
-  @Input('range') set _range(value :number[]) {
+  @Input() set range(value :number[]) {
     if (!value || value.length !== 2) {
-      this.range = [Math.min(...this.items.map(d => d.data[this.field])), Math.max(...this.items.map(d => d.data[this.field]))];
+      this._range = [Math.min(...this._items.map(d => d.data[this.field])), Math.max(...this._items.map(d => d.data[this.field]))];
       return;
     }
-    this.range = value;
+    this._range = value;
   }
   @Output() rangeChange: EventEmitter<number[]> = new EventEmitter<number[]>();
 
-  protected items: MetaViewElementData[];
-  protected range: number[] = [0, 0];
+  protected _items: MetaViewElementData[];
+  protected _range: number[] = [0, 0];
 
   protected onRangeChange(range: any) {
     this.rangeChange.emit(range);

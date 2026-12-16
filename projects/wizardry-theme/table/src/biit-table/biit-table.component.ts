@@ -26,7 +26,7 @@ import {BiitTableActionResponse} from "./models/biit-table-action-response";
     standalone: false
 })
 export class BiitTableSelectableDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.isSelectable = true;
   }
 }
@@ -36,7 +36,7 @@ export class BiitTableSelectableDirective {
     standalone: false
 })
 export class BiitTableSelectableSingleDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.isSelectableSingle = true;
   }
 }
@@ -46,7 +46,7 @@ export class BiitTableSelectableSingleDirective {
     standalone: false
 })
 export class BiitTableSortableDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.isSortable = true;
   }
 }
@@ -56,7 +56,7 @@ export class BiitTableSortableDirective {
     standalone: false
 })
 export class BiitTableHeaderlessDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.hideHeader = true;
   }
 }
@@ -66,7 +66,7 @@ export class BiitTableHeaderlessDirective {
     standalone: false
 })
 export class BiitTableFooterlessDirective {
-  constructor(private parent: BiitTableComponent) {
+  constructor(private readonly parent: BiitTableComponent) {
     parent.hideFooter = true;
   }
 }
@@ -83,9 +83,9 @@ export class BiitTableFooterlessDirective {
 })
 export class BiitTableComponent implements OnInit, AfterViewChecked {
 
-  @Input('metadata') set _data(data: BiitTableData<any>) {
+  @Input() set metadata(data: BiitTableData<any>) {
     if (data) {
-      this.data = data;
+      this._metadata = data;
       this.selectedRows.clear();
       if (this.paginator) {
         this.paginator = new BiitPaginatorOptions(this.paginator.currentPage, this.paginator.pageSize, this.pageSizes, data.totalItems);
@@ -93,13 +93,9 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
     }
   }
 
-  @Input('loading') set _loading(loading: boolean) {
-    if (loading) {
-      this.loading = loading;
-      this.setLoadingBar();
-    } else {
-      this.loading = false;
-    }
+  @Input() set loading(loading: boolean) {
+    this._loading = loading;
+    this.setLoadingBar();
   }
 
   @Input() columns: BiitTableColumn[] = [];
@@ -114,16 +110,16 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   hideHeader: boolean = false;
   hideFooter: boolean = false;
 
-  @Output() onUpdate: EventEmitter<BiitTableResponse> = new EventEmitter<BiitTableResponse>();
-  @Output() onCellAction: EventEmitter<BiitTableActionResponse> = new EventEmitter<BiitTableActionResponse>();
-  @Output() onRowClick: EventEmitter<any> = new EventEmitter<any>();
+  @Output() tableUpdate: EventEmitter<BiitTableResponse> = new EventEmitter<BiitTableResponse>();
+  @Output() cellAction: EventEmitter<BiitTableActionResponse> = new EventEmitter<BiitTableActionResponse>();
+  @Output() rowClick: EventEmitter<any> = new EventEmitter<any>();
 
-  protected data: BiitTableData<any>;
+  protected _metadata: BiitTableData<any>;
   protected paginator;
   protected sorting: BiitTableSorting;
   protected selectedRows: Set<any> = new Set<any>();
-  protected columnResize: ColumnResizeHandler = new ColumnResizeHandler();
-  protected loading: boolean = false;
+  protected readonly columnResize: ColumnResizeHandler = new ColumnResizeHandler();
+  protected _loading: boolean = false;
   protected search: string = '';
   protected currentSearch: string = '';
   protected readonly BiitMultiselectType = BiitMultiselectType;
@@ -131,12 +127,12 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
 
   private findTimeout: ReturnType<typeof setTimeout>;
 
-  constructor(private renderer: Renderer2,
-              private elem: ElementRef) {
+  constructor(private readonly renderer: Renderer2,
+              private readonly elem: ElementRef) {
   }
 
   ngOnInit(): void {
-    this.paginator = new BiitPaginatorOptions(1, this.defaultPageSize, this.pageSizes, this.data ? this.data.totalItems : 1);
+    this.paginator = new BiitPaginatorOptions(1, this.defaultPageSize, this.pageSizes, this._metadata ? this._metadata.totalItems : 1);
   }
 
   ngAfterViewChecked() {
@@ -166,7 +162,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
 
   columnInnerWordFitCheck(column: HTMLElement) {
     const minColumnSize = (column.firstElementChild as HTMLElement).offsetWidth
-      + 2.4 * parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
+      + 2.4 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
 
     // If inner text width plus header paddings are less than the current header width (set by user column properties)
     if (minColumnSize > column.offsetWidth) {
@@ -189,7 +185,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
     this.findTimeout = setTimeout(() => {
       this.currentSearch = this.search;
       this.selectedRows.clear();
-      this.onUpdate.emit(new BiitTableResponse(
+      this.tableUpdate.emit(new BiitTableResponse(
         this.paginator.currentPage,
         this.paginator.pageSize,
         this.search,
@@ -229,9 +225,18 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
 
     let columnElem = this.elem.nativeElement.querySelector('thead').firstChild.children[this.isSelectable ? index + 1 : index];
     this.columnResize.minWidth = (columnElem.firstElementChild as HTMLElement).offsetWidth
-      + 2.4 * parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
+      + 2.4 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 2;
 
     this.initResizableColumns(column);
+  }
+
+  resizeColumnByKeyboard(event: Event, column: BiitTableColumn, delta: number): void {
+    const header = (event.target as HTMLElement).parentElement;
+    const labelWidth = (header.firstElementChild as HTMLElement).offsetWidth;
+    const minWidth = labelWidth + 4.8 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+    column.width = Math.max(minWidth, header.offsetWidth + delta);
+    event.preventDefault();
+    event.stopPropagation();
   }
 
   private initResizableColumns(column: BiitTableColumn) {
@@ -261,19 +266,19 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   }
 
   setColumnVisibility(response: BiitTableColumn[]) {
-    this.columns.forEach(c => response.some(e => e.name == c.name) ? c.visible = true : c.visible = false);
+    this.columns.forEach(c => {
+      c.visible = response.some(e => e.name === c.name);
+    });
   }
 
   selectRow(item, holdCtrl) {
     if (!holdCtrl || this.isSelectableSingle) {
       this.selectedRows.clear();
       this.selectedRows.add(item);
+    } else if (!this.selectedRows.has(item)) {
+      this.selectedRows.add(item);
     } else {
-      if (!this.selectedRows.has(item)) {
-        this.selectedRows.add(item);
-      } else {
-        this.selectedRows.delete(item);
-      }
+      this.selectedRows.delete(item);
     }
   }
 
@@ -282,16 +287,16 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   }
 
   setSelectedRows(_selectedRows: any[]): void {
-    this.selectedRows = new Set<any>(_selectedRows.filter(r => this.data.data.includes(r)));
+    this.selectedRows = new Set<any>(_selectedRows.filter(r => this._metadata.data.includes(r)));
   }
 
   emitCellAction(item: any, column: string, event: Event) {
     event.stopPropagation();
-    this.onCellAction.emit(new BiitTableActionResponse(item, column));
+    this.cellAction.emit(new BiitTableActionResponse(item, column));
   }
 
   emitRowClick(item: any) {
-    this.onRowClick.emit(item);
+    this.rowClick.emit(item);
   }
 
   resetInputValue() {

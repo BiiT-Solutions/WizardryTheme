@@ -14,9 +14,9 @@ export class MetadataViewerComponent {
   _data: MetaViewElementData;
   @Input() fields: string[];
   @Input() titleField: string;
-  @Output() onClose: EventEmitter<void> = new EventEmitter<void>();
+  @Output() closeRequest: EventEmitter<void> = new EventEmitter<void>();
 
   protected close(): void {
-    this.onClose.emit();
+    this.closeRequest.emit();
   }
 }

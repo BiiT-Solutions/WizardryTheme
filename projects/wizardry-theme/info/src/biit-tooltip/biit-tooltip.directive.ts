@@ -15,7 +15,7 @@ export class BiitTooltipDirective {
   @Input() tooltip = '';
   @Input() ignorePadding: boolean = false;
 
-  constructor(private hostContainerRef: ViewContainerRef) { }
+  constructor(private readonly hostContainerRef: ViewContainerRef) { }
 
   public createTooltip(): ComponentRef<BiitTooltipComponent> {
     return this.hostContainerRef.createComponent(BiitTooltipComponent);
@@ -57,12 +57,15 @@ export class BiitTooltipDirective {
     const parentCoords = parentElement.getBoundingClientRect();
     const bodyStyle = getComputedStyle(document.body);
 
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
 
     // Checking available screen space
-    const fitsTop = topCheck(this.ignorePadding);
-    const fitsLeft = leftCheck(this.ignorePadding);
-    const fitsRight = rightCheck(this.ignorePadding);
+    const paddingTop = this.ignorePadding ? 0 : Number.parseFloat(bodyStyle.paddingTop);
+    const paddingLeft = this.ignorePadding ? 0 : Number.parseFloat(bodyStyle.paddingLeft);
+    const paddingRight = this.ignorePadding ? 0 : Number.parseFloat(bodyStyle.paddingRight);
+    const fitsTop = parentCoords.top - rem - tooltipElement.offsetHeight - paddingTop >= 0;
+    const fitsLeft = parentCoords.left + parentElement.offsetWidth / 2 - tooltipElement.offsetWidth / 2 - paddingLeft >= 0;
+    const fitsRight = parentCoords.right - parentElement.offsetWidth / 2 + tooltipElement.offsetWidth / 2 + paddingRight <= window.innerWidth;
 
     if (fitsTop) {
       tooltipElement.classList.add('onwards');
@@ -76,34 +79,10 @@ export class BiitTooltipDirective {
       instance.left = this.ignorePadding ? "0px" : document.body.style.paddingLeft;
     } else if (!fitsRight) {
       instance.left = this.ignorePadding ? window.innerWidth - tooltipElement.offsetWidth + "px"
-                      : window.innerWidth - parseFloat(bodyStyle.paddingRight) - tooltipElement.offsetWidth + "px";
+                      : window.innerWidth - Number.parseFloat(bodyStyle.paddingRight) - tooltipElement.offsetWidth + "px";
     } else {
       instance.left = parentCoords.left + parentCoords.width/2 - tooltipCoords.width/2 + "px";
     }
 
-    // Support inner functions
-    function topCheck(ignorePadding: boolean): boolean {
-      if (ignorePadding) {
-        return parentCoords.top - rem - tooltipElement.offsetHeight >= 0;
-      } else {
-        return parentCoords.top - rem - tooltipElement.offsetHeight - parseFloat(bodyStyle.paddingTop) >= 0;
-      }
-    }
-
-    function leftCheck(ignorePadding: boolean): boolean {
-      if (ignorePadding) {
-        return parentCoords.left + parentElement.offsetWidth/2 - tooltipElement.offsetWidth/2 >= 0;
-      } else {
-        return parentCoords.left + parentElement.offsetWidth/2 - tooltipElement.offsetWidth/2 - parseFloat(bodyStyle.paddingLeft) >= 0;
-      }
-    }
-
-    function rightCheck(ignorePadding: boolean): boolean {
-      if (ignorePadding) {
-        return parentCoords.right - parentElement.offsetWidth/2 + tooltipElement.offsetWidth/2 <= window.innerWidth;
-      } else {
-        return parentCoords.right - parentElement.offsetWidth/2 + tooltipElement.offsetWidth/2 + parseFloat(bodyStyle.paddingRight) <= window.innerWidth;
-      }
-    }
   }
 }

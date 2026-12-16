@@ -11,32 +11,32 @@ import {FieldTypePipe} from "../../pipes/field-type.pipe";
     standalone: false
 })
 export class MetaFilterComponent implements OnInit {
-  @Input('metadata') set _metadata(data: MetaViewData) {
-    this.metadata = data;
+  @Input() set metadata(data: MetaViewData) {
+    this._metadata = data;
   }
   @Output() filterChange: EventEmitter<Map<string, any>> = new EventEmitter<Map<string, any>>();
-  protected metadata: MetaViewData;
+  protected _metadata: MetaViewData;
   protected selectedField: string = '';
   protected search: string = '';
   protected filter: Map<string, any> = new Map<string, any>();
   protected readonly FieldType = FieldType;
 
 
-  constructor(private fieldType: FieldTypePipe) {  }
+  constructor(private readonly fieldType: FieldTypePipe) {  }
 
   ngOnInit(): void {
     this.setFilters();
   }
 
   private setFilters() {
-    this.metadata.preselection.forEach(preset => {
+    this._metadata.preselection.forEach(preset => {
       this.filter.set(preset.key, preset.value);
     });
     this.detectFilter();
   }
 
   protected onFieldClick(field: string): void {
-    if (this.fieldType.transform(field, this.metadata.data) === FieldType.BOOLEAN) {
+    if (this.fieldType.transform(field, this._metadata.data) === FieldType.BOOLEAN) {
       return;
     }
     if (this.selectedField === field) {

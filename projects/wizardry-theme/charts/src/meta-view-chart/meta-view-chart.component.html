@@ -5,7 +5,7 @@
   @if (showMenu) {
     <div class="meta-view-column">
       <button biit-icon icon="hamburger" (click)="showMenu=false" style="position:absolute;"></button>
-      <biit-meta-filter [metadata]="data" (filterChange)="onFilter($event)"/>
+      <biit-meta-filter [metadata]="_data" (filterChange)="onFilter($event)"/>
     </div>
   }
   @if (view === View.GRID) {
@@ -19,7 +19,7 @@
     <biit-timeline-viewer-chart id="metaviewer-timeline"
       [data]="elements | extractData"
       [options]="timelineOptions"
-      (onItemClick)="onTimeLineElementClick($event)"
+      (itemClick)="onTimeLineElementClick($event)"
       style="overflow: hidden"
       />
   }
@@ -35,9 +35,9 @@
     <div class="meta-view-column rtl" id="metadata-viewer" @fadeInOut>
       <biit-metadata-viewer class="ltr"
         [data]="selectedElement"
-        [fields]="data.fields"
-        [titleField]="data.titleField"
-        (onClose)="unselectElement()"/>
+        [fields]="_data.fields"
+        [titleField]="_data.titleField"
+        (closeRequest)="unselectElement()"/>
     </div>
   }
 </div>

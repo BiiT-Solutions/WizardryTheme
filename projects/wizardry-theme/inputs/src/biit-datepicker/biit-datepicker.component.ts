@@ -29,10 +29,14 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
   @Input() disabled: boolean;
   @Input() readonly: boolean;
   @Input() required: boolean;
-  @Input('calendar-mode') set isCalendarMode(value: any) {
-    this.calendarMode = coerceBooleanProperty(value);
+  @Input() set calendarMode(value: any) {
+    this._calendarMode = coerceBooleanProperty(value);
   }
-  protected calendarMode: boolean = false;
+  /** @deprecated Use calendarMode. */
+  @Input('calendar-mode') set legacyCalendarMode(value: any) { // NOSONAR: backwards-compatible public input
+    this.calendarMode = value;
+  }
+  protected _calendarMode: boolean = false;
   @Input() disabledDays: Date[] = [];
   @Input() disableWeekdays: boolean;
   @Input() disableWeekends: boolean;
@@ -67,8 +71,8 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
   }
 
   constructor(
-    private elem: ElementRef,
-    private transloco: TranslocoService
+    private readonly elem: ElementRef,
+    private readonly transloco: TranslocoService
   ) { }
 
   checkBooleanInput(value) {
@@ -94,7 +98,7 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
   }
 
   writeValue(value: Date): void {
-    if (this.calendarMode && !value) {
+    if (this._calendarMode && !value) {
       this.value = new Date();
     } else {
       this.value = value;
@@ -148,7 +152,9 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
 
   changeView() {
     this.monthSelector = !this.monthSelector;
-    this.setPopupComponentProperties();
+    if (!this._calendarMode) {
+      this.setPopupComponentProperties();
+    }
   }
 
   openDropdown() {
@@ -190,8 +196,7 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
       dropdown.style.marginLeft = null;
     }
 
-    dropdown.classList.remove('onwards');
-    dropdown.classList.remove('downwards');
+    dropdown.classList.remove('onwards', 'downwards');
 
     if (!fitsBottom) {
       dropdown.classList.add('onwards');

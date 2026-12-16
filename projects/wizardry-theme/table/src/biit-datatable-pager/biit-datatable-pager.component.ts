@@ -20,15 +20,12 @@ export class BiitDatatablePagerComponent extends DatatablePagerComponent {
 
   enforceMinMax(el) {
     if (el.value != "") {
-      if (parseInt(el.value) < parseInt(el.min)) {
+      if (Number.parseInt(el.value) < Number.parseInt(el.min)) {
         el.value = el.min;
       }
-      if (parseInt(el.value) > parseInt(el.max)) {
+      if (Number.parseInt(el.value) > Number.parseInt(el.max)) {
         el.value = el.max;
       }
     }
-  }
-
-  log(event) {
   }
 }

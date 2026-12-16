@@ -1,13 +1,13 @@
 import { IStack } from "./i-stack";
 
 export class Stack<T> implements IStack<T> {
-  private storage: T[] = [];
+  private readonly storage: T[] = [];
 
-  constructor(private capacity: number = Infinity) {}
+  constructor(private readonly capacity: number = Infinity) {}
 
   push(item: T): void {
     if (this.size() === this.capacity) {
-      throw Error("Stack has reached max capacity, you cannot add more items");
+      throw new Error("Stack has reached max capacity, you cannot add more items");
     }
     this.storage.push(item);
   }

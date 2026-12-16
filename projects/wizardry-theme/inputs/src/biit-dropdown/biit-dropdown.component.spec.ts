@@ -1,6 +1,7 @@
 import {ChangeDetectorRef, IterableDiffers} from '@angular/core';
 import {TestBed} from '@angular/core/testing';
 import {BiitDropdownComponent} from './biit-dropdown.component';
+import {expectPrimitiveSorting} from '../sort-test-helper';
 
 describe('BiitDropdownComponent', () => {
   function createComponent() {
@@ -21,6 +22,10 @@ describe('BiitDropdownComponent', () => {
     component.clearFilter();
 
     expect(component.filterText).toBe('');
+  });
+
+  it('sorts primitive choices in either direction', () => {
+    expectPrimitiveSorting(createComponent());
   });
 
   it('registers and calls onChange callback', () => {

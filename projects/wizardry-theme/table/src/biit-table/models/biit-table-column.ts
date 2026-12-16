@@ -12,9 +12,9 @@ export class BiitTableColumn {
               visible?: boolean) {
     this.name = name;
     this.label = label;
-    this.width = width ? width : 0;
-    this.format = format ? format : BiitTableColumnFormat.DEFAULT;
-    this.visible = visible == undefined ? true : visible;
+    this.width = width || 0;
+    this.format = format || BiitTableColumnFormat.DEFAULT;
+    this.visible = visible ?? true;
   }
 }
 

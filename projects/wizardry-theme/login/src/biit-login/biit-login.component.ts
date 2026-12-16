@@ -36,10 +36,10 @@ export class BiitLoginComponent implements OnInit {
   @Input() displayLogin: boolean = false;
   @Input() signupIfCookies: boolean = true;
 
-  @Output() onLogin: EventEmitter<BiitLogin>;
-  @Output() onNotRemember: EventEmitter<void>;
-  @Output() onResetPassword: EventEmitter<string>;
-  @Output() onSignUp: EventEmitter<SignUpRequest>;
+  @Output() loginSubmit: EventEmitter<BiitLogin>;
+  @Output() notRemember: EventEmitter<void>;
+  @Output() resetPassword: EventEmitter<string>;
+  @Output() signUpSubmit: EventEmitter<SignUpRequest>;
 
   protected readonly keyId: string;
   protected readonly Type = Type;
@@ -59,17 +59,17 @@ export class BiitLoginComponent implements OnInit {
   protected usernameSearch: Subject<string> = new Subject();
   protected showNotification: boolean = true;
 
-  constructor(public translocoService: TranslocoService) {
+  constructor(public readonly translocoService: TranslocoService) {
     if (!this.login) {
       this.login = new BiitLogin();
     }
     this.usernameSearch.pipe(debounceTime(1000)).subscribe(() => this.checkUsernameExists());
-    this.onLogin = new EventEmitter<BiitLogin>();
-    this.onNotRemember = new EventEmitter<void>();
-    this.onResetPassword = new EventEmitter<string>();
-    this.onSignUp = new EventEmitter<SignUpRequest>();
+    this.loginSubmit = new EventEmitter<BiitLogin>();
+    this.notRemember = new EventEmitter<void>();
+    this.resetPassword = new EventEmitter<string>();
+    this.signUpSubmit = new EventEmitter<SignUpRequest>();
     this.loginErrors = new Map<LoginErrors, string>();
-    const generatedId: number = Math.floor(Math.random() * (20 - 1 + 1) + 1);
+    const generatedId: number = this.secureRandomBelow(20) + 1;
     this.keyId = `${generatedId < 10 ? '0' : ''}${generatedId}`
   }
 
@@ -96,7 +96,7 @@ export class BiitLoginComponent implements OnInit {
       if (this.login && this.login.username) {
         this.login.username = this.login.username.trim();
       }
-      this.onLogin.emit(this.login)
+      this.loginSubmit.emit(this.login)
     }
   }
 
@@ -113,7 +113,7 @@ export class BiitLoginComponent implements OnInit {
 
   protected performResetPassword(): void {
     if (this.validateResetPassword()) {
-      this.onResetPassword.emit(this.resetEmail);
+      this.resetPassword.emit(this.resetEmail);
       this.restartView();
     }
   }
@@ -145,7 +145,7 @@ export class BiitLoginComponent implements OnInit {
       if (this.dumbTeam) {
         this.signUpData.team = this.dumbTeam.key;
       }
-      this.onSignUp.emit(this.signUpData);
+      this.signUpSubmit.emit(this.signUpData);
     }
   }
 
@@ -178,11 +178,11 @@ export class BiitLoginComponent implements OnInit {
 
   public generatePassword(): string {
     const pattern: RegExp = /[A-Za-z\d@$!%*?&]/;
-    const randomSize: number = Math.floor(Math.random() * (this.PWD_MAX_LENGTH - this.PWD_MIN_LENGTH + 1))
+    const randomSize: number = this.secureRandomBelow(this.PWD_MAX_LENGTH - this.PWD_MIN_LENGTH + 1)
       + this.PWD_MIN_LENGTH;
     let password: string = '';
     while (password.length < randomSize) {
-      const result: string = String.fromCharCode(this.randomChar());
+      const result: string = String.fromCodePoint(this.randomChar());
       if (pattern.test(result)) {
         password += result;
       }
@@ -191,13 +191,19 @@ export class BiitLoginComponent implements OnInit {
   }
 
   private randomChar(): number {
-    if (window.crypto && window.crypto.getRandomValues) {
-      const buffer = new Uint8Array(new ArrayBuffer(1));
-      window.crypto.getRandomValues(buffer);
-      return buffer[0];
-    } else {
-      return Math.floor(Math.random() * 256);
+    if (!globalThis.crypto?.getRandomValues) {
+      throw new Error('Secure random number generation is unavailable');
     }
+    return globalThis.crypto.getRandomValues(new Uint8Array(1))[0];
+  }
+
+  private secureRandomBelow(limit: number): number {
+    const cutoff = 256 - (256 % limit);
+    let value: number;
+    do {
+      value = this.randomChar();
+    } while (value >= cutoff);
+    return value % limit;
   }
 
 

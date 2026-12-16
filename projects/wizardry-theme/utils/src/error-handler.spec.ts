@@ -20,7 +20,7 @@ describe('ErrorHandler', () => {
     ErrorHandler.notify({error: {code: 'my_code'}} as any, transloco as any, snackbar as any);
 
     expect(transloco.selectTranslate).toHaveBeenCalledWith('my_code', {}, {scope: 'wizardry-theme/utils'});
-    expect(snackbar.showNotification).toHaveBeenCalledWith('Translated code', NotificationType.ERROR, undefined);
+    expect(snackbar.showNotification).toHaveBeenCalledWith('Translated code', NotificationType.ERROR);
   });
 
   it('falls back to status code and generic key', () => {
@@ -32,7 +32,7 @@ describe('ErrorHandler', () => {
 
     expect(transloco.selectTranslate).toHaveBeenCalledWith('404', {}, {scope: 'wizardry-theme/utils'});
     expect(transloco.selectTranslate).toHaveBeenCalledWith('request_unsuccessful', {}, {scope: 'wizardry-theme/utils'});
-    expect(snackbar.showNotification).toHaveBeenCalledWith('404 msg', NotificationType.ERROR, undefined);
+    expect(snackbar.showNotification).toHaveBeenCalledWith('404 msg', NotificationType.ERROR);
     expect(snackbar.showNotification).toHaveBeenCalledWith('fallback msg', NotificationType.ERROR, null);
   });
 });

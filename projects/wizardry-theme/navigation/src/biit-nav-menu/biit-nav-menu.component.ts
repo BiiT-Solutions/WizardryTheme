@@ -31,8 +31,8 @@ export class BiitNavMenuComponent implements AfterViewInit {
   showLeft = false;
   showRight = false;
 
-  constructor(protected router: Router,
-              protected contextMenuService: ContextMenuService<Route>) {
+  constructor(protected readonly router: Router,
+              protected readonly contextMenuService: ContextMenuService<Route>) {
   }
 
   ngAfterViewInit(): void {

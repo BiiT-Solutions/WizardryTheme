@@ -4,5 +4,15 @@
   "date-error": "La data seleccionada no és vàlida",
   "today": "Avui",
   "done": "Fet",
-  "back": "Tornar"
+  "back": "Tornar",
+  "previous-hours": "Hora anterior",
+  "next-hours": "Hora següent",
+  "previous-minutes": "Minut anterior",
+  "next-minutes": "Minut següent",
+  "previous-months": "Mes anterior",
+  "next-months": "Mes següent",
+  "previous-years": "Any anterior",
+  "next-years": "Any següent",
+  "open-calendar": "Obrir calendari",
+  "close-calendar": "Tancar calendari"
 }

@@ -1,5 +1,7 @@
 <div class="slider-option">
   <input #rangerHor type="range"
+    [attr.aria-label]="ariaLabel"
+    [attr.aria-valuetext]="data?.[index]?.label"
     orient="horizontal"
     [class.inverted]="inverted"
     [ngModel]="index"

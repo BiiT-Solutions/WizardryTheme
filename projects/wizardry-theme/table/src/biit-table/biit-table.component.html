@@ -20,7 +20,7 @@
       </div>
       <div class="forms">
         <biit-input-text id="search-field" [(ngModel)]="search"
-                       (onActionPerformed)="
+                       (actionPerformed)="
                          paginator.currentPage = 1;
                          onTableUpdate(true);
                        "
@@ -43,7 +43,7 @@
   }
 
   <div class="content">
-    @if (loading) {
+    @if (_loading) {
       <div style="position: relative">
         <biit-progress-bar style="position: absolute; top: 2.1rem; left: 0.2rem; width: calc(100% - 0.1rem);"></biit-progress-bar>
       </div>
@@ -55,8 +55,8 @@
             <th class="select">
               @if (isSelectable) {
                 <biit-checkbox
-                  [ngModel]="data?.data.length && selectedRows.size == data?.data.length"
-                  (ngModelChange)="$event ? data?.data.forEach(selectedRows.add, selectedRows) : selectedRows.clear()"
+                  [ngModel]="_metadata?.data.length && selectedRows.size == _metadata?.data.length"
+                  (ngModelChange)="$event ? _metadata?.data.forEach(selectedRows.add, selectedRows) : selectedRows.clear()"
                 ></biit-checkbox>
               }
             </th>
@@ -67,6 +67,10 @@
               [style.display]="!column.visible ? 'none' : null"
               [style.width]="column.width ? column.width + 'px' : ''"
               (click)="isSortable ? onTableSort(column) : false"
+              [attr.tabindex]="isSortable ? 0 : null"
+              [attr.aria-sort]="isSortable ? (sorting?.name === column.name ? (sorting?.order === 'asc' ? 'ascending' : 'descending') : 'none') : null"
+              (keydown.enter)="isSortable && onTableSort(column)"
+              (keydown.space)="isSortable && onTableSort(column); $event.preventDefault()"
               >
               <div class="label">
                 {{column.label}}
@@ -80,18 +84,22 @@
                   [class.desc]="sorting?.name == column.name && sorting?.order == 'desc'"
                 ></biit-icon>
               }
-              <div class="column-resizer"
+              <button type="button" class="column-resizer" aria-keyshortcuts="ArrowLeft ArrowRight"
+                [attr.aria-label]="t('table.resize-column', {column: column.label})"
                 (mousedown)="resizeColumn($event, column, i)"
+                (keydown.arrowleft)="resizeColumnByKeyboard($event, column, -10)"
+                (keydown.arrowright)="resizeColumnByKeyboard($event, column, 10)"
+                (keydown)="$event.stopPropagation()"
                  (click)="$event.preventDefault();
                           $event.stopPropagation();
                           $event.stopImmediatePropagation();"
-              ></div>
+              ></button>
             </th>
           }
         </tr>
       </thead>
       <tbody>
-        @for (item of data?.data; track item; let i = $index) {
+        @for (item of _metadata?.data; track item; let i = $index) {
           <tr
             [class.selectable]="isSelectable"
             [class.selected]="selectedRows.has(item)"

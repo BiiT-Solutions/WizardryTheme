@@ -10,5 +10,7 @@
   "no": "No",
   "total": "Total",
   "selected": "Seleccionats",
-  "empty-message": "No hi ha resultats per mostrar."
+  "empty-message": "No hi ha resultats per mostrar.",
+  "current-page": "Pàgina actual",
+  "resize-column": "Canviar amplada de {{column}}"
 }

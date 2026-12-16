@@ -36,4 +36,18 @@ describe('BiitLoginComponent', () => {
   it('generates a keyId with two characters', () => {
     expect((component as any).keyId.length).toBe(2);
   });
+
+  it('generates passwords with secure random bytes and a permitted length', () => {
+    const random = vi.spyOn(globalThis.crypto, 'getRandomValues');
+    const password = component.generatePassword();
+    expect(random).toHaveBeenCalled();
+    expect(password.length).toBeGreaterThanOrEqual(12);
+    expect(password.length).toBeLessThanOrEqual(25);
+    expect(password).toMatch(/^[A-Za-z\d@$!%*?&]+$/);
+  });
+
+  it('does not fall back to insecure randomness', () => {
+    vi.spyOn(globalThis, 'crypto', 'get').mockReturnValue(undefined as any);
+    expect(() => component.generatePassword()).toThrow('Secure random number generation is unavailable');
+  });
 });

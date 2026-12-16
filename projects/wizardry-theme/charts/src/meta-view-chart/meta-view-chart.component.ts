@@ -40,10 +40,10 @@ import {TRANSLOCO_SCOPE} from "@jsverse/transloco";
     standalone: false
 })
 export class MetaViewChartComponent implements AfterViewInit {
-  @Input('data') set _data(data: MetaViewData) {
-    this.data = data;
+  @Input() set data(data: MetaViewData) {
+    this._data = data;
     if (data) {
-      this.data.data.forEach(element => {
+      this._data.data.forEach(element => {
         {
           element.data['_id'] = uuid();
           element.data['_color'] = element.statusColor;
@@ -56,7 +56,7 @@ export class MetaViewChartComponent implements AfterViewInit {
         tooltipHeader: data.titleField,
         tooltipInfo: []
       };
-      this.elements = this.data.data;
+      this.elements = this._data.data;
       this.onFilter(null);
     }
   }
@@ -67,8 +67,8 @@ export class MetaViewChartComponent implements AfterViewInit {
 
   protected readonly View = View;
 
-  protected data: MetaViewData;
-  protected fields: string[] = ['name', 'date', 'v1', 'v2', 'v3', 'b1'];
+  protected _data: MetaViewData;
+  protected readonly fields: string[] = ['name', 'date', 'v1', 'v2', 'v3', 'b1'];
   protected elements: MetaViewElementData[] = [];
   protected selectedElement: MetaViewElementData;
   protected latestFilter: Map<string, any>;
@@ -76,10 +76,10 @@ export class MetaViewChartComponent implements AfterViewInit {
 
   protected timelineOptions: TimelineViewerChartOptions;
   private delayedFilter: ReturnType<typeof setTimeout>;
-  private static FILTER_DELAY: number = 500;
-  private static SHOW_MENU_SIZE: number = 800;
+  private static readonly FILTER_DELAY: number = 500;
+  private static readonly SHOW_MENU_SIZE: number = 800;
 
-  constructor(protected cdRef: ChangeDetectorRef) {
+  constructor(protected readonly cdRef: ChangeDetectorRef) {
   }
 
   ngAfterViewInit(): void {
@@ -98,7 +98,7 @@ export class MetaViewChartComponent implements AfterViewInit {
   }
 
   protected onTimeLineElementClick(element: TimelineViewerChartData) {
-    this.selectedElement = this.data.data.find(e => e.data['_id'] === element.meta['_id']);
+    this.selectedElement = this._data.data.find(e => e.data['_id'] === element.meta['_id']);
     this.selected.emit(this.selectedElement);
     this.cdRef.detectChanges();
   }
@@ -122,10 +122,10 @@ export class MetaViewChartComponent implements AfterViewInit {
 
   private filter(filters: Map<string, any>): void {
     if (!filters || filters.size === 0) {
-      this.elements = this.data.data;
+      this.elements = this._data.data;
       return;
     }
-    this.elements = this.data.data.filter((element: MetaViewElementData) => {
+    this.elements = this._data.data.filter((element: MetaViewElementData) => {
       return !Array.from(filters.entries()).map(filter => this.resolveFilter(filter[1], element.data[filter[0]])).some(result => !result);
     });
   }

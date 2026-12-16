@@ -44,7 +44,7 @@ export class RadialChartComponent implements OnInit, OnChanges {
   @Input() gauge = false;
   yLegendMargin: number = 0;
 
-  constructor(private ref: ElementRef) { }
+  constructor(private readonly ref: ElementRef) { }
 
   ngOnInit() {
     if (!this.data?.data?.length) {
@@ -54,10 +54,7 @@ export class RadialChartComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    if (!this.data?.data?.length) {
-      return;
-    }
-    this.createChartOptions();
+    this.ngOnInit();
   }
 
   private createChartOptions() {

@@ -2,7 +2,8 @@
   "name": "@wizardry-theme/chart",
   "peerDependencies": {
     "apexcharts": "^3.37.1",
-    "ng-apexcharts": "~1.8.0"
+    "ng-apexcharts": "~1.8.0",
+    "dompurify": "^3.5.1"
   },
   "i18n": [
     {

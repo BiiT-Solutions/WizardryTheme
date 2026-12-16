@@ -34,7 +34,7 @@ $bar-color: var(--light-background);
     width: 0.9em;
     background-color: $bar-color;
     border: 0.3em solid $default-color;
-    transition: .2s ease-in-out;
+    transition: background-color .2s ease-in-out;
   }
 
   input[type="range"]::-webkit-slider-thumb:hover {
@@ -57,7 +57,7 @@ $bar-color: var(--light-background);
     background-color: $bar-color;
     border: 0.3em solid $default-color;
     border-radius: 0;
-    transition: .2s ease-in-out;
+    transition: background-color .2s ease-in-out;
   }
 
   input[type="range"]::-moz-range-thumb:hover {
@@ -141,9 +141,6 @@ $bar-color: var(--light-background);
     > span {
       position: absolute;
       top: 1rem;
-      -webkit-line-clamp: 2;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
       overflow: hidden;
       text-align: center;
       display: flex;

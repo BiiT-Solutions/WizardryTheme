@@ -76,17 +76,21 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
 
   protected isSortAsc: boolean;
 
-  @Input('sort-asc') set sortAsc(sortAsc: any) {
+  @Input() set sortAsc(sortAsc: any) {
     this.isSortAsc = coerceBooleanProperty(sortAsc);
   };
 
   protected isSortDesc: boolean;
 
-  @Input('sort-desc') set sortDesc(sortDesc: any) {
+  @Input() set sortDesc(sortDesc: any) {
     this.isSortDesc = coerceBooleanProperty(sortDesc);
   };
+  /** @deprecated Use sortAsc. */
+  @Input('sort-asc') set legacySortAsc(value: any) { this.sortAsc = value; } // NOSONAR: backwards-compatible public input
+  /** @deprecated Use sortDesc. */
+  @Input('sort-desc') set legacySortDesc(value: any) { this.sortDesc = value; } // NOSONAR: backwards-compatible public input
 
-  @Output() onCreate: EventEmitter<string> = new EventEmitter<string>();
+  @Output() itemCreate: EventEmitter<string> = new EventEmitter<string>();
 
   public currentValues: any[] = [];
   public filterText: string = '';
@@ -103,14 +107,14 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
 
   public hover = new MouseEvent('pointerover', {'bubbles': true});
 
-  private differ: IterableDiffer<string>;
+  private readonly differ: IterableDiffer<string>;
   private openTimer: ReturnType<typeof setTimeout>;
   private filterTimer: ReturnType<typeof setTimeout>;
 
   constructor(
-    private elem: ElementRef,
+    private readonly elem: ElementRef,
     iDiff: IterableDiffers,
-    private changeDetector: ChangeDetectorRef
+    private readonly changeDetector: ChangeDetectorRef
   ) {
     this.differ = iDiff.find(this.data).create();
   }
@@ -241,32 +245,29 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   sortData() {
     if (this.isPrimitive) {
       if (this.isSortAsc || this.isSortDesc) {
-        this.data.sort(
-          (a, b) => this.isSortAsc ? (a > b ? 1 : (b > a ? -1 : 0)) : (a > b ? -1 : (b > a ? 1 : 0))
-        );
-      }
-    } else {
-      if (this.isSortAsc || this.isSortDesc) {
+        const direction = this.isSortAsc ? 1 : -1;
         this.data.sort((a, b) => {
+          if (a > b) return direction;
+          if (b > a) return -direction;
+          return 0;
+        });
+      }
+    } else if (this.isSortAsc || this.isSortDesc) {
+      this.data.sort((a, b) => {
+        if (this.currentValues.includes(a) && !this.currentValues.includes(b)) return -1;
+        if (!this.currentValues.includes(a) && this.currentValues.includes(b)) return 1;
+        if (a[this.label] < b[this.label]) return this.isSortAsc ? -1 : 1;
+        if (a[this.label] > b[this.label]) return this.isSortAsc ? 1 : -1;
+        return 0;
+      });
+    } else {
+      this.data.sort((a, b) => {
+        if (this.currentValues) {
           if (this.currentValues.includes(a) && !this.currentValues.includes(b)) return -1;
           if (!this.currentValues.includes(a) && this.currentValues.includes(b)) return 1;
-          if (a[this.label] < b[this.label]) {
-            return this.isSortAsc ? -1 : 1;
-          } else if (a[this.label] > b[this.label]) {
-            return this.isSortAsc ? 1 : -1;
-          } else {
-            return 0;
-          }
-        });
-      } else {
-        this.data.sort((a, b) => {
-          if (this.currentValues) {
-            if (this.currentValues.includes(a) && !this.currentValues.includes(b)) return -1;
-            if (!this.currentValues.includes(a) && this.currentValues.includes(b)) return 1;
-          }
-          return 0;
-        })
-      }
+        }
+        return 0;
+      });
     }
   }
 
@@ -319,8 +320,7 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
       dropdown.style.marginLeft = null;
     }
 
-    dropdown.classList.remove('onwards');
-    dropdown.classList.remove('downwards');
+    dropdown.classList.remove('onwards', 'downwards');
 
     if (!fitsBottom) {
       dropdown.classList.add('onwards');

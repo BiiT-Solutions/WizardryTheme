@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import {DomSanitizer, SafeHtml} from "@angular/platform-browser";
+import DOMPurify from 'dompurify';
 
 @Pipe({
     name: 'safeHtml',
@@ -7,9 +7,7 @@ import {DomSanitizer, SafeHtml} from "@angular/platform-browser";
 })
 export class SafeHtmlPipe implements PipeTransform {
 
-  constructor(private sanitizer: DomSanitizer) {}
-
-  transform(value: Element): SafeHtml {
-    return this.sanitizer.bypassSecurityTrustHtml(value.outerHTML);
+  transform(value: Element): string {
+    return DOMPurify.sanitize(value.outerHTML, {USE_PROFILES: {svg: true, svgFilters: true}});
   }
 }

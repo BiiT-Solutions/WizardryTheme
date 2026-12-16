@@ -1,4 +1,4 @@
-import type {Meta, StoryFn} from '@storybook/angular';
+import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {BiitInputTextComponent, BiitInputTextModule, Type} from "@biit-solutions/wizardry-theme/inputs";
 import {BiitIconService} from "@biit-solutions/wizardry-theme/icon";
@@ -242,9 +242,9 @@ export default {
         type: 'boolean'
       }
     },
-    onActionPerformed: {
-      action: 'onActionPerformed',
-      name: 'onActionPerformed',
+    actionPerformed: {
+      action: 'actionPerformed',
+      name: 'actionPerformed',
       description: 'Emits a void event to tell the performed action by the icon has been performed by user.',
       table: {
         type: 'EventEmitter<void>',
@@ -264,7 +264,7 @@ const Template: StoryFn<BiitInputTextComponent> = (args: any) => ({
      [type]="type"
      [icon]="icon"
      [(ngModel)]="value"
-     (onActionPerformed)="onActionPerformed()"
+     (actionPerformed)="actionPerformed()"
      [min]="min"
      [max]="max"
      [minLength]="minLength"

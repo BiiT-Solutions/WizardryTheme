@@ -20,4 +20,17 @@ describe('BiitTernaryToogleComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('exposes its three-state value and customizable accessible name', () => {
+    fixture.componentRef.setInput('ariaLabel', 'Availability');
+    component.writeValue(undefined);
+    fixture.detectChanges();
+    const checkbox = fixture.nativeElement.querySelector('input[type="checkbox"]') as HTMLInputElement;
+    expect(checkbox.getAttribute('aria-label')).toBe('Availability');
+    expect(checkbox.indeterminate).toBe(true);
+    checkbox.click();
+    fixture.detectChanges();
+    expect(checkbox.checked).toBe(true);
+    expect(checkbox.indeterminate).toBe(false);
+  });
 });

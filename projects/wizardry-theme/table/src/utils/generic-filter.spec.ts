@@ -39,6 +39,16 @@ describe('GenericFilter', () => {
     expect(onlyTitleMatch).toBe(true);
     expect(excludedNameMatch).toBe(false);
   });
+
+  it('distinguishes exact and case-sensitive searches', () => {
+    const row = {name: 'Alice', active: true, score: 42, nested: null};
+    expect(GenericFilter.filter(row, 'alice')).toBe(true);
+    expect(GenericFilter.filter(row, 'alice', false, true)).toBe(false);
+    expect(GenericFilter.filter(row, 'Ali', true, true)).toBe(true);
+    expect(GenericFilter.filter(row, '42')).toBe(true);
+    expect(GenericFilter.filter(row, 'true')).toBe(true);
+    expect(GenericFilter.filter(row, 'missing')).toBe(false);
+  });
 });
 
 

@@ -86,9 +86,6 @@ context-menu-content {
 
         > [role='menuitem'] {
           padding: var(--ngx-contextmenu-item-padding);
-        }
-
-        > [role='menuitem'] {
           outline: none;
           color: var(--ngx-contextmenu-text-color);
           display: inline-flex;

@@ -1,12 +1,12 @@
 <div class="bar-range-body">
-  <biit-bar-chart [data]="items | metaElementToBarChart : field" [compact]="true"/>
+  <biit-bar-chart [data]="_items | metaElementToBarChart : field" [compact]="true"/>
   <biit-slider-range
-    [min]="items | metaElementMinValue : field"
-    [max]="items | metaElementMaxValue : field"
-    [step]="items | stepValueExtractor : field"
-    [separator]="items | stepValueExtractor : field"
+    [min]="_items | metaElementMinValue : field"
+    [max]="_items | metaElementMaxValue : field"
+    [step]="_items | stepValueExtractor : field"
+    [separator]="_items | stepValueExtractor : field"
     [ticks]="0"
-    [(ngModel)]="range"
+    [(ngModel)]="_range"
     (ngModelChange)="onRangeChange($event)"
   />
 </div>

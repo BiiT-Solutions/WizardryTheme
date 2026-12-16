@@ -1,6 +1,6 @@
 @if (type !== Type.INFO_BOX) {
   <div [class.dark-bg]="background" class="popup-background"
-    (click)="closableOutside ? onClosed.emit() : false">
+    (click)="closableOutside ? closed.emit() : false">
   </div>
 }
 <div #popup id="biit-popup"
@@ -20,7 +20,7 @@
           class="close"
           [name]="'cross_wide'"
           [pathStyle]="{fill: 'var(--popup-close-button)'}"
-          (click)="onClosed.emit()"
+          (click)="closed.emit()"
         ></biit-icon>
       }
     </div>

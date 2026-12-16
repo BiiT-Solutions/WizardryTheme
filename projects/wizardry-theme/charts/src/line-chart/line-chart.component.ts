@@ -55,10 +55,7 @@ export class LineChartComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    if (!this.data?.series?.length) {
-      return;
-    }
-    this.createChartOptions();
+    this.ngOnInit();
   }
 
   private createChartOptions() {

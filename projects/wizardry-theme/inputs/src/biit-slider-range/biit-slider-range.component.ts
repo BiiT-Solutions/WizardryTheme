@@ -22,6 +22,9 @@ export class BiitSliderRangeComponent implements ControlValueAccessor, AfterView
   @Input() separator: number = 1;
   @Input() ticks: number;
   @Input() labels: string[] = [];
+  /** Accessible names; callers can supply localized, context-specific labels. */
+  @Input() minimumAriaLabel = 'Minimum value';
+  @Input() maximumAriaLabel = 'Maximum value';
 
   protected value: number[];
   protected disabled: boolean = false;
@@ -87,11 +90,11 @@ export class BiitSliderRangeComponent implements ControlValueAccessor, AfterView
 
     // Set slider tooltip position
     if (activeSlider == 'ranger1') {
-      const tooltipPosition = (parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.15) - (progress1 * 0.2);
+      const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.15) - (progress1 * 0.2);
       tooltip.innerHTML = `<span>${slider1.value}</span>`;
       tooltip.style.left = `calc(${progress1}% + (${tooltipPosition}px))`;
     } else if (activeSlider == 'ranger2') {
-      const tooltipPosition = (parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.15) - (progress2 * 0.2);
+      const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.15) - (progress2 * 0.2);
       tooltip.innerHTML = `<span>${slider2.value}</span>`;
       tooltip.style.left = `calc(${progress2}% + (${tooltipPosition}px))`;
     }

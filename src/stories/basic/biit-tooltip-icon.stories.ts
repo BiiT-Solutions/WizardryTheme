@@ -1,4 +1,4 @@
-import type {Meta, StoryFn} from '@storybook/angular';
+import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {FormsModule} from '@angular/forms';
 import {
@@ -6,9 +6,9 @@ import {
   BiitInputTextModule,
   BiitRadioButtonModule,
   BiitTextareaModule,
-  BiitToggleModule
+  BiitToggleModule,
+  BiitToggleComponent
 } from '@biit-solutions/wizardry-theme/inputs';
-import {BiitToggleComponent} from '@biit-solutions/wizardry-theme/inputs';
 import {BiitTooltipIconModule} from "@biit-solutions/wizardry-theme/info";
 import { APP_INITIALIZER } from "@angular/core";
 import {BiitIconService} from "@biit-solutions/wizardry-theme/icon";

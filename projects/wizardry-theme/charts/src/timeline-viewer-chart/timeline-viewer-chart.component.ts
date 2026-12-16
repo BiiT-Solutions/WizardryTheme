@@ -38,13 +38,13 @@ export class TimelineViewerChartComponent implements OnInit, OnChanges {
 
   @Input() data: Object[] = [];
   @Input() options: TimelineViewerChartOptions;
-  @Output() onItemClick: EventEmitter<TimelineViewerChartData> = new EventEmitter<TimelineViewerChartData>();
+  @Output() itemClick: EventEmitter<TimelineViewerChartData> = new EventEmitter<TimelineViewerChartData>();
 
   scatterChartOptions: Partial<ChartOptions>;
   areaChartOptions: Partial<ChartOptions>;
   pageNumber = 1;
 
-  constructor(private datePipe: DatePipe) {}
+  constructor(private readonly datePipe: DatePipe) {}
 
   ngOnInit() {
     if (!this.data?.length || !this.options) {
@@ -54,17 +54,13 @@ export class TimelineViewerChartComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    if (!this.data?.length || !this.options) {
-      return;
-    }
-    this.createChartOptions();
+    this.ngOnInit();
   }
 
   private createChartOptions() {
-    const series = TimelineViewerChartData.generate(this.data, this.options);
-    const timeValues = series.sort((a, b) => a.x - b.x);
-    const max = timeValues[timeValues.length-1].x;
-    const min = subMonths(timeValues[timeValues.length-1].x, 1).getTime();
+    const series = TimelineViewerChartData.generate(this.data, this.options).slice().sort((a, b) => a.x - b.x);
+    const max = series.at(-1).x;
+    const min = subMonths(max, 1).getTime();
 
     this.areaChartOptions = {
       dataLabels: {
@@ -174,7 +170,7 @@ export class TimelineViewerChartComponent implements OnInit, OnChanges {
         },
         events: {
           dataPointSelection: (e: any, chart?: any, options?: any) => {
-            this.onItemClick.emit(options.w.globals.initialSeries[options.seriesIndex].data[options.dataPointIndex]);
+            this.itemClick.emit(options.w.globals.initialSeries[options.seriesIndex].data[options.dataPointIndex]);
           }
         }
       },

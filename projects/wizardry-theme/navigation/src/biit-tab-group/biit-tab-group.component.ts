@@ -22,7 +22,7 @@ export class BiitTabGroupComponent implements AfterViewInit {
   @ContentChildren(BiitTabComponent) tabs: QueryList<BiitTabComponent>
   @ViewChild('tabHeader') header: ElementRef;
   @Input() loading: boolean = false;
-  @Output() onTabClick: EventEmitter<BiitTabComponent> = new EventEmitter<BiitTabComponent>();
+  @Output() tabClick: EventEmitter<BiitTabComponent> = new EventEmitter<BiitTabComponent>();
   protected compactMode = false;
 
   ngAfterViewInit() {
@@ -36,7 +36,7 @@ export class BiitTabGroupComponent implements AfterViewInit {
   activateTab(tab: BiitTabComponent){
     this.tabs.toArray().forEach(item => item.active = false);
     tab.active = true;
-    this.onTabClick.emit(tab);
+    this.tabClick.emit(tab);
   }
 
   getActiveTab(): BiitTabComponent {
@@ -45,7 +45,7 @@ export class BiitTabGroupComponent implements AfterViewInit {
 
   checkHeaders(): void {
     this.header.nativeElement.querySelectorAll('.tab-selector').forEach(i => {
-      if (i.firstChild.offsetHeight > parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.2) {
+      if (i.firstChild.offsetHeight > Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.2) {
         this.compactMode = true;
         return;
       }

@@ -10,5 +10,7 @@
   "no": "Nein",
   "total": "Gesamt",
   "selected": "Ausgewählt",
-  "empty-message": "Keine Ergebnisse zum Anzeigen."
+  "empty-message": "Keine Ergebnisse zum Anzeigen.",
+  "current-page": "Aktuelle Seite",
+  "resize-column": "Breite von {{column}} ändern"
 }

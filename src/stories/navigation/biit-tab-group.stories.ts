@@ -1,4 +1,4 @@
-import type {Meta, StoryFn} from '@storybook/angular';
+import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {BiitTabGroupComponent, BiitTabGroupModule} from '@biit-solutions/wizardry-theme/navigation';
 

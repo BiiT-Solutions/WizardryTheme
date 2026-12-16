@@ -19,7 +19,8 @@
     "@jsverse/transloco-locale": "^8.4.0",
     "angular-calendar": "~0.32.2",
     "@perfectmemory/ngx-contextmenu": "^22.0.0",
-    "@siemens/ngx-datatable": "^27.1.0"
+    "@siemens/ngx-datatable": "^27.1.0",
+    "dompurify": "^3.5.1"
   },
   "repository": {
     "type": "git",

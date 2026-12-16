@@ -43,7 +43,7 @@ export class RadarChartComponent implements OnInit, OnChanges {
   @Input() public max: number;
   yLegendMargin: number = 0;
 
-  constructor(private ref: ElementRef) { }
+  constructor(private readonly ref: ElementRef) { }
 
   ngOnInit() {
     if (!this.data?.series?.length) {
@@ -53,10 +53,7 @@ export class RadarChartComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges() {
-    if (!this.data?.series?.length) {
-      return;
-    }
-    this.createChartOptions();
+    this.ngOnInit();
   }
 
   private createChartOptions() {

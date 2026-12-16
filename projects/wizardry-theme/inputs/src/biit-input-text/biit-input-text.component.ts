@@ -1,4 +1,4 @@
-import {Component, EventEmitter, forwardRef, Input, OnInit, Output, ChangeDetectorRef} from '@angular/core';
+import {Component, EventEmitter, forwardRef, Input, OnInit, Output} from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
 import {biitIcon} from '@biit-solutions/biit-icons-collection';
 import {TRANSLOCO_SCOPE} from "@jsverse/transloco";
@@ -41,7 +41,7 @@ export class BiitInputTextComponent implements ControlValueAccessor, OnInit {
   @Input() minLength: number;
   @Input() maxLength: number;
   @Input() regEx: RegExp;
-  @Output() onActionPerformed: EventEmitter<string> = new EventEmitter<string>();
+  @Output() actionPerformed: EventEmitter<string> = new EventEmitter<string>();
 
   reveal: boolean = false;
   value: string;
@@ -55,7 +55,8 @@ export class BiitInputTextComponent implements ControlValueAccessor, OnInit {
     this.readonly = coerceBooleanProperty(this.readonly);
 
     if (this.type == Type.EMAIL) {
-      this.regEx = new RegExp("(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|\"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\\\[\x01-\x09\x0b\x0c\x0e-\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\\])");
+      // Check the whole address without a complex, backtracking-heavy RFC regex.
+      this.regEx = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
     }
   }
 
@@ -95,7 +96,7 @@ export class BiitInputTextComponent implements ControlValueAccessor, OnInit {
       const value = input.value;
 
       // Allow digits and control keys
-      if (/[0-9]/.test(event.key) || ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'].includes(event.key)) {
+      if (/\d/.test(event.key) || ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'].includes(event.key)) {
         return;
       }
       // Allow '-' only at the start and if not already present

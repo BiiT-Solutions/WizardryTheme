@@ -1,9 +1,10 @@
 <div class="tab-group" id="tabs">
-  <div class="tab-header" #tabHeader>
+  <div class="tab-header" #tabHeader role="tablist">
     @for (tab of tabs; track tab) {
-      <div
+      <button type="button" role="tab"
         [attr.id]="'tab-' + tab.name"
         (click)="activateTab(tab)"
+        [attr.aria-selected]="tab.active"
         [class.active]="tab.active"
         [class.error]="tab.error"
         [class.compact-mode]="compactMode"
@@ -11,7 +12,7 @@
         [tooltip]="compactMode && !tab.active ? tab.name : null"
         >
         <a>{{ tab.name }}</a>
-      </div>
+      </button>
     }
   </div>
   @if (loading) {

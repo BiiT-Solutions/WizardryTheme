@@ -10,10 +10,10 @@ import {BehaviorSubject, Observable} from 'rxjs';
 })
 
 export class BiitSnackbarService {
-  private notifications: Notification[] = [];
+  private readonly notifications: Notification[] = [];
 
-  private _getNotifications$: BehaviorSubject<Notification[]> = new BehaviorSubject<Notification[]>(this.notifications);
-  public getNotifications$: Observable<Notification[]> = this._getNotifications$.asObservable();
+  private readonly _getNotifications$: BehaviorSubject<Notification[]> = new BehaviorSubject<Notification[]>(this.notifications);
+  public readonly getNotifications$: Observable<Notification[]> = this._getNotifications$.asObservable();
 
   public verticalPosition: BiitSnackbarVerticalPosition = BiitSnackbarVerticalPosition.TOP;
   public horizontalPosition: BiitSnackbarHorizontalPosition = BiitSnackbarHorizontalPosition.CENTER;

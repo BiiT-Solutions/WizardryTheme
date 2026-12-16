@@ -1,4 +1,17 @@
 import {BiitDatePickerComponent} from './biit-datepicker.component';
+import {BiitDatePickerModule} from './biit-datepicker.module';
+import {TestBed} from '@angular/core/testing';
+import {provideTransloco} from '@jsverse/transloco';
+import {provideTranslocoLocale} from '@jsverse/transloco-locale';
+import {of} from 'rxjs';
+import inputsEn from '../i18n/en.json';
+import {BiitIconService} from '@biit-solutions/wizardry-theme/icon';
+
+class TranslationLoader {
+  getTranslation(path: string) {
+    return of(path === 'wizardry-theme/inputs/en' ? inputsEn : {});
+  }
+}
 
 describe('BiitDatePickerComponent', () => {
   function createComponent() {
@@ -39,6 +52,38 @@ describe('BiitDatePickerComponent', () => {
 
     expect(onChange).toHaveBeenCalled();
     expect((component as any).viewerDate).toBeDefined();
+  });
+
+  it.each([
+    {mode: 'calendar', calendarMode: true, buttonIndex: 0, expectedMinutes: 29},
+    {mode: 'dropdown', calendarMode: false, buttonIndex: 1, expectedMinutes: 31}
+  ])('uses native buttons to change minutes in $mode mode', async ({calendarMode, buttonIndex, expectedMinutes}) => {
+    await TestBed.configureTestingModule({
+      imports: [BiitDatePickerModule],
+      providers: [
+        provideTransloco({config: {availableLangs: ['en'], defaultLang: 'en'}, loader: TranslationLoader}),
+        provideTranslocoLocale(),
+        {provide: BiitIconService, useValue: {getIcon: () => '', registerIcons: () => {}}}
+      ]
+    }).compileComponents();
+    const fixture = TestBed.createComponent(BiitDatePickerComponent);
+    const component = fixture.componentInstance;
+    component.calendarMode = calendarMode;
+    component.timePicker = true;
+    component.writeValue(new Date(2026, 4, 3, 10, 30));
+    (component as any).dropdownOpen = !calendarMode;
+    fixture.detectChanges();
+
+    const columns = fixture.nativeElement.querySelectorAll('.time-picker .column');
+    const minuteButton = columns[1].querySelectorAll('button.secondary')[buttonIndex] as HTMLButtonElement;
+    expect(minuteButton.type).toBe('button');
+    minuteButton.click();
+    expect((component as any).value.getHours()).toBe(10);
+    expect((component as any).value.getMinutes()).toBe(expectedMinutes);
+    fixture.nativeElement.querySelector('.month-label').click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.year-view')).toBeTruthy();
+    expect(fixture.nativeElement.querySelectorAll('.year-view button.item').length).toBe(12);
   });
 });
 

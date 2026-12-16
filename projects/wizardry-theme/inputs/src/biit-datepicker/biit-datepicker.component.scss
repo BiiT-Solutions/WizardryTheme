@@ -219,6 +219,13 @@ $disabled-outer-day: var(--selected-color);
         align-items: center;
         cursor: pointer;
 
+        &:is(button) {
+          padding: 0;
+          border: 0;
+          background: transparent;
+          font: inherit;
+        }
+
         &.primary {
           height: 1.8em;
           color: $default-color;
@@ -331,7 +338,7 @@ $disabled-outer-day: var(--selected-color);
   }
 }
 
-@-moz-document url-prefix() {
+@supports (-moz-appearance: none) {
   .input-object {
     padding-top: 0.55em !important;
   }
@@ -353,9 +360,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   left: 0.7em;
   top: 0.42em;
   height: 0.7em;
-  transition: 0.2s ease all;
-  -moz-transition: 0.2s ease all;
-  -webkit-transition: 0.2s ease all;
+  transition: top 0.2s ease, font-size 0.2s ease, line-height 0.2s ease, font-weight 0.2s ease, color 0.2s ease;
 }
 
 /* active state */
@@ -408,6 +413,8 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   justify-content: center;
   cursor: pointer;
   background: white;
+  padding: 0;
+  border: 0;
 
   &:hover, &:focus, &:focus-visible {
     background-color: $disabled-color;

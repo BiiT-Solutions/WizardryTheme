@@ -27,7 +27,7 @@ import {Notification} from './models/notification';
 export class BiitSnackbarComponent implements OnInit {
   protected notifications: Notification[] = [];
 
-  constructor(protected snackbarService: BiitSnackbarService) {
+  constructor(protected readonly snackbarService: BiitSnackbarService) {
   }
 
   ngOnInit() {

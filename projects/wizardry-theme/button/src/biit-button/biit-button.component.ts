@@ -5,7 +5,7 @@ import {Component, Directive} from '@angular/core';
     standalone: false
 })
 export class BiitButtonPrimaryDirective {
-  constructor(private parent: BiitButtonComponent) {
+  constructor(private readonly parent: BiitButtonComponent) {
     parent.color = 'primary';
   }
 }
@@ -15,7 +15,7 @@ export class BiitButtonPrimaryDirective {
     standalone: false
 })
 export class BiitButtonSecondaryDirective {
-  constructor(private parent: BiitButtonComponent) {
+  constructor(private readonly parent: BiitButtonComponent) {
     parent.color = 'secondary';
   }
 }
@@ -25,7 +25,7 @@ export class BiitButtonSecondaryDirective {
     standalone: false
 })
 export class BiitButtonTertiaryDirective {
-  constructor(private parent: BiitButtonComponent) {
+  constructor(private readonly parent: BiitButtonComponent) {
     parent.color = 'tertiary';
   }
 }
@@ -35,7 +35,7 @@ export class BiitButtonTertiaryDirective {
     standalone: false
 })
 export class BiitButtonQuaternaryDirective {
-  constructor(private parent: BiitButtonComponent) {
+  constructor(private readonly parent: BiitButtonComponent) {
     parent.color = 'quaternary';
   }
 }

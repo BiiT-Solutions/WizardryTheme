@@ -11,7 +11,7 @@ describe('Inputs basic family', () => {
     const onChange = vi.fn().mockName('onChange');
     const emitted: boolean[] = [];
     component.registerOnChange(onChange);
-    component.onValueChange.subscribe(value => emitted.push(value));
+    component.valueChange.subscribe(value => emitted.push(value));
     component.writeValue(false);
     component.onModelChange(true);
     expect(component.checked).toBe(true);
@@ -43,10 +43,10 @@ describe('Inputs basic family', () => {
     component.writeValue('hello');
     expect(component.readonly).toBe(true);
     expect(component['resizeX']).toBe(true);
-    expect(component['resizeY']).toBe(true);
+    expect(component['resizeY']).toBe(false);
     expect(component.disabled).toBe(false);
     expect(component.required).toBe(true);
-    expect(component.resize).toBe('both');
+    expect(component.resize).toBe('horizontal');
     expect(component.value).toBe('hello');
     expect(component.checkBooleanInput(undefined)).toBe(false);
     expect(component.checkBooleanInput(false)).toBe(false);

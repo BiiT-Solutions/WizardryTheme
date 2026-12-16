@@ -4,5 +4,15 @@
   "date-error": "Das ausgewählte Datum ist ungültig",
   "today": "Heute",
   "done": "Erledigt",
-  "back": "Zurück"
+  "back": "Zurück",
+  "previous-hours": "Vorig uur",
+  "next-hours": "Volgend uur",
+  "previous-minutes": "Vorige minuut",
+  "next-minutes": "Volgende minuut",
+  "previous-months": "Vorige maand",
+  "next-months": "Volgende maand",
+  "previous-years": "Vorig jaar",
+  "next-years": "Volgend jaar",
+  "open-calendar": "Kalender openen",
+  "close-calendar": "Kalender sluiten"
 }

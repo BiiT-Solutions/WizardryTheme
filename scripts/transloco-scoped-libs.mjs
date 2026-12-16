@@ -36,6 +36,57 @@ async function readPackageI18nConfig(packageJsonPath) {
   return Array.isArray(packageJson.i18n) ? packageJson.i18n : [];
 }
 
+function normalizeLib(lib) {
+  const libSource = typeof lib?.src === 'string' ? lib.src : '';
+  const destinations = Array.isArray(lib?.dist) ? lib.dist : [];
+  return { libSource, destinations };
+}
+
+function normalizeEntries(i18nEntries, libSource) {
+  return i18nEntries.length > 0
+    ? i18nEntries
+    : [{ scope: path.basename(libSource), path: 'src/i18n' }];
+}
+
+function resolveEntryPaths(entry, libSource) {
+  const scopeName = typeof entry?.scope === 'string' ? entry.scope : path.basename(libSource);
+  const relativeSourcePath = typeof entry?.path === 'string' ? entry.path : 'src/i18n';
+  return { scopeName, sourceDir: path.resolve(rootDir, libSource, relativeSourcePath) };
+}
+
+async function copyScopeToDestinations(sourceDir, scopeName, jsonFiles, destinations) {
+  for (const destination of destinations) {
+    const targetDir = path.resolve(rootDir, destination, scopeName);
+    await fs.mkdir(targetDir, { recursive: true });
+
+    await Promise.all(
+      jsonFiles.map((fileName) =>
+        fs.copyFile(path.join(sourceDir, fileName), path.join(targetDir, fileName)),
+      ),
+    );
+
+    logInfo(`Scope ${scopeName}: ${jsonFiles.length} fichero(s) copiado(s) a ${path.relative(rootDir, targetDir)}`);
+  }
+  return jsonFiles.length * destinations.length;
+}
+
+async function copyScope(sourceDir, scopeName, destinations) {
+  if (!(await fileExists(sourceDir))) {
+    logWarn(`No existe el directorio ${path.relative(rootDir, sourceDir)} para el scope ${scopeName}`);
+    return 0;
+  }
+
+  const files = await fs.readdir(sourceDir);
+  const jsonFiles = files.filter((name) => name.endsWith('.json'));
+
+  if (jsonFiles.length === 0) {
+    logWarn(`No hay JSONs de traducción en ${path.relative(rootDir, sourceDir)} para el scope ${scopeName}`);
+    return 0;
+  }
+
+  return copyScopeToDestinations(sourceDir, scopeName, jsonFiles, destinations);
+}
+
 async function copyScopedLibTranslations() {
   if (scopedLibs.length === 0) {
     logWarn('No hay librerías configuradas en transloco.config.js');
@@ -46,57 +97,23 @@ async function copyScopedLibTranslations() {
   let copiedFiles = 0;
 
   for (const lib of scopedLibs) {
-    const libSource = typeof lib?.src === 'string' ? lib.src : '';
-    const destinations = Array.isArray(lib?.dist) ? lib.dist : [];
-
+    const { libSource, destinations } = normalizeLib(lib);
     if (!libSource || destinations.length === 0) {
       logWarn(`Configuración inválida de scopedLib: ${JSON.stringify(lib)}`);
       continue;
     }
 
     logInfo(`Procesando ${libSource}`);
-
     const packageJsonPath = path.resolve(rootDir, libSource, 'package.json');
     const i18nEntries = await readPackageI18nConfig(packageJsonPath);
-    const normalizedEntries = i18nEntries.length > 0
-      ? i18nEntries
-      : [{
-          scope: path.basename(libSource),
-          path: 'src/i18n',
-        }];
+    const entries = normalizeEntries(i18nEntries, libSource);
 
-    for (const entry of normalizedEntries) {
-      const scopeName = typeof entry?.scope === 'string' ? entry.scope : path.basename(libSource);
-      const relativeSourcePath = typeof entry?.path === 'string' ? entry.path : 'src/i18n';
-      const sourceDir = path.resolve(rootDir, libSource, relativeSourcePath);
-
-      if (!(await fileExists(sourceDir))) {
-        logWarn(`No existe el directorio ${path.relative(rootDir, sourceDir)} para el scope ${scopeName}`);
-        continue;
-      }
-
-      const files = await fs.readdir(sourceDir);
-      const jsonFiles = files.filter((name) => name.endsWith('.json'));
-
-      if (jsonFiles.length === 0) {
-        logWarn(`No hay JSONs de traducción en ${path.relative(rootDir, sourceDir)} para el scope ${scopeName}`);
-        continue;
-      }
-
-      copiedScopes += 1;
-      copiedFiles += jsonFiles.length * destinations.length;
-
-      for (const destination of destinations) {
-        const targetDir = path.resolve(rootDir, destination, scopeName);
-        await fs.mkdir(targetDir, { recursive: true });
-
-        await Promise.all(
-          jsonFiles.map((fileName) =>
-            fs.copyFile(path.join(sourceDir, fileName), path.join(targetDir, fileName)),
-          ),
-        );
-
-        logInfo(`Scope ${scopeName}: ${jsonFiles.length} fichero(s) copiado(s) a ${path.relative(rootDir, targetDir)}`);
+    for (const entry of entries) {
+      const { scopeName, sourceDir } = resolveEntryPaths(entry, libSource);
+      const filesCopied = await copyScope(sourceDir, scopeName, destinations);
+      if (filesCopied > 0) {
+        copiedScopes += 1;
+        copiedFiles += filesCopied;
       }
     }
   }
@@ -104,9 +121,9 @@ async function copyScopedLibTranslations() {
   logInfo(`Extracción completada. Scopes copiados: ${copiedScopes}. Ficheros copiados: ${copiedFiles}.`);
 }
 
-copyScopedLibTranslations().catch((error) => {
+try {
+  await copyScopedLibTranslations();
+} catch (error) {
   console.error(error);
   process.exitCode = 1;
-});
-
-
+}

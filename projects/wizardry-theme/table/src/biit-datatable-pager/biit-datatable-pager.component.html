@@ -16,6 +16,7 @@
     ></button>
     <div class="page-display" (click)="input.focus()">
       <input id="current-page" #input
+             [attr.aria-label]="t('t.current-page')"
              [ngModel]="page()"
              readonly
              (keydown.arrowUp)="nextPage(); $event.stopPropagation(); $event.preventDefault();"

@@ -10,7 +10,7 @@ import {Observable} from "rxjs";
 
 export class MonthSelectorLabelPipe implements PipeTransform {
 
-  constructor(private transloco: TranslocoService) {
+  constructor(private readonly transloco: TranslocoService) {
   }
   transform(date: Date): Observable<string> {
     let month = 'inputs.month-' + (date.getMonth()+1);

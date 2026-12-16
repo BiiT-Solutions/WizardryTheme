@@ -1,4 +1,4 @@
-import type {Meta, StoryFn} from '@storybook/angular';
+import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
@@ -22,7 +22,7 @@ let _items = [
 
 let _value = [];
 
-function onCreate(string: string) {
+function itemCreate(string: string) {
   const search = _items.find(i => i.name.toLowerCase() === string.toLowerCase());
   if (search) {
     _value.push(search);
@@ -180,25 +180,25 @@ const Template: StoryFn<BiitMultiselectComponent> = (args: any) => ({
 
     <biit-multiselect [(ngModel)]="value" title="Favorite season" [data]="items" value="id" label="name" descriptionField="description"
                    style="display:block; position: fixed; top: 1rem; left: 1rem"
-                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (onCreate)="onCreate($event)"
+                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (itemCreate)="itemCreate($event)"
                    [disabled]="disabled" [type]="type" [compact]="compact" [required]="required" [description]="description"
     ></biit-multiselect>
 
     <biit-multiselect [(ngModel)]="value" title="Favorite season" [data]="items" value="id" label="name" descriptionField="description"
                    style="display:block; position: fixed; top: 1rem; right: 1rem"
-                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (onCreate)="onCreate($event)"
+                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (itemCreate)="itemCreate($event)"
                    [disabled]="disabled" [type]="type" [compact]="compact" [required]="required" [description]="description"
     ></biit-multiselect>
 
     <biit-multiselect [(ngModel)]="value" title="Favorite season" [data]="items" value="id" label="name" descriptionField="description"
                    style="display:block; position: fixed; bottom: 1rem; left: 1rem"
-                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (onCreate)="onCreate($event)"
+                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (itemCreate)="itemCreate($event)"
                    [disabled]="disabled" [type]="type" [compact]="compact" [required]="required" [description]="description"
     ></biit-multiselect>
 
     <biit-multiselect [(ngModel)]="value" title="Favorite season" [data]="items" value="id" label="name" descriptionField="description"
                    style="display:block; position: fixed; bottom: 1rem; right: 1rem"
-                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (onCreate)="onCreate($event)"
+                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (itemCreate)="itemCreate($event)"
                    [disabled]="disabled" [type]="type" [compact]="compact" [required]="required" [description]="description"
     ></biit-multiselect>
 `
@@ -223,7 +223,7 @@ export const Chips: StoryFn<BiitMultiselectComponent> = (args: any, { globals }:
     props: {
       ...args,
       type: BiitMultiselectType.CHIPS,
-      onCreate: (value: string) => onCreate(value)
+      itemCreate: (value: string) => itemCreate(value)
     },
     template: `
     <div style="display:block; position: fixed; top: 50%; left: 50%; translate: -50% -50%; text-align: center;">
@@ -235,25 +235,25 @@ export const Chips: StoryFn<BiitMultiselectComponent> = (args: any, { globals }:
 
     <biit-multiselect [(ngModel)]="value" title="Favorite season" [data]="items" value="id" label="name"
                    style="display:block; position: fixed; top: 1rem; left: 1rem"
-                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (onCreate)="onCreate($event)"
+                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (itemCreate)="itemCreate($event)"
                    [disabled]="disabled" [type]="type" [compact]="compact" [required]="required"
     ></biit-multiselect>
 
     <biit-multiselect [(ngModel)]="value" title="Favorite season" [data]="items" value="id" label="name"
                    style="display:block; position: fixed; top: 1rem; right: 1rem"
-                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (onCreate)="onCreate($event)"
+                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (itemCreate)="itemCreate($event)"
                    [disabled]="disabled" [type]="type" [compact]="compact" [required]="required"
     ></biit-multiselect>
 
     <biit-multiselect [(ngModel)]="value" title="Favorite season" [data]="items" value="id" label="name"
                    style="display:block; position: fixed; bottom: 1rem; left: 1rem"
-                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (onCreate)="onCreate($event)"
+                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (itemCreate)="itemCreate($event)"
                    [disabled]="disabled" [type]="type" [compact]="compact" [required]="required"
     ></biit-multiselect>
 
     <biit-multiselect [(ngModel)]="value" title="Favorite season" [data]="items" value="id" label="name"
                    style="display:block; position: fixed; bottom: 1rem; right: 1rem"
-                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (onCreate)="onCreate($event)"
+                   [style.width]="type == 'default' && !compact ? width + 'px' : 'fit-content'" (itemCreate)="itemCreate($event)"
                    [disabled]="disabled" [type]="type" [compact]="compact" [required]="required"
     ></biit-multiselect>
 `,

@@ -10,7 +10,9 @@ import {Component, Input, OnInit} from '@angular/core';
 export class BiitNavUserComponent implements OnInit {
   @Input() title: string = '';
   @Input() subtitle: string = '';
-  @Input('left-align') leftAlign: boolean;
+  @Input() leftAlign: boolean;
+  /** @deprecated Use leftAlign. */
+  @Input('left-align') set legacyLeftAlign(value: boolean) { this.leftAlign = value; } // NOSONAR: backwards-compatible public input
 
   ngOnInit() {
     this.leftAlign = this.leftAlign !== undefined;

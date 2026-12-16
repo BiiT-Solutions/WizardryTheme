@@ -23,13 +23,13 @@ export class CalendarEvent<MetaType = any> {
     this.title = title;
     this.start = startDate ? new Date(startDate) : undefined;
     this.end = endDate ? new Date(endDate) : undefined;
-    this.allDay = allDay ? allDay : false;
-    this.color = color ? color : EventColor.RED;
-    this.actions = actions ? actions : [];
+    this.allDay = allDay || false;
+    this.color = color || EventColor.RED;
+    this.actions = actions || [];
     if (resizable && !readonly) {
       this.resizable = {beforeStart: true, afterEnd: true}
     }
-    this.draggable = draggable ? draggable : !readonly;
+    this.draggable = draggable ?? !readonly;
     this.meta = meta;
     this.readonly = readonly;
   }

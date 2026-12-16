@@ -7,7 +7,7 @@ html, body{
   height: 100%;
   padding: 0;
   margin: 0;
-  font-family: Montserrat, "Montserrat", sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-size: 16px;
   color: var(--component-color);
   background-color: var(--body-background);
@@ -18,18 +18,18 @@ html, body{
 }
 
 input {
-  font-family: Montserrat, "Montserrat", sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 textarea {
-  font-family: Montserrat, "Montserrat", sans-serif;
+  font-family: "Montserrat", sans-serif;
 }
 
 /*
   Scrollbar styles
  */
 
-@-moz-document url-prefix() {
+@supports (-moz-appearance: none) {
   * {
     scrollbar-width: thin;
     scrollbar-color: var(--component-color) var(--body-background);
@@ -79,7 +79,7 @@ textarea {
  */
 
 .ngx-contextmenu {
-  --ngx-contextmenu-font-family: Montserrat, "Montserrat", sans-serif;
+  --ngx-contextmenu-font-family: "Montserrat", sans-serif;
   --ngx-contextmenu-font-size: 1rem;
   --ngx-contextmenu-text-color: var(--component-color);
   --ngx-contextmenu-box-shadow: none;

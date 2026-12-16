@@ -1,4 +1,4 @@
-import type {Meta, StoryFn} from '@storybook/angular';
+import type {StoryFn} from '@storybook/angular';
 import {moduleMetadata} from '@storybook/angular';
 import {RadarChartComponent, RadarChartModule, RadarChartData, RadarChartSeries} from "@biit-solutions/wizardry-theme/charts";
 

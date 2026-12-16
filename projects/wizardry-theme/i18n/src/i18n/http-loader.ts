@@ -5,7 +5,7 @@ import { Observable } from "rxjs"
 
 @Injectable({ providedIn: "root" })
 export class TranslocoHttpLoader implements TranslocoLoader {
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   /* For some reason does not compile in Jenkins if you set return as Observable<Translation> */
   public getTranslation(lang: string) {
