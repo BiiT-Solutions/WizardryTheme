@@ -65,3 +65,7 @@ styles.css
 biit-solutions-storybook-*.tgz
 *.css
 *.css.map
+
+# Vitest failure artifacts
+.vitest-attachments/
+__screenshots__/
