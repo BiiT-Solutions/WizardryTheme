@@ -8,6 +8,7 @@ import {
   ViewChild
 } from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
+import {setSliderTooltipText} from '../slider-tooltip';
 
 @Component({
     selector: 'biit-slider-option-vertical',
@@ -84,9 +85,7 @@ export class BiitSliderOptionVerticalComponent implements ControlValueAccessor, 
     }
 
     // Set tooltip text
-    const tooltipText = document.createElement('span');
-    tooltipText.textContent = String(this.data[slider.value].value);
-    tooltip.replaceChildren(tooltipText);
+    const tooltipText = setSliderTooltipText(tooltip, this.data[slider.value].value);
 
     // Set slider tooltip position
     const tooltipPosition = (-Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
