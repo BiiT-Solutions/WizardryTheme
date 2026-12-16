@@ -62,7 +62,7 @@ export const Weekly: StoryFn<BiitCalendarComponent> = (args: any, { globals }: a
                          [events]="events"
                          [gridContextMenu]="gridContextMenu"
                          [eventContextMenu]="eventContextMenu"
-                         (onEventDrop)="saveEvent($event, events)"
+                         (eventDrop)="saveEvent($event, events)"
                          ></biit-calendar>
         </div>
       </div>
@@ -113,7 +113,7 @@ export const Monthly: StoryFn<BiitCalendarComponent> = (args: any, { globals }: 
           <biit-calendar [calendarMode]="'MONTH'"
                          [viewDate]="viewDate"
                          [events]="events"
-                         (onEventDrop)="saveEvent($event, events)"
+                         (eventDrop)="saveEvent($event, events)"
                          ></biit-calendar>
         </div>
       </div>

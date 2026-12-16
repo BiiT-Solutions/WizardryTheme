@@ -114,9 +114,9 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   hideHeader: boolean = false;
   hideFooter: boolean = false;
 
-  @Output() onUpdate: EventEmitter<BiitTableResponse> = new EventEmitter<BiitTableResponse>();
-  @Output() onCellAction: EventEmitter<BiitTableActionResponse> = new EventEmitter<BiitTableActionResponse>();
-  @Output() onRowClick: EventEmitter<any> = new EventEmitter<any>();
+  @Output() tableUpdate: EventEmitter<BiitTableResponse> = new EventEmitter<BiitTableResponse>();
+  @Output() cellAction: EventEmitter<BiitTableActionResponse> = new EventEmitter<BiitTableActionResponse>();
+  @Output() rowClick: EventEmitter<any> = new EventEmitter<any>();
 
   protected data: BiitTableData<any>;
   protected paginator;
@@ -189,7 +189,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
     this.findTimeout = setTimeout(() => {
       this.currentSearch = this.search;
       this.selectedRows.clear();
-      this.onUpdate.emit(new BiitTableResponse(
+      this.tableUpdate.emit(new BiitTableResponse(
         this.paginator.currentPage,
         this.paginator.pageSize,
         this.search,
@@ -296,11 +296,11 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
 
   emitCellAction(item: any, column: string, event: Event) {
     event.stopPropagation();
-    this.onCellAction.emit(new BiitTableActionResponse(item, column));
+    this.cellAction.emit(new BiitTableActionResponse(item, column));
   }
 
   emitRowClick(item: any) {
-    this.onRowClick.emit(item);
+    this.rowClick.emit(item);
   }
 
   resetInputValue() {

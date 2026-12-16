@@ -66,18 +66,18 @@ export default {
         type: 'text'
       }
     },
-    onLogin: {
-      action: 'onLogin',
-      name: 'onLogin',
+    loginSubmit: {
+      action: 'loginSubmit',
+      name: 'loginSubmit',
       description: 'Emits an event containing metadata introduced by the user.',
       table: {
         type: 'Event',
         category: 'Outputs'
       }
     },
-    onNotRemember: {
-      action: 'onNotRemember',
-      name: 'onNotRemember',
+    notRemember: {
+      action: 'notRemember',
+      name: 'notRemember',
       description: 'Emits an empty event if user clicks on not remember button.',
       table: {
         type: 'Event',
@@ -95,8 +95,8 @@ const Template: StoryFn<BiitLoginComponent> = (args: any, { globals }: any) => {
     template: `
     <biit-login
      [login]="login"
-     (onLogin)="onLogin($event)"
-     (onNotRemember)="onNotRemember()"
+     (loginSubmit)="loginSubmit($event)"
+     (notRemember)="notRemember()"
     ></biit-login>`
   }
 };
@@ -116,8 +116,8 @@ const SignUpTemplate: StoryFn<BiitLoginComponent> = (args: any, { globals }: any
      notificationTitle="This is a notification title example"
      notification="<h1>This is a notification example</h1><br><p>With HTML Injected</p><a href='https://www.biit-solutions.com'>
      <img src='https://www.biit-solutions.com/images/Version2/BIITlogo.svg' alt='Biit Logo' /></a>"
-     (onLogin)="onLogin($event)"
-     (onNotRemember)="onNotRemember()"
+     (loginSubmit)="loginSubmit($event)"
+     (notRemember)="notRemember()"
     ></biit-login>`
   }
 };

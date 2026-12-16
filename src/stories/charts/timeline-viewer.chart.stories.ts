@@ -26,9 +26,9 @@ export default {
         type: 'object'
       }
     },
-    onItemClick: {
-      action: 'onItemClick',
-      name: 'onItemClick',
+    itemClick: {
+      action: 'itemClick',
+      name: 'itemClick',
       description: 'Emits the selected object.',
       table: {
         type: 'Event',
@@ -43,7 +43,7 @@ const Template: StoryFn<TimelineViewerChartComponent> = (args: any) => ({
   template: `
     <biit-timeline-viewer-chart [data]="data"
                                 [options]="options"
-                                (onItemClick)="onItemClick($event)"
+                                (itemClick)="itemClick($event)"
                                 style="display: block; width:1200px; height: 700px"
     ></biit-timeline-viewer-chart>`
 });

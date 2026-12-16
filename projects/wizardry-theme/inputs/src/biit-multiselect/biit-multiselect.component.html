@@ -14,7 +14,7 @@
         (ngModelChange)="filterText = $event; handleFilter()"
         [attr.aria-label]="title"
         (click)="!dropdownOpen && !isDisabled && openDropdown()"
-        (keydown.enter)="filterText.length ? onCreate.emit(filterText) : false; clearFilter();"
+        (keydown.enter)="filterText.length ? itemCreate.emit(filterText) : false; clearFilter();"
         [placeholder]="dropdownOpen && currentValues && currentValues.length ? currentValues.length + ' selected' : ''"
         tabindex="0"
         class="input-object"

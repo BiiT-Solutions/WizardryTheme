@@ -38,7 +38,7 @@ export class TimelineViewerChartComponent implements OnInit, OnChanges {
 
   @Input() data: Object[] = [];
   @Input() options: TimelineViewerChartOptions;
-  @Output() onItemClick: EventEmitter<TimelineViewerChartData> = new EventEmitter<TimelineViewerChartData>();
+  @Output() itemClick: EventEmitter<TimelineViewerChartData> = new EventEmitter<TimelineViewerChartData>();
 
   scatterChartOptions: Partial<ChartOptions>;
   areaChartOptions: Partial<ChartOptions>;
@@ -171,7 +171,7 @@ export class TimelineViewerChartComponent implements OnInit, OnChanges {
         },
         events: {
           dataPointSelection: (e: any, chart?: any, options?: any) => {
-            this.onItemClick.emit(options.w.globals.initialSeries[options.seriesIndex].data[options.dataPointIndex]);
+            this.itemClick.emit(options.w.globals.initialSeries[options.seriesIndex].data[options.dataPointIndex]);
           }
         }
       },

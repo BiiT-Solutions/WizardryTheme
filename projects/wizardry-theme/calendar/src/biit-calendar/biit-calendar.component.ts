@@ -47,10 +47,10 @@ export class BiitCalendarComponent implements OnInit, AfterViewInit, CalendarUti
   @Input() eventContextMenu: ContextMenuComponent<any>;
   @Input() calendarUtility: CalendarUtility;
   @Input() configuration: CalendarConfiguration = new CalendarConfiguration();
-  @Output() onEventDrop: EventEmitter<CalendarEventTimesChangedEvent> = new EventEmitter<CalendarEventTimesChangedEvent>();
-  @Output() onEventClick: EventEmitter<CalendarEventClickEvent> = new EventEmitter<CalendarEventClickEvent>();
-  @Output() onEventDblClick: EventEmitter<CalendarEventClickEvent> = new EventEmitter<CalendarEventClickEvent>();
-  @Output() onCreatedEvent: EventEmitter<CalendarEvent> = new EventEmitter<CalendarEvent>();
+  @Output() eventDrop: EventEmitter<CalendarEventTimesChangedEvent> = new EventEmitter<CalendarEventTimesChangedEvent>();
+  @Output() eventClick: EventEmitter<CalendarEventClickEvent> = new EventEmitter<CalendarEventClickEvent>();
+  @Output() eventDblClick: EventEmitter<CalendarEventClickEvent> = new EventEmitter<CalendarEventClickEvent>();
+  @Output() createdEvent: EventEmitter<CalendarEvent> = new EventEmitter<CalendarEvent>();
   protected locale: Locale;
   private readonly weekStartsOn: 1 = 1;
 
@@ -146,7 +146,7 @@ export class BiitCalendarComponent implements OnInit, AfterViewInit, CalendarUti
     fromEvent(document, 'mousemove')
       .pipe(
         finalize(() => {
-          this.onCreatedEvent.emit(dragToSelectEvent);
+          this.createdEvent.emit(dragToSelectEvent);
           delete dragToSelectEvent.meta.tmpEvent;
           this.refreshCalendar();
         }),
@@ -184,16 +184,16 @@ export class BiitCalendarComponent implements OnInit, AfterViewInit, CalendarUti
   // Angular 20 infers DOM Event for template outputs in some third-party directives;
   // use explicit runtime guards/casts to keep the public outputs strongly typed.
   onWeekEventTimesChanged(event: unknown): void {
-    this.onEventDrop.emit(event as CalendarEventTimesChangedEvent);
+    this.eventDrop.emit(event as CalendarEventTimesChangedEvent);
   }
 
   onMonthEventTimesChanged(event: unknown): void {
-    this.onEventDrop.emit(event as CalendarEventTimesChangedEvent);
+    this.eventDrop.emit(event as CalendarEventTimesChangedEvent);
   }
 
   onWeekEventClicked(event: unknown): void {
     const clickEvent = event as { event?: unknown; sourceEvent?: MouseEvent | KeyboardEvent };
-    this.onEventClick.emit({
+    this.eventClick.emit({
       event: this.$calendarEvent(clickEvent.event),
       sourceEvent: clickEvent.sourceEvent as MouseEvent | KeyboardEvent,
     });
@@ -209,7 +209,7 @@ export class BiitCalendarComponent implements OnInit, AfterViewInit, CalendarUti
       return;
     }
 
-    this.onEventDrop.emit({
+    this.eventDrop.emit({
       type: CalendarEventTimesChangedEventType.Drop,
       event: this.$calendarEvent(dropEvent.dropData.event),
       newStart: dayDate,

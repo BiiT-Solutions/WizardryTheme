@@ -41,9 +41,9 @@ export default {
         type: 'text'
       }
     },
-    onClosed: {
-      action: 'onClosed',
-      name: 'onClosed',
+    closed: {
+      action: 'closed',
+      name: 'closed',
       description: 'Emits an Event object.',
       table: {
         type: 'Event',
@@ -115,7 +115,7 @@ const Template: StoryFn<BiitPopupComponent> = (args: any) => ({
     <biit-popup *ngIf="showPopup"
                 closable closable-outside
                 [title]="title"
-                (onClosed)="onClosed($event); showPopup = false;">
+                (closed)="closed($event); showPopup = false;">
       <div [innerHTML]="content" style="width: 100%"></div>
     </biit-popup>
 `});
@@ -128,7 +128,7 @@ Default.parameters = {
 <biit-popup *ngIf="showPopup"
             closable closable-outside
             [title]="title"
-            (onClosed)="onClosed($event)"
+            (closed)="closed($event)"
 >
   //Your content here
 </biit-popup>`,
@@ -145,7 +145,7 @@ const SixtyTemplate: StoryFn<BiitPopupComponent> = (args: any) => ({
     <biit-popup *ngIf="showSixty"
                 sixty-view closable closable-outside
                 [title]="title"
-                (onClosed)="onClosed($event); showSixty = false;">
+                (closed)="closed($event); showSixty = false;">
       <div [innerHTML]="content" style="width: 100%"></div>
     </biit-popup>
 `});
@@ -161,7 +161,7 @@ const InfoBoxTemplate: StoryFn<BiitPopupComponent> = (args: any) => ({
                 info-box closable closable-outside
                 [title]="title"
                 [mouseEvent]="mousePosition"
-                (onClosed)="onClosed($event); showInfoBox = false;">
+                (closed)="closed($event); showInfoBox = false;">
       <div [innerHTML]="content" style="width: 100%"></div>
     </biit-popup>
 `});

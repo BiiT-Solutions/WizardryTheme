@@ -143,7 +143,7 @@
       <biit-popup id="warning-popup"
         [title]="t('login-welcome.warning_window.tittle')"
         closable
-        (onClosed)="showNotification = false">
+        (closed)="showNotification = false">
         <div [innerHTML]="t('login-welcome.warning_window.content')"></div>
       </biit-popup>
     }

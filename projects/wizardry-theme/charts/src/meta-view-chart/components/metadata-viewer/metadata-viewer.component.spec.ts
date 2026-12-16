@@ -25,7 +25,7 @@ describe('MetadataViewerComponent', () => {
   });
 
   it('emits close events', () => {
-    const emitSpy = vi.spyOn(component.onClose, 'emit').mockImplementation(() => {});
+    const emitSpy = vi.spyOn(component.closeRequest, 'emit').mockImplementation(() => {});
 
     component['close']();
 

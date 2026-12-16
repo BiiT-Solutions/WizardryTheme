@@ -18,7 +18,7 @@ export class BiitCheckboxComponent implements ControlValueAccessor {
   @Input() disabled = false;
   @Input() description: string;
   @Input() showAlwaysDescription = false;
-  @Output() onValueChange: EventEmitter<boolean> = new EventEmitter<boolean>();
+  @Output() valueChange: EventEmitter<boolean> = new EventEmitter<boolean>();
   checked: any;
 
   onChange = (value: any) => {
@@ -41,6 +41,6 @@ export class BiitCheckboxComponent implements ControlValueAccessor {
   onModelChange(event: boolean) {
     this.checked = event;
     this.onChange(event);
-    this.onValueChange.emit(this.checked);
+    this.valueChange.emit(this.checked);
   }
 }

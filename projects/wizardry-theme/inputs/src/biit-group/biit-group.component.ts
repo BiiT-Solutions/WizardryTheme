@@ -18,6 +18,6 @@ export class BiitGroupComponent {
   @Input() set enableMinus(enabled: any) {
     this.isEnabledMinus = coerceBooleanProperty(enabled);
   };
-  @Output() onPlusClick: EventEmitter<void> = new EventEmitter<void>();
-  @Output() onMinusClick: EventEmitter<void> = new EventEmitter<void>();
+  @Output() plusClick: EventEmitter<void> = new EventEmitter<void>();
+  @Output() minusClick: EventEmitter<void> = new EventEmitter<void>();
 }

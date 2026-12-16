@@ -19,7 +19,7 @@
     <biit-timeline-viewer-chart id="metaviewer-timeline"
       [data]="elements | extractData"
       [options]="timelineOptions"
-      (onItemClick)="onTimeLineElementClick($event)"
+      (itemClick)="onTimeLineElementClick($event)"
       style="overflow: hidden"
       />
   }
@@ -37,7 +37,7 @@
         [data]="selectedElement"
         [fields]="data.fields"
         [titleField]="data.titleField"
-        (onClose)="unselectElement()"/>
+        (closeRequest)="unselectElement()"/>
     </div>
   }
 </div>

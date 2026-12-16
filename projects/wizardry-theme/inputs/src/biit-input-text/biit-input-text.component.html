@@ -12,7 +12,7 @@
       [(ngModel)]="value"
       (input)="value"
       (ngModelChange)="onChange($event); validateInput();"
-      (keydown.enter)="onActionPerformed.emit(value)"
+      (keydown.enter)="actionPerformed.emit(value)"
       [type]="reveal ? Type.TEXT : type" required
       [min]="min"
       [max]="max"
@@ -24,8 +24,8 @@
       >
     @if (type === Type.PASSWORD || icon) {
       <div class="input-show-icon-container"
-        (click)="reveal = (type === Type.PASSWORD ? !reveal : false); onActionPerformed.emit(value)"
-        (keydown.enter)="reveal = (type === Type.PASSWORD ? !reveal : false); onActionPerformed.emit(value)"
+        (click)="reveal = (type === Type.PASSWORD ? !reveal : false); actionPerformed.emit(value)"
+        (keydown.enter)="reveal = (type === Type.PASSWORD ? !reveal : false); actionPerformed.emit(value)"
         tabindex="0">
         <biit-icon [name]="type === Type.PASSWORD ? 'show' : icon"
           class="input-show-icon"

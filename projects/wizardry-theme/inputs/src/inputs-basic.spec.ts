@@ -11,7 +11,7 @@ describe('Inputs basic family', () => {
     const onChange = vi.fn().mockName('onChange');
     const emitted: boolean[] = [];
     component.registerOnChange(onChange);
-    component.onValueChange.subscribe(value => emitted.push(value));
+    component.valueChange.subscribe(value => emitted.push(value));
     component.writeValue(false);
     component.onModelChange(true);
     expect(component.checked).toBe(true);

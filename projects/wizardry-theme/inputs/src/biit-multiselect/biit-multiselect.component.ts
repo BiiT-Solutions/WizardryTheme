@@ -86,7 +86,7 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
     this.isSortDesc = coerceBooleanProperty(sortDesc);
   };
 
-  @Output() onCreate: EventEmitter<string> = new EventEmitter<string>();
+  @Output() itemCreate: EventEmitter<string> = new EventEmitter<string>();
 
   public currentValues: any[] = [];
   public filterText: string = '';

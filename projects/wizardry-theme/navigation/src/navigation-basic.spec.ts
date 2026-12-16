@@ -31,7 +31,7 @@ describe('Navigation basic family', () => {
     };
     component.tabs = tabs;
     component.header = new ElementRef(headerNative);
-    component.onTabClick.subscribe(tab => clicked.push(tab));
+    component.tabClick.subscribe(tab => clicked.push(tab));
     component.ngAfterViewInit();
     expect(firstTab.active).toBe(true);
     expect(component.getActiveTab()).toBe(firstTab);

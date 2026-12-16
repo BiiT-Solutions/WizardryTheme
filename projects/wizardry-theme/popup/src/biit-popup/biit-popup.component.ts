@@ -81,7 +81,7 @@ export class BiitPopupInfoBoxDirective {
 export class BiitPopupComponent implements AfterViewInit {
   @Input() title: string = '';
   @Input() mouseEvent: MouseEvent;
-  @Output() onClosed: EventEmitter<void> = new EventEmitter<void>();
+  @Output() closed: EventEmitter<void> = new EventEmitter<void>();
   @ViewChild('popup') popup: ElementRef;
 
   background: boolean = true;
@@ -94,7 +94,7 @@ export class BiitPopupComponent implements AfterViewInit {
   protected readonly Type = BiitPopupType;
 
   @HostListener('document:keydown.escape', ['$event']) onEscPress(event: Event) {
-    this.onClosed.emit();
+    this.closed.emit();
   }
 
   constructor(private readonly cdRef : ChangeDetectorRef) {

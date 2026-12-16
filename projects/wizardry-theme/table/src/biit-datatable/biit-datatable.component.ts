@@ -65,8 +65,8 @@ export class BiitDatatableComponent<T> implements OnInit {
   @Input() rowStyleClass: string = 'biit-row-highlight';
   search: string = "";
 
-  @Output() onSelection: EventEmitter<T[]> = new EventEmitter<T[]>();
-  @Output() onPageChange: EventEmitter<Page> = new EventEmitter<Page>();
+  @Output() selectionChange: EventEmitter<T[]> = new EventEmitter<T[]>();
+  @Output() pageChange: EventEmitter<Page> = new EventEmitter<Page>();
 
   @ContentChild('actions') actionsTpl!: TemplateRef<any>;
 
@@ -100,13 +100,13 @@ export class BiitDatatableComponent<T> implements OnInit {
   onSelect({selected}) {
     this.selected.splice(0, this.selected.length);
     this.selected.push(...selected);
-    this.onSelection.emit(this.selected);
+    this.selectionChange.emit(this.selected);
   }
 
   onActivate(event: ActivateEvent<any>) {
     if (event.type == 'click' && event.column?.name !== 'chkbox') {
       this.selected = [event.row];
-      this.onSelection.emit(this.selected);
+      this.selectionChange.emit(this.selected);
     }
   }
 
@@ -132,7 +132,7 @@ export class BiitDatatableComponent<T> implements OnInit {
 
   onFooterPageChange(event: any) {
     const page = new Page(event.offset, event.pageSize, event.count);
-    this.onPageChange.emit(page);
+    this.pageChange.emit(page);
   }
 
   setColumnVisibility(columns: DatatableColumn[]) {

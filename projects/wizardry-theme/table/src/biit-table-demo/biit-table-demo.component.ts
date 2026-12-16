@@ -56,7 +56,7 @@ export class BiitTableDemoComponent implements OnInit {
     }, 3000)
   }
 
-  onUpdate(response: BiitTableResponse) {
+  tableUpdate(response: BiitTableResponse) {
     let tempData = JSON.parse(JSON.stringify(this.data));
 
     GenericSort.sort(tempData, response.sorting, this.columns);

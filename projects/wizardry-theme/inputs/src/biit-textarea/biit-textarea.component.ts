@@ -29,7 +29,7 @@ export class BiitTextareaComponent implements ControlValueAccessor, OnInit {
   @Input('resize-y') resizeY: boolean;
   @Input() disabled: boolean;
   @Input() required: boolean;
-  @Output() onActionPerformed: EventEmitter<string> = new EventEmitter<string>();
+  @Output() actionPerformed: EventEmitter<string> = new EventEmitter<string>();
 
   reveal: boolean = false;
   resize: string = 'none';

@@ -10,7 +10,7 @@
       [attr.aria-label]="placeholder || fieldName"
       [(ngModel)]="value"
       (ngModelChange)="this.onChange($event);"
-      (keydown.enter)="onActionPerformed.emit(value)"
+      (keydown.enter)="actionPerformed.emit(value)"
       [attr.name]="fieldName"
       [attr.maxlength]="maxLength"
       [class.error]="error"

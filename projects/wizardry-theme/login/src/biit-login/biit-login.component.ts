@@ -36,10 +36,10 @@ export class BiitLoginComponent implements OnInit {
   @Input() displayLogin: boolean = false;
   @Input() signupIfCookies: boolean = true;
 
-  @Output() onLogin: EventEmitter<BiitLogin>;
-  @Output() onNotRemember: EventEmitter<void>;
-  @Output() onResetPassword: EventEmitter<string>;
-  @Output() onSignUp: EventEmitter<SignUpRequest>;
+  @Output() loginSubmit: EventEmitter<BiitLogin>;
+  @Output() notRemember: EventEmitter<void>;
+  @Output() resetPassword: EventEmitter<string>;
+  @Output() signUpSubmit: EventEmitter<SignUpRequest>;
 
   protected readonly keyId: string;
   protected readonly Type = Type;
@@ -64,10 +64,10 @@ export class BiitLoginComponent implements OnInit {
       this.login = new BiitLogin();
     }
     this.usernameSearch.pipe(debounceTime(1000)).subscribe(() => this.checkUsernameExists());
-    this.onLogin = new EventEmitter<BiitLogin>();
-    this.onNotRemember = new EventEmitter<void>();
-    this.onResetPassword = new EventEmitter<string>();
-    this.onSignUp = new EventEmitter<SignUpRequest>();
+    this.loginSubmit = new EventEmitter<BiitLogin>();
+    this.notRemember = new EventEmitter<void>();
+    this.resetPassword = new EventEmitter<string>();
+    this.signUpSubmit = new EventEmitter<SignUpRequest>();
     this.loginErrors = new Map<LoginErrors, string>();
     const generatedId: number = this.secureRandomBelow(20) + 1;
     this.keyId = `${generatedId < 10 ? '0' : ''}${generatedId}`
@@ -96,7 +96,7 @@ export class BiitLoginComponent implements OnInit {
       if (this.login && this.login.username) {
         this.login.username = this.login.username.trim();
       }
-      this.onLogin.emit(this.login)
+      this.loginSubmit.emit(this.login)
     }
   }
 
@@ -113,7 +113,7 @@ export class BiitLoginComponent implements OnInit {
 
   protected performResetPassword(): void {
     if (this.validateResetPassword()) {
-      this.onResetPassword.emit(this.resetEmail);
+      this.resetPassword.emit(this.resetEmail);
       this.restartView();
     }
   }
@@ -145,7 +145,7 @@ export class BiitLoginComponent implements OnInit {
       if (this.dumbTeam) {
         this.signUpData.team = this.dumbTeam.key;
       }
-      this.onSignUp.emit(this.signUpData);
+      this.signUpSubmit.emit(this.signUpData);
     }
   }
 

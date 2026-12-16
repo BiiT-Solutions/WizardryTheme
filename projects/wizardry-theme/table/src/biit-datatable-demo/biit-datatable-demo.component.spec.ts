@@ -5,7 +5,7 @@ describe('BiitDatatableDemoComponent', () => {
   it('slices rows according to incoming page change', () => {
     const component = new BiitDatatableDemoComponent({} as any);
 
-    component.onPageChange(new Page(1, 5, 12));
+    component.pageChange(new Page(1, 5, 12));
 
     expect(component.page.pageNumber).toBe(1);
     expect(component._rows.length).toBe(5);
@@ -15,7 +15,7 @@ describe('BiitDatatableDemoComponent', () => {
   it('returns empty rows when page is out of range', () => {
     const component = new BiitDatatableDemoComponent({} as any);
 
-    component.onPageChange(new Page(9, 5, 12));
+    component.pageChange(new Page(9, 5, 12));
 
     expect(component._rows).toEqual([]);
   });

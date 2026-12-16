@@ -58,7 +58,7 @@ export class BiitDatatableDemoComponent {
   constructor(private readonly biitIconService: BiitIconService) {
   }
 
-  onPageChange(newPage: Page) {
+  pageChange(newPage: Page) {
     this.page = newPage;
     const pointer = this.page.pageNumber * this.page.pageSize;
     this._rows = this.rows.slice(pointer, pointer + this.page.pageSize);

@@ -21,7 +21,7 @@
       <div id="options" class="options">
         <biit-input-text id="search" #searchInput
           [ngModel]="search"
-                       (onActionPerformed)="
+                       (actionPerformed)="
                          onFilter($event, true);
                        "
           (ngModelChange)="onFilter($event)"

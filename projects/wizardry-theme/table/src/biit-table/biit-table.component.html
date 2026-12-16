@@ -20,7 +20,7 @@
       </div>
       <div class="forms">
         <biit-input-text id="search-field" [(ngModel)]="search"
-                       (onActionPerformed)="
+                       (actionPerformed)="
                          paginator.currentPage = 1;
                          onTableUpdate(true);
                        "

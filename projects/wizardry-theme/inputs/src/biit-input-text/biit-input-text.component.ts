@@ -41,7 +41,7 @@ export class BiitInputTextComponent implements ControlValueAccessor, OnInit {
   @Input() minLength: number;
   @Input() maxLength: number;
   @Input() regEx: RegExp;
-  @Output() onActionPerformed: EventEmitter<string> = new EventEmitter<string>();
+  @Output() actionPerformed: EventEmitter<string> = new EventEmitter<string>();
 
   reveal: boolean = false;
   value: string;
