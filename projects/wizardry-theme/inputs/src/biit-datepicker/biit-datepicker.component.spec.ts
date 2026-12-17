@@ -6,7 +6,7 @@ import {provideTranslocoLocale} from '@jsverse/transloco-locale';
 import {of} from 'rxjs';
 import inputsEn from '../i18n/en.json';
 import {BiitIconService} from '@biit-solutions/wizardry-theme/icon';
-import {Component} from '@angular/core';
+import {Component, provideZonelessChangeDetection} from '@angular/core';
 
 class TranslationLoader {
   getTranslation(path: string) {
@@ -24,7 +24,7 @@ describe('BiitDatePickerComponent', () => {
   function createComponent() {
     const elementRefStub = {nativeElement: {querySelector: () => null, contains: () => false}};
     const translocoStub = {getActiveLang: () => 'en'};
-    return new BiitDatePickerComponent(elementRefStub as any, translocoStub as any);
+    return new BiitDatePickerComponent(elementRefStub as any, translocoStub as any, {markForCheck: () => {}} as any);
   }
 
   it('coerces boolean inputs on init', () => {
@@ -76,6 +76,40 @@ describe('BiitDatePickerComponent', () => {
     const days: NodeListOf<HTMLButtonElement> = fixture.nativeElement.querySelectorAll('.grid-element.day');
     expect(days.length).toBeGreaterThan(0);
     expect(Array.from(days).some(day => !day.disabled)).toBe(true);
+  });
+
+  it('opens the popup after clicking the calendar button in zoneless mode', async () => {
+    await TestBed.configureTestingModule({
+      imports: [BiitDatePickerModule],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideTransloco({config: {availableLangs: ['en'], defaultLang: 'en'}, loader: TranslationLoader}),
+        provideTranslocoLocale(),
+        {provide: BiitIconService, useValue: {getIcon: () => '', registerIcons: () => {}}},
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(BiitDatePickerComponent);
+    document.body.appendChild(fixture.nativeElement);
+    try {
+      fixture.detectChanges();
+      const button: HTMLButtonElement = fixture.nativeElement.querySelector('.input-show-icon-container');
+      button.click();
+      await new Promise(resolve => setTimeout(resolve, 150));
+      await fixture.whenStable();
+      expect(button.getAttribute('aria-expanded')).toBe('true');
+      expect(fixture.nativeElement.querySelector('.popup.dropdown-open')).toBeTruthy();
+      button.click();
+      await fixture.whenStable();
+      expect(fixture.nativeElement.querySelector('.popup.dropdown-open')).toBeFalsy();
+      button.click();
+      fixture.componentInstance.closeDropdown();
+      await new Promise(resolve => setTimeout(resolve, 150));
+      await fixture.whenStable();
+      expect(fixture.nativeElement.querySelector('.popup.dropdown-open')).toBeFalsy();
+    } finally {
+      fixture.destroy();
+      fixture.nativeElement.remove();
+    }
   });
 
   it.each([
