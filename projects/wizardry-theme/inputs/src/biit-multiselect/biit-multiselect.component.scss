@@ -3,7 +3,7 @@ $background-color: var(--main-background);
 $secondary-color: var(--secondary-color);
 $hover-color: var(--hover-color);
 $light-grey: var(--main-background);
-$border-color: var(--border-color);
+$border-color: var(--border-color, var(--component-color));
 $description-color: var(--secondary-color);
 
 * { box-sizing:border-box; }
@@ -135,7 +135,7 @@ input::selection{ background-color:transparent }
   box-sizing: border-box;
   border: 3px solid  $border-color;
   margin-top: -3px;
-  min-width: 100%;
+  min-width: 12.8rem;
   width: 100%;
   cursor: pointer;
   transform-origin: top;

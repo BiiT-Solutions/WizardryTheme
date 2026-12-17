@@ -43,6 +43,9 @@ describe('datatable column layout', () => {
       const cells = fixture.nativeElement.querySelectorAll('datatable-body-row datatable-body-cell');
       expect(cells.length).toBeGreaterThanOrEqual(3);
       expect(cells[0].getBoundingClientRect().right).toBeLessThanOrEqual(cells[1].getBoundingClientRect().left + 1);
+      const label: HTMLElement = cells[0].querySelector('.datatable-body-cell-label');
+      expect(getComputedStyle(label).boxSizing).toBe('border-box');
+      expect(cells[0].scrollHeight).toBeLessThanOrEqual(cells[0].clientHeight);
     } finally {
       fixture.destroy();
       fixture.nativeElement.remove();

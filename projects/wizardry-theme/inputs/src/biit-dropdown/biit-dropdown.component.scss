@@ -3,7 +3,7 @@ $background-color: var(--main-background);
 $secondary-color: var(--secondary-color);
 $hover-color: var(--hover-color);
 $light-grey: var(--main-background);
-$border-color: var(--border-color);
+$border-color: var(--border-color, var(--component-color));
 $description-color: var(--secondary-color);
 
 * {
