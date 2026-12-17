@@ -26,7 +26,7 @@
              type="number"
              [min]="1"
              [max]="totalPages()"
-             style="width: 2.5rem">
+             [style.width.ch]="('' + page()).length">
       <span #label id="total-pages">/{{ totalPages() }}</span>
     </label>
     <button biit-icon id="arrow-next"

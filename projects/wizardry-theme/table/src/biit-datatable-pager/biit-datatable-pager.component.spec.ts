@@ -80,6 +80,9 @@ describe('BiitDatatablePagerComponent', () => {
     ]);
     expect(fixture.nativeElement.querySelector('#current-page').getAttribute('aria-label'))
       .toBe(tableEn['current-page']);
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#current-page');
+    const pager = fixture.debugElement.query(By.directive(BiitDatatablePagerComponent)).componentInstance;
+    expect(input.style.width).toBe(`${String(pager.page()).length}ch`);
   });
 
   it('focuses the page input when its surrounding label is clicked', () => {
