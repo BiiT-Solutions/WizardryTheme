@@ -1,4 +1,4 @@
-import {Component, Input, forwardRef, OnInit, ElementRef, HostListener} from '@angular/core';
+import {ChangeDetectorRef, Component, Input, forwardRef, OnInit, OnDestroy, ElementRef, HostListener} from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from '@angular/forms';
 import {eachDayOfInterval, add, setDate, startOfWeek, sub, setDefaultOptions, Locale, parseISO} from 'date-fns'
 import {TRANSLOCO_SCOPE, TranslocoService} from "@jsverse/transloco";
@@ -25,7 +25,7 @@ import {coerceBooleanProperty} from "@angular/cdk/coercion";
     },
     standalone: false
 })
-export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
+export class BiitDatePickerComponent implements ControlValueAccessor, OnInit, OnDestroy {
   @Input() disabled: boolean;
   @Input() readonly: boolean;
   @Input() required: boolean;
@@ -52,6 +52,7 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
 
   protected value: Date;
   protected dropdownOpen: boolean = false;
+  private openTimer: ReturnType<typeof setTimeout> | undefined;
   protected monthSelector: boolean = false;
   protected days: Date[] = [];
   protected headers = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
@@ -72,7 +73,8 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
 
   constructor(
     private readonly elem: ElementRef,
-    private readonly transloco: TranslocoService
+    private readonly transloco: TranslocoService,
+    private readonly changeDetector: ChangeDetectorRef
   ) { }
 
   checkBooleanInput(value) {
@@ -158,6 +160,7 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
   }
 
   openDropdown() {
+    clearTimeout(this.openTimer);
     if (!this.value) this.onModelChange(new Date());
 
     this.viewerDate = this.value;
@@ -167,16 +170,24 @@ export class BiitDatePickerComponent implements ControlValueAccessor, OnInit {
     (this.inputElement as HTMLInputElement).focus();
 
     // Setting a timeout because it doesn't load upwards/downwards css classes on execution time
-    setTimeout(() => {
+    this.openTimer = setTimeout(() => {
+      this.openTimer = undefined;
       this.dropdownOpen = true;
       this.dropdownElement.setAttribute('aria-expanded', "true");
+      this.changeDetector.markForCheck();
     }, 100);
   }
 
   closeDropdown() {
+    clearTimeout(this.openTimer);
+    this.openTimer = undefined;
     this.dropdownOpen = false;
     this.dropdownElement.setAttribute('aria-expanded', "false");
     this.inputElement.focus();
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.openTimer);
   }
 
   private setPopupComponentProperties() {
