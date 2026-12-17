@@ -68,7 +68,7 @@ export class BiitNavMenuComponent implements AfterViewInit, OnDestroy {
     this.menuCanvas.nativeElement.scrollBy({ left: 200, behavior: 'smooth' });
   }
 
-  onContextMenu(route: Route, navItem: HTMLDivElement) {
+  onContextMenu(route: Route, navItem: HTMLElement) {
     this.clearTimeout(this.timeout);
     this.hovered = route;
     this.isMenuOpen = true;
@@ -96,7 +96,7 @@ export class BiitNavMenuComponent implements AfterViewInit, OnDestroy {
     this.hovered = null;
   }
 
-  protected openMenu(navItem: HTMLDivElement): void {
+  protected openMenu(navItem: HTMLElement): void {
     const rect: DOMRect = navItem.getBoundingClientRect();
     let x: number = rect.left + window.scrollX;
     let y: number = rect.bottom + window.scrollY;
