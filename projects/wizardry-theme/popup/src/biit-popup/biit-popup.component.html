@@ -16,12 +16,12 @@
       </div>
       <div class="bar"></div>
       @if (closable) {
-        <biit-icon id="popup-x-button"
-          class="close"
-          [name]="'cross_wide'"
-          [pathStyle]="{fill: 'var(--popup-close-button)'}"
-          (click)="closed.emit()"
-        ></biit-icon>
+        <button id="popup-x-button" type="button" class="close"
+          [attr.aria-label]="closeAriaLabel"
+          (click)="closed.emit()">
+          <biit-icon [name]="'cross_wide'"
+            [pathStyle]="{fill: 'var(--popup-close-button)'}"></biit-icon>
+        </button>
       }
     </div>
   }

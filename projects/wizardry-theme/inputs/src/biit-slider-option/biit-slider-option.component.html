@@ -9,6 +9,7 @@
     [min]="0"
     [max]="data.length - 1"
     [step]="1"
+    [disabled]="disabled"
     (input)="progressScript()"
     (pointerdown)="tooltipBoxVisible = true"
     (pointerup)="tooltipBoxVisible = false"
@@ -19,7 +20,8 @@
     @for (tick of $any(data); track tick; let i = $index; let c = $count) {
       <span
         [class.hide-tick]="!(!inverted ? data[i] : data[c-i-1]).label">
-        <span (click)="value = (!inverted ? data[i] : data[c-i-1]).value; onChange((!inverted ? data[i] : data[c-i-1]).value)">
+        <button type="button" [disabled]="disabled"
+          (click)="value = (!inverted ? data[i] : data[c-i-1]).value; onChange((!inverted ? data[i] : data[c-i-1]).value)">
           <span>
             {{(!inverted ? data[i] : data[c-i-1]).label}}
           </span>
@@ -28,7 +30,7 @@
               [text]="(!inverted ? data[i] : data[c-i-1]).description"
             ></biit-tooltip-icon>
           }
-        </span>
+        </button>
       </span>
     }
   </div>

@@ -49,6 +49,8 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   @Input() value: string = '';
   @Input() descriptionField: string = '';
   @Input() description: string = '';
+  /** Accessible action name for removing a selected item; callers can localize it. */
+  @Input() removeItemAriaLabel = 'Remove';
   @Input() data: any[] = [];
   protected isPrimitive: boolean;
 
@@ -65,7 +67,7 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   protected isDisabled: boolean;
 
   @Input() set disabled(disabled: any) {
-    this.isDisabled = coerceBooleanProperty(disabled);
+    this.setDisabledState(coerceBooleanProperty(disabled));
   };
 
   protected isRequired: boolean;
@@ -174,7 +176,17 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
     }
   }
 
+  setDisabledState(disabled: boolean): void {
+    this.isDisabled = disabled;
+    if (disabled) {
+      clearTimeout(this.openTimer);
+      this.dropdownOpen = false;
+      this.dropdownElement?.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   onModelChange(value: any) {
+    if (this.isDisabled) return;
     if (this.currentValues) {
       if (!this.currentValues.includes(value)) {
         this.currentValues.push(value);
@@ -274,6 +286,7 @@ export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, A
   }
 
   openDropdown() {
+    if (this.isDisabled) return;
     clearTimeout(this.openTimer);
     clearTimeout(this.filterTimer);
     this.setTooltipComponentProperties();

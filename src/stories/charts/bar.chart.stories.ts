@@ -64,13 +64,6 @@ export default {
         step: 1
       }
     }
-  },
-  parameters: {
-    options: {
-      storySort: {
-        order: [['SingleBar', 'SingleBarWithGoals'], ['MultipleBars', 'MultipleBarsWithGoals']]
-      }
-    }
   }
 } as any;
 

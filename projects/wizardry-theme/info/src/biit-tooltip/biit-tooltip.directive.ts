@@ -27,7 +27,7 @@ export class BiitTooltipDirective {
 
   @HostListener('mouseenter')
   public onMouseEnter(): void {
-    if (!this.tooltip || !this.tooltip.length) {
+    if (!this.tooltip?.length) {
       return;
     }
 

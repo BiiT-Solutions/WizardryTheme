@@ -1,5 +1,6 @@
 import {AfterViewChecked, Component, ElementRef, forwardRef, Input, ViewChild, ViewEncapsulation} from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
+import {setSliderTooltipText} from '../slider-tooltip';
 
 @Component({
     selector: 'biit-slider-range',
@@ -26,7 +27,7 @@ export class BiitSliderRangeComponent implements ControlValueAccessor, AfterView
   @Input() minimumAriaLabel = 'Minimum value';
   @Input() maximumAriaLabel = 'Maximum value';
 
-  protected value: number[];
+  protected value: number[] = [0, 0];
   protected disabled: boolean = false;
   protected showTooltip: boolean = false;
 
@@ -50,7 +51,7 @@ export class BiitSliderRangeComponent implements ControlValueAccessor, AfterView
   }
 
   writeValue(value: number[]): void {
-    this.value = value;
+    this.value = value?.length === 2 ? value : [this.min ?? 0, this.max ?? 100];
   }
 
   ngAfterViewChecked() {
@@ -91,11 +92,11 @@ export class BiitSliderRangeComponent implements ControlValueAccessor, AfterView
     // Set slider tooltip position
     if (activeSlider == 'ranger1') {
       const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.15) - (progress1 * 0.2);
-      tooltip.innerHTML = `<span>${slider1.value}</span>`;
+      setSliderTooltipText(tooltip, slider1.value);
       tooltip.style.left = `calc(${progress1}% + (${tooltipPosition}px))`;
     } else if (activeSlider == 'ranger2') {
       const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.15) - (progress2 * 0.2);
-      tooltip.innerHTML = `<span>${slider2.value}</span>`;
+      setSliderTooltipText(tooltip, slider2.value);
       tooltip.style.left = `calc(${progress2}% + (${tooltipPosition}px))`;
     }
   }

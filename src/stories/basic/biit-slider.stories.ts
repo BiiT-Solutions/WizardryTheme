@@ -108,13 +108,6 @@ export default {
     optionData: values,
     inverted: false,
     showDescription: false
-  },
-  parameters: {
-    options: {
-      storySort: {
-        order: ['Single', 'Range']
-      }
-    }
   }
 } as any;
 
@@ -154,7 +147,6 @@ const TemplateOption: StoryFn<BiitSliderOptionComponent> = (args: any) => ({
   template:`
     <biit-slider-option style="display: block; width: 40em; height: 20em; margin-left: 10em; margin-top: 2em"
                         [inverted]="inverted"
-                        [showDescription]="showDescription"
                         [(ngModel)]="valueOption"
                         [data]="optionData"></biit-slider-option>
     <span>Selection: {{valueOption}}</span>

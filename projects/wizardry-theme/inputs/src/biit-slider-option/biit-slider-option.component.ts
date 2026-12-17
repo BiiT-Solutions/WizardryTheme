@@ -10,6 +10,7 @@ import {
   ViewChild
 } from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
+import {setSliderTooltipText} from '../slider-tooltip';
 
 @Component({
     selector: 'biit-slider-option',
@@ -91,16 +92,16 @@ export class BiitSliderOptionComponent implements ControlValueAccessor, AfterVie
     }
 
     // Set tooltip text
-    tooltip.innerHTML = `<span>${this.data[slider.value].value}</span>`;
+    const tooltipText = setSliderTooltipText(tooltip, this.data[slider.value].value);
 
     // Set slider tooltip position
     const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.5) - (progress * 0.16);
 
     if (!this.inverted) {
-      tooltip.firstChild.style.left = '-50%';
+      tooltipText.style.left = '-50%';
       tooltip.style.left = `calc(${progress}% + (${tooltipPosition}px))`;
     } else {
-      tooltip.firstChild.style.left = '50%';
+      tooltipText.style.left = '50%';
       tooltip.style.right = `calc(${progress}% + (${tooltipPosition}px))`;
     }
   }

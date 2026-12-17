@@ -65,7 +65,7 @@ input[type="range"]:focus::-moz-range-thumb {
   justify-content: space-between;
   margin-top: 5px;
 
-  span {
+  button {
     display: flex;
     justify-content: center;
     width: 0.75em;
@@ -79,6 +79,13 @@ input[type="range"]:focus::-moz-range-thumb {
     background-clip: content-box;
     cursor: pointer;
     font-size: 1em;
+    border: 0;
+    color: inherit;
+    font-family: inherit;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+    }
 
     &.no-labels {
       height: 0.85em;

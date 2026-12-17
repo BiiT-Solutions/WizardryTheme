@@ -1,4 +1,7 @@
 {
+  "show-secret": "Mostrar contraseña",
+  "hide-secret": "Ocultar contraseña",
+  "perform-action": "Realizar acción",
   "regex-error": "El valor introducido no es válido",
   "minlength-error": "El valor introducido es demasiado corto",
   "date-error": "La fecha seleccionada no es válida",

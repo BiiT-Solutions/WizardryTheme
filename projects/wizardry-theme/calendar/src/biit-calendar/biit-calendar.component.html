@@ -33,6 +33,8 @@
         [class.cal-weekend]="day.isWeekend"
         [ngClass]="day.cssClass"
         (mwlClick)="dayHeaderClicked.emit({ day: day, sourceEvent: $event })"
+        (mwlKeydownEnter)="dayHeaderClicked.emit({ day: day, sourceEvent: $event })"
+        (keydown.space)="$event.preventDefault(); dayHeaderClicked.emit({ day: day, sourceEvent: $event })"
         mwlDroppable
         dragOverClass="cal-drag-over"
         (drop)="onHeaderEventDropped($event, day.date)"
@@ -221,7 +223,7 @@
 
 <!-- MONTH VIEW -->
 
-<mwl-calendar-month-view [style.display]="calendarMode != CalendarMode.MONTH ? 'none' : null"
+<mwl-calendar-month-view #monthCalendar [style.display]="calendarMode != CalendarMode.MONTH ? 'none' : null"
   [viewDate]="viewDate"
   [events]="events"
   [locale]="locale.code"
@@ -296,7 +298,6 @@
   #customMonthHeader
   let-days="days"
   let-locale="locale"
-  let-columnHeaderClicked="columnHeaderClicked"
   let-trackByWeekDayHeaderDate="trackByWeekDayHeaderDate"
   >
   <div class="cal-cell-row cal-header" role="row">
@@ -308,11 +309,13 @@
         [class.cal-future]="day.isFuture"
         [class.cal-weekend]="day.isWeekend"
       (click)="
-            columnHeaderClicked.emit({
+            monthCalendar.columnHeaderClicked.emit({
               isoDayNumber: day.day,
               sourceEvent: $event
             })
           "
+        (keydown.enter)="monthCalendar.columnHeaderClicked.emit({isoDayNumber: day.day, sourceEvent: $any($event)})"
+        (keydown.space)="$event.preventDefault(); monthCalendar.columnHeaderClicked.emit({isoDayNumber: day.day, sourceEvent: $any($event)})"
         [ngClass]="day.cssClass"
         tabindex="0"
         role="columnheader"

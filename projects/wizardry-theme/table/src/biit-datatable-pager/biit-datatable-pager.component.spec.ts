@@ -80,6 +80,23 @@ describe('BiitDatatablePagerComponent', () => {
     ]);
     expect(fixture.nativeElement.querySelector('#current-page').getAttribute('aria-label'))
       .toBe(tableEn['current-page']);
+    const input: HTMLInputElement = fixture.nativeElement.querySelector('#current-page');
+    const pager = fixture.debugElement.query(By.directive(BiitDatatablePagerComponent)).componentInstance;
+    expect(input.style.width).toBe(`${String(pager.page()).length}ch`);
+  });
+
+  it('focuses the page input when its surrounding label is clicked', () => {
+    const fixture = TestBed.createComponent(PagerTestHostComponent);
+    fixture.detectChanges();
+    const label: HTMLLabelElement = fixture.nativeElement.querySelector('.page-display');
+    const input: HTMLInputElement = label.querySelector('input')!;
+    document.body.appendChild(fixture.nativeElement);
+    try {
+      label.click();
+      expect(document.activeElement).toBe(input);
+    } finally {
+      fixture.nativeElement.remove();
+    }
   });
 
   it('enforces min and max values only when input is not empty', () => {

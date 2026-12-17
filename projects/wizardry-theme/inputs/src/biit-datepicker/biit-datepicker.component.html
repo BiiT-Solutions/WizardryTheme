@@ -1,4 +1,4 @@
-@if (calendarMode) {
+@if (_calendarMode) {
   <div class="popup calendar-mode"
     [style.height]="!monthSelector && timePicker ? 'calc(29.1em + 3px)' : null">
     @if (!monthSelector) {
@@ -29,12 +29,14 @@
             </div>
           }
           @for (day of days; track day) {
+            @let dayDisabled = day | isDisabled: disabledDays: disableWeekdays: disableWeekends: (min ? sub(min, {days: 1}) : null): (max ? add(max, {days: 1}) : null);
             <button
               class="grid-element day"
               [class.outer-day]="day | outOfMonth: viewerDate"
               [class.is-today]="day | isToday"
               [class.selected]="day | isSameDay: value"
-              [class.disabled]="day | isDisabled: disabledDays: disableWeekdays: disableWeekends: sub(min, {days: 1}): add(max, {days: 1})"
+              [class.disabled]="dayDisabled"
+              [disabled]="dayDisabled"
               (click)="onModelChange(day)"
               tabindex="0"
               >
@@ -133,12 +135,14 @@
                   </div>
                 }
                 @for (day of days; track day) {
+                  @let dayDisabled = day | isDisabled: disabledDays: disableWeekdays: disableWeekends: (min ? sub(min, {days: 1}) : null): (max ? add(max, {days: 1}) : null);
                   <button
                     class="grid-element day"
                     [class.outer-day]="day | outOfMonth: viewerDate"
                     [class.is-today]="day | isToday"
                     [class.selected]="day | isSameDay: value"
-                    [class.disabled]="day | isDisabled: disabledDays: disableWeekdays: disableWeekends: sub(min, {days: 1}): add(max, {days: 1})"
+                    [class.disabled]="dayDisabled"
+                    [disabled]="dayDisabled"
                     (click)="onModelChange(day)"
                     tabindex="0"
                     >

@@ -22,7 +22,7 @@ $main-background: var(--main-background);
     display: flex;
     align-items: baseline;
     padding: 6px 14px;
-    gap: 14px;
+    gap: 0.25em;
     line-height: 100%;
     font-weight: 700;
     border-bottom: 3px $default-color solid;
@@ -37,7 +37,8 @@ $main-background: var(--main-background);
 
     input {
       all: unset;
-      min-width: 14px;
+      min-width: 1ch;
+      text-align: right;
     }
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {

@@ -32,6 +32,7 @@ export class BiitInputTextComponent implements ControlValueAccessor, OnInit {
   @Input() info: string;
   @Input() type: Type;
   @Input() icon: biitIcon;
+  @Input() actionAriaLabel: string = '';
   @Input() fieldName: string;
   @Input() disabled;
   @Input() required;
@@ -89,6 +90,10 @@ export class BiitInputTextComponent implements ControlValueAccessor, OnInit {
 
   writeValue(value: string): void {
     this.value = value;
+  }
+
+  setDisabledState(disabled: boolean): void {
+    this.disabled = disabled;
   }
 
   protected checkValue(event: KeyboardEvent) {

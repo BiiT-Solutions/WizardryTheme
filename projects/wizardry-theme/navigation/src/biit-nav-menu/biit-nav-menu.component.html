@@ -9,16 +9,17 @@
 
   <div #menuCanvas class="navbar-menu-canvas scroll-x" id="nav-menu">
     @for (route of routes; track route) {
-      <div class="item" #navItem
+      <button type="button" class="item" #navItem
         [attr.id]="'nav-item-' + route.path"
-        tabindex="0"
+        [disabled]="route.data?.['disabled']"
+        [attr.aria-haspopup]="route.children ? 'menu' : null"
+        [attr.aria-expanded]="route.children ? (route === hovered && isMenuOpen) : null"
         [routerLink]="route.children ? null : [route.path]"
         [routerLinkActive]="['active']"
         [class.active]="router.url.includes('/'+route.path)"
         [class.hover]="route === hovered && isMenuOpen"
         [class.disabled]="route.data?.['disabled']"
         [style.display]="route.data?.['hidden'] ? 'none' : 'inline-flex'"
-        (keydown.enter)="route.children ? onContextMenu(route, navItem) : null"
         (click)="route.children ? onContextMenu(route, navItem) : null">
         {{ route.title }}
         <context-menu #navbarMenu menuClass="custom-style" (open)="onMenuOpen()" (close)="onMenuClose()">
@@ -34,7 +35,7 @@
             </ng-template>
           }
         </context-menu>
-      </div>
+      </button>
     }
   </div>
 

@@ -18,7 +18,7 @@ describe('BarRangeComponent', () => {
     fixture = TestBed.createComponent(BarRangeComponent);
     component = fixture.componentInstance;
     component.field = 'score';
-    component['_items'] = [
+    component.items = [
       { data: { score: 2 } },
       { data: { score: 8 } }
     ] as any;
@@ -35,5 +35,20 @@ describe('BarRangeComponent', () => {
     component['onRangeChange']([3, 7]);
 
     expect(emitSpy).toHaveBeenCalledWith([3, 7]);
+  });
+
+  it('handles inputs in any order and preserves an explicitly selected range', () => {
+    const control = new BarRangeComponent();
+    control.range = null;
+    expect(control['_range']).toEqual([0, 0]);
+    control.items = [{data: {score: 2}}, {data: {score: 8}}] as any;
+    control.field = 'score';
+    expect(control['_range']).toEqual([2, 8]);
+
+    control.range = [3, 7];
+    control.items = [{data: {score: 1}}, {data: {score: 9}}] as any;
+    expect(control['_range']).toEqual([3, 7]);
+    control.range = null;
+    expect(control['_range']).toEqual([1, 9]);
   });
 });

@@ -1,4 +1,7 @@
 {
+  "show-secret": "Afficher le mot de passe",
+  "hide-secret": "Masquer le mot de passe",
+  "perform-action": "Effectuer l’action",
   "regex-error": "Valeur non valide",
   "minlength-error": "La valeur ne respecte pas la longueur minimale",
   "date-error": "La date sélectionnée n'est pas valide",

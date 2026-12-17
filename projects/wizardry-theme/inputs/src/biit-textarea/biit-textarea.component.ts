@@ -41,6 +41,10 @@ export class BiitTextareaComponent implements ControlValueAccessor, OnInit {
   resize: string = 'none';
   value: string;
 
+  setDisabledState(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
   ngOnInit() {
     this.readonly = this.checkBooleanInput(this.readonly);
     this.resizeX = this.checkBooleanInput(this.resizeX);

@@ -60,7 +60,7 @@ export class BiitTableDemoComponent implements OnInit {
 
     GenericSort.sort(tempData, response.sorting, this.columns);
 
-    if (response.search && response.search.length) {
+    if (response.search?.length) {
       tempData = tempData.filter(item =>
         Object.keys(item).some(k => item[k].toString().toLowerCase().includes(
           response.search.normalize('NFD').replace(/[\u0300-\u036f]/g, "").toLowerCase())));

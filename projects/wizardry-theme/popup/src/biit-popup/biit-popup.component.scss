@@ -2,6 +2,24 @@ $default-color: var(--popup-color);
 $error-color: var(--popup-error-color);
 $popup-background: var(--popup-background);
 
+.close {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+
+  biit-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
 .popup-background {
   position: fixed;
   top: 0;

@@ -1,5 +1,6 @@
 import {AfterViewChecked, Component, ElementRef, forwardRef, Input, ViewChild, ViewEncapsulation} from '@angular/core';
 import {ControlValueAccessor, NG_VALUE_ACCESSOR} from "@angular/forms";
+import {setSliderTooltipText} from '../slider-tooltip';
 
 @Component({
     selector: 'biit-slider',
@@ -67,13 +68,18 @@ export class BiitSliderComponent implements ControlValueAccessor, AfterViewCheck
 
     // Set slider tooltip position
     const tooltipPosition = (Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.15) - (progress * 0.2);
-    tooltip.innerHTML = `<span>${slider.value}</span>`;
+    setSliderTooltipText(tooltip, slider.value);
     tooltip.style.left = `calc(${progress}% + (${tooltipPosition}px))`;
   }
 
   updateValue(index: number) {
-    const result = this.min + ((this.max - this.min) / (this.ticks - 1) * index);
+    if (this.disabled) return;
+    const result = this.tickValue(index);
     this.writeValue(result);
     this.onChange(this.value);
+  }
+
+  protected tickValue(index: number): number {
+    return this.ticks > 1 ? this.min + ((this.max - this.min) / (this.ticks - 1) * index) : this.min;
   }
 }

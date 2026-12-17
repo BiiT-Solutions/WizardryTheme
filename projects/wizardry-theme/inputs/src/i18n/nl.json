@@ -1,4 +1,7 @@
 {
+  "show-secret": "Wachtwoord tonen",
+  "hide-secret": "Wachtwoord verbergen",
+  "perform-action": "Actie uitvoeren",
   "regex-error": "Der eingegebene Wert ist ungültig",
   "minlength-error": "Der eingegebene Wert ist zu kurz",
   "date-error": "Das ausgewählte Datum ist ungültig",

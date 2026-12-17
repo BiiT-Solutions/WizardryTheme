@@ -341,11 +341,16 @@ $disabled-outer-day: var(--selected-color);
 @supports (-moz-appearance: none) {
   .input-object {
     padding-top: 0.55em !important;
+    // Firefox does not expose its native calendar button as a stylable pseudo-element.
+    // Clip it without replacing the editable date field or our calendar button.
+    clip-path: inset(0 2.8em 0 0);
   }
 }
 
 input[type="date"]::-webkit-inner-spin-button,
-input[type="date"]::-webkit-calendar-picker-indicator {
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-inner-spin-button,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   display: none;
   -webkit-appearance: none;
 }

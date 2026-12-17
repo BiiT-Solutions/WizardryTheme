@@ -28,6 +28,11 @@ describe('BiitSliderComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('uses the bounds when a form writes a null range', () => {
+    component.writeValue(null);
+    expect((component as any).value).toEqual([0, 10]);
+  });
+
   it('enforces the configured separator between both thumbs', () => {
     (component as any).slider1 = { nativeElement: { value: 7 } };
     (component as any).slider2 = { nativeElement: { value: 8 } };
@@ -56,5 +61,11 @@ describe('BiitSliderRangeComponent accessibility', () => {
     const inputs = fixture.nativeElement.querySelectorAll('input[type="range"]');
     expect(inputs[0].getAttribute('aria-label')).toBe('Lower bound');
     expect(inputs[1].getAttribute('aria-label')).toBe('Upper bound');
+    inputs[0].value = '2';
+    inputs[1].value = '8';
+    component.progressScript('ranger1');
+    expect(fixture.nativeElement.querySelector('.tooltip').textContent).toBe('2');
+    component.progressScript('ranger2');
+    expect(fixture.nativeElement.querySelector('.tooltip').textContent).toBe('8');
   });
 });

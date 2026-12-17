@@ -72,7 +72,7 @@
         [class.selected]="currentValue === item"
         class="dropdown-item"
         role="option"
-        aria-selected="false"
+        [attr.aria-selected]="currentValue === item"
         [id]="i"
         [tabindex]="!dropdownOpen || isDisabled || isOptionDisabled(item) ? -1 : 0"
         [disabled]="!dropdownOpen || isDisabled || isOptionDisabled(item)"

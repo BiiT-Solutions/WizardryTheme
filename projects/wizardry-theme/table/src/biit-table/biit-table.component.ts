@@ -148,9 +148,12 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   // Fix for resizable columns
   private setColumnSize() {
     // Takes scrollbar padding in mind before hardcoding widths
-    this.elem.nativeElement.querySelector('.content').style.paddingRight = '0.7rem';
+    const content: HTMLElement | null = this.elem.nativeElement.querySelector('.content');
+    const header: HTMLElement | null = this.elem.nativeElement.querySelector('thead tr');
+    if (!content || !header) return;
+    content.style.paddingRight = '0.7rem';
 
-    Array.from(this.elem.nativeElement.querySelector('thead').firstChild.children).forEach(ogColumn => {
+    Array.from(header.children).forEach(ogColumn => {
       const column = ogColumn as HTMLElement;
 
       if (column.classList.contains('select')) {
@@ -161,7 +164,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
       }
       this.columnInnerWordFitCheck(column);
     });
-    this.elem.nativeElement.querySelector('.content').style.paddingRight = null;
+    content.style.paddingRight = null;
 
     this.setLoadingBar();
   }
@@ -178,9 +181,9 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
 
   setLoadingBar(): void {
     const progressBar = this.elem.nativeElement.querySelector('biit-progress-bar');
-    if (progressBar) {
-      progressBar.style.top =
-        this.elem.nativeElement.querySelector('thead').offsetHeight + 'px';
+    const header = this.elem.nativeElement.querySelector('thead');
+    if (progressBar && header) {
+      progressBar.style.top = header.offsetHeight + 'px';
     }
   }
 

@@ -1,4 +1,7 @@
 {
+  "show-secret": "Show password",
+  "hide-secret": "Hide password",
+  "perform-action": "Perform action",
   "regex-error": "Value not valid",
   "minlength-error": "Value does not meet minimum length",
   "date-error": "Selected date is not valid",

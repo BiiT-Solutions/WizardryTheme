@@ -45,7 +45,7 @@ export class DateFilterSelectorComponent {
   protected selectedRanges: {} = {};
 
   private sortValues(): void {
-    if (!this._items || !this._items.length || !this._field || !this._field.length) {
+    if (!this._items?.length || !this._field?.length) {
       return;
     }
     this.sortByYear = new Map<number, MetaViewElementData[]>();

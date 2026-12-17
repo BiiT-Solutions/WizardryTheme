@@ -192,7 +192,7 @@ export abstract class CustomChartComponent implements OnInit {
         text: title
       },
       labels: {
-        rotate: rotate != undefined ? rotate : 0,
+        rotate: rotate ?? 0,
         rotateAlways: !!rotate,
         style: {
           fontFamily: 'Roboto',

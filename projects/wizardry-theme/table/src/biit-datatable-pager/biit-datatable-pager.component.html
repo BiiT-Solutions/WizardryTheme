@@ -14,8 +14,8 @@
             [disabled]="!canPrevious()"
             tooltip="{{t('t.previous-page')}}"
     ></button>
-    <div class="page-display" (click)="input.focus()">
-      <input id="current-page" #input
+    <label class="page-display">
+      <input id="current-page"
              [attr.aria-label]="t('t.current-page')"
              [ngModel]="page()"
              readonly
@@ -26,9 +26,9 @@
              type="number"
              [min]="1"
              [max]="totalPages()"
-             style="width: 2.5rem">
+             [style.width.ch]="('' + page()).length">
       <span #label id="total-pages">/{{ totalPages() }}</span>
-    </div>
+    </label>
     <button biit-icon id="arrow-next"
             icon='right_arrow'
             class="compact"

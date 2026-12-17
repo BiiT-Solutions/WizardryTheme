@@ -13,7 +13,10 @@
       (input)="value"
       (ngModelChange)="onChange($event); validateInput();"
       (keydown.enter)="actionPerformed.emit(value)"
-      [type]="reveal ? Type.TEXT : type" required
+      [type]="reveal ? Type.TEXT : type"
+      [attr.required]="required ? '' : null"
+      [readonly]="readonly"
+      [disabled]="disabled"
       [min]="min"
       [max]="max"
       [minlength]="minLength"
@@ -23,15 +26,17 @@
       [class.reveal]="reveal"
       >
     @if (type === Type.PASSWORD || icon) {
-      <div class="input-show-icon-container"
+      <button type="button" class="input-show-icon-container"
+        [attr.aria-label]="type === Type.PASSWORD ? t(reveal ? 'inputs.hide-secret' : 'inputs.show-secret') : (actionAriaLabel || t('inputs.perform-action'))"
+        [attr.aria-pressed]="type === Type.PASSWORD ? reveal : null"
+        [disabled]="disabled"
         (click)="reveal = (type === Type.PASSWORD ? !reveal : false); actionPerformed.emit(value)"
-        (keydown.enter)="reveal = (type === Type.PASSWORD ? !reveal : false); actionPerformed.emit(value)"
-        tabindex="0">
+        >
         <biit-icon [name]="type === Type.PASSWORD ? 'show' : icon"
           class="input-show-icon"
           [pathStyle]="{fill: reveal ? 'var(--main-color)' : 'var(--component-color)'}"
         ></biit-icon>
-      </div>
+      </button>
     }
     <div class="input-placeholder" [class.input-filled]="this.value?.toString().length">
       {{ _placeholder }}

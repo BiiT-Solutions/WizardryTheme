@@ -27,7 +27,7 @@ export class BiitToggleGroupComponent implements OnInit, ControlValueAccessor {
   @ContentChildren(BiitToggleButtonComponent) buttons: QueryList<BiitToggleButtonComponent>
   @Input() disabled;
   @Input() multiple;
-  value: any | any[];
+  value: any;
 
   onChange = (value: any) => {};
   onTouched = () => {};

@@ -1,4 +1,7 @@
 {
+  "show-secret": "Mostra la contrasenya",
+  "hide-secret": "Amaga la contrasenya",
+  "perform-action": "Fes l'acció",
   "regex-error": "El valor introduït no és vàlid",
   "minlength-error": "El valor introduït és massa curt",
   "date-error": "La data seleccionada no és vàlida",

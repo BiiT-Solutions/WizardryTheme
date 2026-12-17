@@ -3,7 +3,7 @@ $background-color: var(--main-background);
 $secondary-color: var(--secondary-color);
 $hover-color: var(--hover-color);
 $light-grey: var(--main-background);
-$border-color: var(--border-color);
+$border-color: var(--border-color, var(--component-color));
 $description-color: var(--secondary-color);
 
 * { box-sizing:border-box; }
@@ -135,7 +135,7 @@ input::selection{ background-color:transparent }
   box-sizing: border-box;
   border: 3px solid  $border-color;
   margin-top: -3px;
-  min-width: 100%;
+  min-width: 12.8rem;
   width: 100%;
   cursor: pointer;
   transform-origin: top;
@@ -240,17 +240,28 @@ input::selection{ background-color:transparent }
 
   .chips-item {
     font-size: 0.75rem;
+    font-family: inherit;
+    border: 0;
     color: #fff;
     background: var(--main-color);
     padding: 0.25rem 0.75rem;
     position: relative;
     cursor: pointer;
 
+    &:disabled {
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
     biit-icon {
       display: none;
     }
 
-    &:hover biit-icon {
+    &:hover biit-icon, &:focus-visible biit-icon {
       display: block;
       height: 100%;
       width: 5px;

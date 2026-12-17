@@ -6,12 +6,19 @@ import {provideTranslocoLocale} from '@jsverse/transloco-locale';
 import {of} from 'rxjs';
 import inputsEn from '../i18n/en.json';
 import {BiitIconService} from '@biit-solutions/wizardry-theme/icon';
+import {Component} from '@angular/core';
 
 class TranslationLoader {
   getTranslation(path: string) {
     return of(path === 'wizardry-theme/inputs/en' ? inputsEn : {});
   }
 }
+
+@Component({
+  imports: [BiitDatePickerModule],
+  template: '<biit-datepicker calendar-mode [min]="null" [max]="null"></biit-datepicker>',
+})
+class LegacyCalendarModeHost {}
 
 describe('BiitDatePickerComponent', () => {
   function createComponent() {
@@ -52,6 +59,23 @@ describe('BiitDatePickerComponent', () => {
 
     expect(onChange).toHaveBeenCalled();
     expect((component as any).viewerDate).toBeDefined();
+  });
+
+  it('supports the legacy calendar-mode attribute in a host template', async () => {
+    await TestBed.configureTestingModule({
+      imports: [LegacyCalendarModeHost],
+      providers: [
+        provideTransloco({config: {availableLangs: ['en'], defaultLang: 'en'}, loader: TranslationLoader}),
+        provideTranslocoLocale(),
+        {provide: BiitIconService, useValue: {getIcon: () => '', registerIcons: () => {}}},
+      ],
+    }).compileComponents();
+    const fixture = TestBed.createComponent(LegacyCalendarModeHost);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.popup.calendar-mode')).toBeTruthy();
+    const days: NodeListOf<HTMLButtonElement> = fixture.nativeElement.querySelectorAll('.grid-element.day');
+    expect(days.length).toBeGreaterThan(0);
+    expect(Array.from(days).some(day => !day.disabled)).toBe(true);
   });
 
   it.each([
