@@ -3,6 +3,10 @@
                       notification?.type == 'SUCCESS'"
   [class.error]="notification?.type == 'ERROR'"
   [class.warning]="notification?.type == 'WARNING'"
+  [attr.role]="notification?.actionLabel ? null : 'button'"
+  [attr.tabindex]="notification?.actionLabel ? null : 0"
+  (keydown.enter)="onCanvasKeydown($event)"
+  (keydown.space)="onCanvasKeydown($event)"
   (click)="emitClick(notification?.actionLabel == undefined)">
   @if (notification?.type !== 'INFO') {
     <biit-icon

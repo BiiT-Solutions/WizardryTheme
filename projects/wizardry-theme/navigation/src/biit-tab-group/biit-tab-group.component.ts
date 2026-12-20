@@ -49,7 +49,6 @@ export class BiitTabGroupComponent implements AfterViewInit {
     this.header.nativeElement.querySelectorAll('.tab-selector').forEach(i => {
       if (i.firstChild.offsetHeight > Number.parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.2) {
         this.compactMode = true;
-        return;
       }
     });
   }

@@ -49,6 +49,18 @@
     display: block; width: 1em; height: 1em
   }
 }
+.filter-toggle {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.filter-toggle:focus-visible {
+  outline: 2px solid currentColor;
+}
 .filter-body {
   margin: 0.5em 0;
 }

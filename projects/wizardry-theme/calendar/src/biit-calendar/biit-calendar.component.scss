@@ -231,6 +231,15 @@ $calendar-week: #fafafa;
   z-index: 2;
 }
 
+.cal-event-action {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 /*
   MONTH VIEW
  */
