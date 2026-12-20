@@ -20,14 +20,10 @@
         [class.default-cursor]="dropdownOpen"
         [disabled]="isDisabled"
         [readonly]="!dropdownOpen"/>
-      <button type="button" class="input-show-icon-container"
-        [class.passthrough]="!dropdownOpen"
-        [class.rotate-90]="dropdownOpen"
-        [attr.aria-label]="closeOptionsAriaLabel"
-        [tabindex]="dropdownOpen && !isDisabled ? 0 : -1"
-        [disabled]="isDisabled"
-        (keydown.enter)="$event.stopPropagation()"
-        (keydown.space)="$event.stopPropagation()"
+      <button type="button" class="input-show-icon-container" [class.passthrough]="!dropdownOpen"
+        [class.rotate-90]="dropdownOpen" [attr.aria-label]="closeOptionsAriaLabel"
+        [tabindex]="dropdownOpen && !isDisabled ? 0 : -1" [disabled]="isDisabled"
+        (keydown.enter)="$event.stopPropagation()" (keydown.space)="$event.stopPropagation()"
         (click)="dropdownOpen && closeDropdown()">
         <biit-icon [name]="'right_arrow'"
           class="input-show-icon"
