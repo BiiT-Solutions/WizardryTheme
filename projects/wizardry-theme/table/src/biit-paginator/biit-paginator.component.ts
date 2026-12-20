@@ -166,7 +166,7 @@ export class BiitPaginatorComponent {
   }
 
   calculateTotalPages() {
-    if (!this.paginator?.hidePageSize && !isNaN(this.paginator?.totalItems)) {
+    if (!this.paginator?.hidePageSize && !Number.isNaN(Number(this.paginator?.totalItems))) {
       const tempTotalPages = this.paginator.totalItems ?
         this.paginator.totalItems / this.paginator.pageSize : 0;
 
