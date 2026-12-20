@@ -172,7 +172,7 @@ export class DatatableColumn implements TableColumn {
    *
    * @memberOf TableColumn
    */
-  cellClass?: string | ((data: any) => string | any);
+  cellClass?: string | ((data: any) => any);
 
   /**
    * CSS classes for the header
@@ -180,7 +180,7 @@ export class DatatableColumn implements TableColumn {
    *
    * @memberOf TableColumn
    */
-  headerClass?: string | ((data: any) => string | any);
+  headerClass?: string | ((data: any) => any);
 
   /**
    * Header checkbox enabled
@@ -222,7 +222,7 @@ export class DatatableColumn implements TableColumn {
    */
   visible?: boolean;
 
-  constructor(name: string, prop: string|number, visible?: boolean, width?: number, sortable?: boolean, pipe?: PipeTransform, cellTemplate?: TemplateRef<any>, cellClass?: string|((data: any) => string | any), comparator?: Function) {
+  constructor(name: string, prop: string|number, visible?: boolean, width?: number, sortable?: boolean, pipe?: PipeTransform, cellTemplate?: TemplateRef<any>, cellClass?: string|((data: any) => any), comparator?: Function) {
     this.name = name;
     this.prop = prop;
     this.visible = visible ?? true;

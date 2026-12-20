@@ -35,5 +35,16 @@ describe('BiitPaginatorComponent', () => {
 
     expect(event.target.value).toBe('4');
   });
+
+  it('calculates page totals for numeric strings and ignores invalid totals', () => {
+    const component = new BiitPaginatorComponent();
+    vi.spyOn(component, 'refreshCenterStyle').mockImplementation(() => {});
+    (component as any).paginator = {hidePageSize: false, totalItems: '21', pageSize: 10};
+    component.calculateTotalPages();
+    expect((component as any).totalPages).toBe(3);
+    (component as any).paginator.totalItems = 'not-a-number';
+    component.calculateTotalPages();
+    expect((component as any).totalPages).toBe(3);
+  });
 });
 

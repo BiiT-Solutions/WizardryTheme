@@ -32,6 +32,8 @@ import {biitIcon} from '@biit-solutions/biit-icons-collection';
 export class BiitDropdownComponent implements ControlValueAccessor, OnInit, DoCheck, OnDestroy {
 
   @Input() title: string;
+  /** Accessible name for the close button; callers can localize it. */
+  @Input() closeOptionsAriaLabel = 'Close options';
   @Input() label: string = '';
   @Input() value: string = '';
   @Input() descriptionLabel: string = '';

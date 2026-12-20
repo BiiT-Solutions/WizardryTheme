@@ -3,8 +3,9 @@ import {By} from '@angular/platform-browser';
 import {provideTransloco} from '@jsverse/transloco';
 import {CalendarMonthViewComponent} from 'angular-calendar';
 import {of} from 'rxjs';
-import {BiitCalendarComponent} from './biit-calendar.component';
+import {BiitCalendarComponent, CalendarMode} from './biit-calendar.component';
 import {BiitCalendarModule} from './biit-calendar.module';
+import {CalendarEvent} from './models/calendar-event';
 
 class TranslationLoader {
   getTranslation() { return of({}); }
@@ -37,5 +38,36 @@ describe('calendar month header', () => {
     header.dispatchEvent(key);
     expect(emitted).toHaveBeenCalledTimes(2);
     expect(emitted.mock.calls[1][0].sourceEvent).toBe(key);
+  });
+
+  it('renders event actions as native buttons and invokes their handler', async () => {
+    await TestBed.configureTestingModule({
+      imports: [BiitCalendarModule],
+      providers: [provideTransloco({
+        config: {availableLangs: ['en'], defaultLang: 'en'},
+        loader: TranslationLoader,
+      })],
+    }).compileComponents();
+    const handler = vi.fn();
+    const start = new Date();
+    start.setHours(12, 0, 0, 0);
+    const end = new Date(start.getTime() + 60 * 60 * 1000);
+    const event = new CalendarEvent(1, 'Event', start, end, false, false, undefined, [
+      {label: 'Edit', onClick: handler},
+    ]);
+    const fixture = TestBed.createComponent(BiitCalendarComponent);
+    fixture.componentRef.setInput('calendarMode', CalendarMode.WEEK);
+    fixture.componentRef.setInput('viewDate', start);
+    fixture.componentRef.setInput('events', [event]);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector('.cal-event-action');
+    expect(button?.tagName).toBe('BUTTON');
+    expect(button.type).toBe('button');
+    button.click();
+    expect(handler).toHaveBeenCalledOnce();
+    expect(handler.mock.calls[0][0].event).toBe(event);
+    fixture.destroy();
   });
 });

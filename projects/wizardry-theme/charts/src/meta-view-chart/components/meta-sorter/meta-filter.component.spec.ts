@@ -34,4 +34,14 @@ describe('MetaSorterComponent', () => {
 
     expect(emitSpy).toHaveBeenCalled();
   });
+
+  it('toggles a non-boolean field without toggling boolean controls', () => {
+    component['_metadata'] = {preselection: [], data: [{data: {name: 'Alice', active: true}}]} as any;
+    component['onFieldClick']('name');
+    expect(component['selectedField']).toBe('name');
+    component['onFieldClick']('active');
+    expect(component['selectedField']).toBe('name');
+    component['onFieldClick']('name');
+    expect(component['selectedField']).toBeNull();
+  });
 });

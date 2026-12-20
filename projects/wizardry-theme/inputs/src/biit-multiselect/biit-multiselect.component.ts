@@ -43,6 +43,8 @@ export enum BiitMultiselectType {
 export class BiitMultiselectComponent implements ControlValueAccessor, OnInit, AfterViewInit, DoCheck, OnDestroy {
 
   @Input() title: string;
+  /** Accessible name for the close button; callers can localize it. */
+  @Input() closeOptionsAriaLabel = 'Close options';
   @Input() type: BiitMultiselectType = BiitMultiselectType.DEFAULT;
   @Input() icon: biitIcon = 'column_selection';
   @Input() label: string = '';

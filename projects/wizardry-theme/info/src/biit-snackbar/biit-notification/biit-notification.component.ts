@@ -13,17 +13,12 @@ export class BiitNotificationComponent implements OnDestroy {
   @Input() notification: Notification;
   @ViewChild('action') button: BiitButtonComponent;
 
-  // TODO: Not working yet
-  // @HostListener('mouseenter')
-  // onMouseEnter() {
-  //   clearTimeout(this.notification.timeout);
-  // }
-  //
-  // TODO: Not working yet
-  // @HostListener('mouseleave')
-  // onMouseLeave() {
-  //   this.notification.timeout.refresh();
-  // }
+  onCanvasKeydown(event: Event): void {
+    if (event.target === event.currentTarget && !this.notification?.actionLabel) {
+      event.preventDefault();
+      this.emitClick(true);
+    }
+  }
 
   emitClick(closable: boolean) {
     if (closable) {

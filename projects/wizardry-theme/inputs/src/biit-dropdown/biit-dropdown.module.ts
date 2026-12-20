@@ -4,6 +4,7 @@ import {FormsModule} from '@angular/forms';
 import {CommonModule} from '@angular/common';
 import {BiitIconModule} from '@biit-solutions/wizardry-theme/icon';
 import {BiitIconButtonModule} from "@biit-solutions/wizardry-theme/button";
+import {SelectionCloseComponent} from '../selection-close/selection-close.component';
 
 @NgModule({
   declarations: [
@@ -13,7 +14,8 @@ import {BiitIconButtonModule} from "@biit-solutions/wizardry-theme/button";
         FormsModule,
         CommonModule,
         BiitIconModule,
-        BiitIconButtonModule
+        BiitIconButtonModule,
+        SelectionCloseComponent
     ],
   exports: [
     BiitDropdownComponent

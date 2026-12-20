@@ -25,9 +25,15 @@
     <div class="filter-sections">
       @for (field of (_metadata.fields | filterBy: search); track field) {
         <div class="filter-section">
-          <div class="filter-title" (click)="onFieldClick(field)">
+          <div class="filter-title">
             <div>
-              <div>{{field}}</div>
+              @if ((field | fieldType: _metadata.data) === FieldType.BOOLEAN) {
+                <div>{{field}}</div>
+              } @else {
+                <button type="button" class="filter-toggle"
+                  [attr.aria-expanded]="field === selectedField"
+                  (click)="onFieldClick(field)">{{field}}</button>
+              }
               @if ((field | fieldType: _metadata.data) === FieldType.BOOLEAN) {
                 <div class="align-content-center">
                   <biit-boolean-filter

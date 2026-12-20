@@ -5,6 +5,7 @@ import {CommonModule} from '@angular/common';
 import {BiitIconModule} from '@biit-solutions/wizardry-theme/icon';
 import {BiitCheckboxModule} from '../biit-checkbox/biit-checkbox.module';
 import {BiitIconButtonModule} from '@biit-solutions/wizardry-theme/button';
+import {SelectionCloseComponent} from '../selection-close/selection-close.component';
 
 @NgModule({
   declarations: [
@@ -15,7 +16,8 @@ import {BiitIconButtonModule} from '@biit-solutions/wizardry-theme/button';
         CommonModule,
         BiitIconModule,
         BiitCheckboxModule,
-        BiitIconButtonModule
+        BiitIconButtonModule,
+        SelectionCloseComponent
     ],
   exports: [
     BiitMultiselectComponent

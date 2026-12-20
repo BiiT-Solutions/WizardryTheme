@@ -206,7 +206,7 @@ export class BiitTableComponent implements OnInit, AfterViewChecked {
   }
 
   onTableSort(column: BiitTableColumn) {
-    if (this.sorting && this.sorting.name == column.name) {
+    if (this.sorting?.name == column.name) {
       switch (this.sorting.order) {
         case BiitTableSortingOrder.ASC:
           this.sorting.order = BiitTableSortingOrder.DESC;
