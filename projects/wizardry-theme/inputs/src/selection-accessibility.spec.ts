@@ -18,6 +18,12 @@ describe('selection accessibility', () => {
     const options = fixture.nativeElement.querySelectorAll('[role="option"]');
     expect(options[0].getAttribute('aria-selected')).toBe('false');
     expect(options[1].getAttribute('aria-selected')).toBe('true');
+    const close: HTMLButtonElement = fixture.nativeElement.querySelector('.input-show-icon-container');
+    expect(close.type).toBe('button');
+    expect(close.getAttribute('aria-label')).toBe('Close options');
+    expect(close.tabIndex).toBe(0);
+    close.click();
+    expect(component.dropdownOpen).toBe(false);
   });
 
   it('reflects selected and disabled multiselect options', async () => {
@@ -33,6 +39,10 @@ describe('selection accessibility', () => {
     const options = fixture.nativeElement.querySelectorAll('[role="option"]');
     expect(options[0].getAttribute('aria-selected')).toBe('false');
     expect(options[1].getAttribute('aria-selected')).toBe('true');
+    const close: HTMLButtonElement = fixture.nativeElement.querySelector('.input-show-icon-container');
+    expect(close.type).toBe('button');
+    expect(close.getAttribute('aria-label')).toBe('Close options');
+    expect(close.tabIndex).toBe(0);
     component.setDisabledState(true);
     fixture.detectChanges();
     await fixture.whenStable();
@@ -51,6 +61,17 @@ describe('selection accessibility', () => {
     expect(options[1].querySelector('input').disabled).toBe(false);
     component.onModelChange('two');
     expect(changed).toHaveBeenCalledOnce();
+  });
+
+  it('closes the multiselect using its native button', async () => {
+    await TestBed.configureTestingModule({imports: [BiitMultiselectModule]}).compileComponents();
+    const fixture = TestBed.createComponent(BiitMultiselectComponent);
+    fixture.componentInstance.dropdownOpen = true;
+    fixture.detectChanges();
+    const close: HTMLButtonElement = fixture.nativeElement.querySelector('.input-show-icon-container');
+    close.click();
+    expect(fixture.componentInstance.dropdownOpen).toBe(false);
+    fixture.destroy();
   });
 
   it('exposes selected chips as localized removal buttons and prevents disabled changes', async () => {

@@ -20,15 +20,20 @@
         [class.default-cursor]="dropdownOpen"
         [disabled]="isDisabled"
         [readonly]="!dropdownOpen"/>
-      <div class="input-show-icon-container"
+      <button type="button" class="input-show-icon-container"
         [class.passthrough]="!dropdownOpen"
         [class.rotate-90]="dropdownOpen"
+        [attr.aria-label]="closeOptionsAriaLabel"
+        [tabindex]="dropdownOpen && !isDisabled ? 0 : -1"
+        [disabled]="isDisabled"
+        (keydown.enter)="$event.stopPropagation()"
+        (keydown.space)="$event.stopPropagation()"
         (click)="dropdownOpen && closeDropdown()">
         <biit-icon [name]="'right_arrow'"
           class="input-show-icon"
           [pathStyle]="{fill: isDisabled ? '#D9D9D9' : dropdownOpen ? 'var(--main-color)' : 'var(--component-color)'}"
         ></biit-icon>
-      </div>
+      </button>
       <div id="dropdown-label"
         class="input-placeholder"
         [class.disabled]="isDisabled"
