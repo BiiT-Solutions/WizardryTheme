@@ -24,6 +24,10 @@ Browser tests need Chrome/Chromium installed. Set `CHROME_BIN` to its executable
 when necessary, or install Playwright's Chromium with `npx playwright install chromium`.
 Coverage reports are written under `coverage/unit-tests/`.
 
+The direct `chokidar` 6 development dependency satisfies the optional peer
+required by Angular DevKit 22.3; tools requiring older versions retain their
+own compatible copies.
+
 The development toolchain uses scoped npm overrides for security fixes:
 `http-proxy-middleware` 4.2.2 under Angular's builder, `picomatch` 4.0.7
 under Compodoc's Angular DevKit, and `webpack-dev-middleware` 7.4.6 under
