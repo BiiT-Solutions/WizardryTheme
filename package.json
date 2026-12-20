@@ -59,9 +59,9 @@
     "zone.js": "~0.16.3"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "22.2.7",
-    "@angular/build": "22.2.7",
-    "@angular/cli": "22.2.7",
+    "@angular-devkit/build-angular": "22.3.2",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.2.6",
     "@babel/core": "^7.20.12",
     "@compodoc/compodoc": "^1.1.19",
@@ -90,6 +90,17 @@
     "url": "https://github.com/BiiT-Solutions/WizardryTheme.git"
   },
   "overrides": {
+    "@angular-devkit/build-angular": {
+      "http-proxy-middleware": "4.2.2"
+    },
+    "@compodoc/compodoc": {
+      "@angular-devkit/core": {
+        "picomatch": "4.0.7"
+      }
+    },
+    "@storybook/builder-webpack5": {
+      "webpack-dev-middleware": "7.4.6"
+    },
     "sockjs": {
       "uuid": "^11.1.0"
     },

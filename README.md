@@ -24,6 +24,14 @@ Browser tests need Chrome/Chromium installed. Set `CHROME_BIN` to its executable
 when necessary, or install Playwright's Chromium with `npx playwright install chromium`.
 Coverage reports are written under `coverage/unit-tests/`.
 
+The development toolchain uses scoped npm overrides for security fixes:
+`http-proxy-middleware` 4.2.2 under Angular's builder, `picomatch` 4.0.7
+under Compodoc's Angular DevKit, and `webpack-dev-middleware` 7.4.6 under
+Storybook's Webpack builder. The Storybook override crosses a major dependency
+version and must be retested with both `npm run storybook:fast` and
+`npm run build-storybook` when Storybook changes. Remove each override when its
+parent dependency includes a fixed version.
+
 For accessible slider controls, set `ariaLabel` on single-value and option
 sliders, and `minimumAriaLabel` / `maximumAriaLabel` on range sliders. Supply
 localized, context-specific names; the defaults are generic English labels.
