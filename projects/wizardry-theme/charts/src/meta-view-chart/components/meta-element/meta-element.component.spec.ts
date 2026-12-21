@@ -35,10 +35,13 @@ describe('MetaElementComponent', () => {
     link.setAttribute('href', 'javascript:alert(1)');
     icon.append(path, script, link);
     fixture.componentRef.setInput('icon', icon);
+    fixture.componentRef.setInput('iconAriaLabel', 'Elemento del gráfico');
 
     fixture.detectChanges();
 
     const rendered = fixture.nativeElement.querySelector('svg');
+    expect(rendered.getAttribute('role')).toBe('img');
+    expect(rendered.getAttribute('aria-label')).toBe('Elemento del gráfico');
     expect(rendered.querySelector('path')).toBeTruthy();
     expect(rendered.querySelector('path').hasAttribute('onload')).toBe(false);
     expect(rendered.querySelector('script')).toBeNull();
