@@ -29,12 +29,16 @@ required by Angular DevKit 22.3; tools requiring older versions retain their
 own compatible copies.
 
 The development toolchain uses scoped npm overrides for security fixes:
-`http-proxy-middleware` 4.2.2 under Angular's builder, `picomatch` 4.0.7
-under Compodoc's Angular DevKit, and `webpack-dev-middleware` 7.4.6 under
-Storybook's Webpack builder. The Storybook override crosses a major dependency
+`http-proxy-middleware` 4.2.2 and `terser` 5.51.4 under Angular's builder;
+`@babel/core`, `uuid`, `ajv`, and `picomatch` under Compodoc; and
+`webpack-dev-middleware` 7.4.6 under Storybook's Webpack builder.
+The Storybook override crosses a major dependency
 version and must be retested with both `npm run storybook:fast` and
 `npm run build-storybook` when Storybook changes. Remove each override when its
 parent dependency includes a fixed version.
+
+The remaining development-only audit findings and their upstream dependencies
+are recorded in [the development dependency audit](docs/development-dependency-audit.md).
 
 For accessible slider controls, set `ariaLabel` on single-value and option
 sliders, and `minimumAriaLabel` / `maximumAriaLabel` on range sliders. Supply
