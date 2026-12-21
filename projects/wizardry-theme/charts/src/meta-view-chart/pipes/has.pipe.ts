@@ -7,7 +7,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 export class HasPipe implements PipeTransform {
 
   transform(map: Map<any, any>,key: string): boolean{
-    return map && map.has(key);
+    return map?.has(key) ?? false;
   }
 
 }

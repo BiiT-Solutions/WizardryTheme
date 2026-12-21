@@ -21,6 +21,9 @@ $popup-background: var(--popup-background);
 }
 
 .popup-background {
+  border: 0;
+  padding: 0;
+  background: transparent;
   position: fixed;
   top: 0;
   left: 0;

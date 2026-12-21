@@ -1,7 +1,10 @@
 @if (type !== Type.INFO_BOX) {
-  <div [class.dark-bg]="background" class="popup-background"
-    (click)="closableOutside ? closed.emit() : false">
-  </div>
+  @if (closableOutside) {
+    <button type="button" [class.dark-bg]="background" class="popup-background"
+      [attr.aria-label]="closeAriaLabel" (click)="closed.emit()"></button>
+  } @else {
+    <div [class.dark-bg]="background" class="popup-background" aria-hidden="true"></div>
+  }
 }
 <div #popup id="biit-popup"
   [class.popup-canvas]="type == Type.DEFAULT"

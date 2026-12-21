@@ -8,6 +8,8 @@ import {Component, Input} from '@angular/core';
 })
 export class MetaElementComponent {
   @Input() icon: SVGElement;
+  /** Accessible name for the SVG; consumers can provide a localized description. */
+  @Input() iconAriaLabel = 'Chart item';
   @Input() styles: string;
   @Input() classes: string;
 }

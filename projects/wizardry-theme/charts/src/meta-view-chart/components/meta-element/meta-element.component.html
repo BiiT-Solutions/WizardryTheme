@@ -5,6 +5,7 @@
     </div>
   }
   @if (icon) {
-    <svg [style]="styles" class="wh-100" [ngClass]="classes" [biitSanitizedSvg]="icon"></svg>
+    <svg [style]="styles" class="wh-100" [ngClass]="classes" [biitSanitizedSvg]="icon"
+      role="img" aria-label="Chart item" [attr.aria-label]="iconAriaLabel"></svg>
   }
 </div>

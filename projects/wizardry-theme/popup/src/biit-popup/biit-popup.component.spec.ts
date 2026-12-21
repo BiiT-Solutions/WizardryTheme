@@ -42,4 +42,23 @@ describe('BiitPopupComponent', () => {
     button.click();
     expect(closed).toHaveBeenCalledOnce();
   });
+
+  it('only makes the backdrop actionable when outside closing is enabled', () => {
+    let backdrop: HTMLElement = fixture.nativeElement.querySelector('.popup-background');
+    expect(backdrop.tagName).toBe('DIV');
+    expect(backdrop.getAttribute('aria-hidden')).toBe('true');
+
+    fixture = TestBed.createComponent(BiitPopupComponent);
+    component = fixture.componentInstance;
+    component.closableOutside = true;
+    component.closeAriaLabel = 'Cerrar';
+    const closed = vi.fn();
+    component.closed.subscribe(closed);
+    fixture.detectChanges();
+    backdrop = fixture.nativeElement.querySelector('.popup-background');
+    expect(backdrop.tagName).toBe('BUTTON');
+    expect(backdrop.getAttribute('aria-label')).toBe('Cerrar');
+    backdrop.click();
+    expect(closed).toHaveBeenCalledOnce();
+  });
 });
